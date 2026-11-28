@@ -40,7 +40,7 @@ public class EssConfig {
     }
 
     public String getHelpColorBody() {
-        return config.getString("help.colors.body", "<gray>");
+        return config.getString("help.colors.body", "<white>");
     }
 
     public String getHelpColorDivider() {
@@ -52,7 +52,7 @@ public class EssConfig {
     }
 
     public String getHelpColorArgOptional() {
-        return config.getString("help.colors.arg-optional", "<gray>");
+        return config.getString("help.colors.arg-optional", "<white>");
     }
 
     public boolean isDebug() {
@@ -559,7 +559,7 @@ public class EssConfig {
     }
 
     public String getAfkSubtitle() {
-        return config.getString("afk.subtitle", "<color:#FFE66D>Move to return</color>");
+        return config.getString("afk.subtitle", "<white>Move to return");
     }
 
     public boolean isAfkPreventDamage() {
@@ -823,12 +823,16 @@ public class EssConfig {
         return config.getBoolean("strip-colors-from-console", true);
     }
 
+    public boolean isSmallCapsMessages() {
+        return config.getBoolean("small-caps-messages", false);
+    }
+
     public boolean isNickShowRealnameOnHover() {
         return config.getBoolean("nickname.show-realname-on-hover", true);
     }
 
     public String getNickHoverFormat() {
-        return config.getString("nickname.hover-format", "<gray>Real name: <white><realname>");
+        return config.getString("nickname.hover-format", "<white>Real name: <#FFD000><realname>");
     }
 
     public boolean isNickClickSuggestMsg() {

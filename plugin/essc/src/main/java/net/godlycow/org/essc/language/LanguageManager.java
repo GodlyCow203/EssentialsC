@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.util.LegacyColorConverter;
+import net.godlycow.org.essc.util.SmallCapsConverter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -15,17 +16,9 @@ import org.jetbrains.annotations.NotNull;
 
 import net.kyori.adventure.text.minimessage.internal.parser.ParsingExceptionImpl;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class LanguageManager {
     private final EssentialsC plugin;
@@ -61,12 +54,20 @@ public class LanguageManager {
         };
 
 
+        updatedLangFiles.clear();
+        updatedLangVersion = 0;
         for (String lang : languages) {
             File file = new File(langFolder, lang + ".json");
             if (!file.exists()) {
                 plugin.saveResource("lang/" + lang + ".json", false);
             }
             migrateLangFile(plugin, "lang/" + lang + ".json", file);
+        }
+        if (!updatedLangFiles.isEmpty()) {
+            LangUpdateNotice.record(plugin, updatedLangVersion, updatedLangFiles);
+            plugin.getLogger().info("The default messages were updated (lang-version " + updatedLangVersion + "). "
+                    + "Your lang files were kept; the new defaults for " + updatedLangFiles.size()
+                    + " language(s) are in lang/" + LangUpdateNotice.FOLDER + "/");
         }
         loadIntoCache(defaultLanguage);
         for (String lang : languages) {
@@ -208,6 +209,12 @@ public class LanguageManager {
         return get(sender, key, null);
     }
 
+    public void sendLine(CommandSender sender, Component message) {
+        if (!PlainTextComponentSerializer.plainText().serialize(message).isBlank()) {
+            sender.sendMessage(message);
+        }
+    }
+
     public String getRaw(CommandSender sender, String key) {
         return resolve(sender, key, null);
     }
@@ -339,6 +346,9 @@ public class LanguageManager {
             raw = raw.replace("<key>", key);
         }
 
+        boolean smallCaps = plugin.getConfigManager().isSmallCapsMessages();
+        if (smallCaps) raw = SmallCapsConverter.convert(raw);
+
         if (placeholders != null) {
             for (var entry : placeholders.entrySet()) {
                 if (entry.getValue() == null) continue;
@@ -349,7 +359,7 @@ public class LanguageManager {
         String prefix = messages.get("prefix");
         if (prefix == null && cache.containsKey(fallbackLang)) prefix = cache.get(fallbackLang).get("prefix");
         if (prefix == null && cache.containsKey(defaultLang)) prefix = cache.get(defaultLang).get("prefix");
-        if (prefix != null) raw = raw.replace("<prefix>", prefix);
+        if (prefix != null) raw = raw.replace("<prefix>", smallCaps ? SmallCapsConverter.convert(prefix) : prefix);
 
         if (isPlaceholderAPIAvailable()) {
             Player papiPlayer = target;
@@ -441,6 +451,40 @@ public class LanguageManager {
             .disableHtmlEscaping()
             .create();
 
+    private static final String LANG_VERSION_KEY = "lang-version";
+
+    private static int langVersion(JsonObject json) {
+        try {
+            return json.has(LANG_VERSION_KEY) ? json.get(LANG_VERSION_KEY).getAsInt() : 0;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private final Set<String> updatedLangFiles = new TreeSet<>();
+    private int updatedLangVersion = 0;
+
+
+    private void writeUpdatedDefaults(File file, JsonObject defaults) throws IOException {
+        File dir = new File(file.getParentFile(), LangUpdateNotice.FOLDER);
+
+        if (!dir.exists()) dir.mkdirs();
+
+        try (var writer =   new FileWriter(new File(dir, file.getName()), StandardCharsets.UTF_8)) {
+            PRETTY_GSON.toJson(defaults, writer);
+        }
+    }
+
+    private static JsonObject withLangVersion( JsonObject json, int version) {
+        JsonObject out = new JsonObject();
+
+        out.addProperty(LANG_VERSION_KEY, version);
+        for (var e : json.entrySet()) {
+            if (!e.getKey().equals(LANG_VERSION_KEY)) out.add(e.getKey(), e.getValue());
+        }
+        return out;
+    }
+
     private void migrateLangFile(Plugin source, String resourcePath, File file) {
         if (!file.exists()) return;
 
@@ -457,7 +501,23 @@ public class LanguageManager {
                 if (existing == null) existing = new JsonObject();
             }
 
+            int bundledVersion = langVersion(defaults);
+            int fileVersion = langVersion(existing);
             boolean dirty = false;
+
+            if (bundledVersion > fileVersion)
+            {
+                writeUpdatedDefaults(file, defaults);
+                existing = withLangVersion(existing, bundledVersion);
+                dirty = true;
+
+                if (source == plugin)
+                {
+                    updatedLangFiles.add(file.getName());
+                    updatedLangVersion = Math.max(updatedLangVersion, bundledVersion);
+                }
+            }
+
             for (var entry : defaults.entrySet()) {
                 if (!existing.has(entry.getKey())) {
                     existing.add(entry.getKey(), entry.getValue());

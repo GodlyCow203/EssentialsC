@@ -28,7 +28,7 @@ Homes, warps, kits, a shop, an auction house and 90+ commands. Almost everything
 
 ## Official Partner
 
-[![RealisticNode](.github/assets/banner.png)](https://realisticnode.com/essc)
+[![RealisticNode](https://raw.githubusercontent.com/GodlyCow203/EssentialsC/main/.github/assets/banner.png)](https://realisticnode.com/essc)
 
 Looking for reliable Minecraft hosting? EssentialsC is officially partnered with **RealisticNode**.<br>
 Use code **`ESSC`** for **20% off** your first payment and **10% off** every renewal.

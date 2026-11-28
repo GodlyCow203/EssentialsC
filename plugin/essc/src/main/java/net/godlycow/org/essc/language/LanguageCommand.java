@@ -111,7 +111,7 @@ public class LanguageCommand extends Command {
 
     private void showAvailableLanguages(CommandSender sender) {
         List<String> available = getAvailableLanguages();
-        String langList = String.join("<gray>, </gray><yellow>", available);
+        String langList = String.join("<dark_gray>, <#FFD000>", available);
         sender.sendMessage(lang.get(sender, "language.list.header"));
         sender.sendMessage(lang.get(sender, "language.list.available", Map.of("languages", langList)));
     }

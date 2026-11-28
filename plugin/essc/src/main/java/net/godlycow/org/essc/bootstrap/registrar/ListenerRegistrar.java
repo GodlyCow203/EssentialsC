@@ -1,6 +1,7 @@
 package net.godlycow.org.essc.bootstrap.registrar;
 
 import net.godlycow.org.essc.EssentialsC;
+import net.godlycow.org.essc.language.LangUpdateNotice;
 import net.godlycow.org.essc.plugin.listener.EnderSeeListener;
 import net.godlycow.org.essc.plugin.listener.InvseeListener;
 import net.godlycow.org.essc.plugin.listener.JoinLeaveListener;
@@ -25,6 +26,9 @@ public class ListenerRegistrar {
             plugin.getServer().getPluginManager().registerEvents(new MuteListener(plugin), plugin);
         }
         plugin.getServer().getPluginManager().registerEvents(new VersionCheckUtil(plugin), plugin);
+        LangUpdateNotice langUpdateNotice = new LangUpdateNotice(plugin);
+        plugin.setLangUpdateNotice(langUpdateNotice);
+        plugin.getServer().getPluginManager().registerEvents(langUpdateNotice, plugin);
         if (plugin.getConfigManager().isVanishEnabled()) {
             plugin.getServer().getPluginManager().registerEvents(new VanishTabCompleteListener(plugin), plugin);
         }

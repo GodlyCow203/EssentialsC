@@ -66,7 +66,7 @@ public class HomesCommand extends Command {
 
                 player.sendMessage(lang.get(player, "homes.list.header",
                         Map.of("used", String.valueOf(usedCount), "limit", limit)));
-                player.sendMessage(lang.get(player, "homes.list.separator"));
+                lang.sendLine(player, lang.get(player, "homes.list.separator"));
 
                 if (hasBed) {
                     player.sendMessage(lang.get(player, "homes.list.entry",
@@ -86,7 +86,7 @@ public class HomesCommand extends Command {
                                     "z", String.valueOf((int) home.getZ()))));
                 }
 
-                player.sendMessage(lang.get(player, "homes.list.footer",
+                lang.sendLine(player, lang.get(player, "homes.list.footer",
                         Map.of("count", String.valueOf(homes.size()))));
             }, null);
         });

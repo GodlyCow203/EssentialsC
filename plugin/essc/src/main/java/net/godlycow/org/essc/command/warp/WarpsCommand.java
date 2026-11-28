@@ -78,12 +78,12 @@ public class WarpsCommand extends Command {
                         .append(" ").append(plugin.getConfigManager().getCurrencyPlural());
             }
             sb.append("'>");
-            sb.append("<color:#06FFA5>").append(w.getName()).append("</color>");
+            sb.append("<#FFD000>").append(w.getName());
             sb.append("</hover>");
             sb.append("</click>");
 
             if (i < pageWarps.size() - 1) {
-                sb.append("<color:#888888>, </color>");
+                sb.append("<dark_gray>, ");
             }
 
             if ((i + 1) % 5 == 0 && i < pageWarps.size() - 1) {
@@ -119,12 +119,12 @@ public class WarpsCommand extends Command {
                 Warp w = categoryWarps.get(i);
                 sb.append("<click:run_command:/warp ").append(w.getName()).append(">");
                 sb.append("<hover:show_text:'").append(w.getLocation().getWorld().getName()).append("'>");
-                sb.append("<color:#FFE66D>").append(w.getName()).append("</color>");
+                sb.append("<#FFD000>").append(w.getName());
                 sb.append("</hover>");
                 sb.append("</click>");
 
                 if (i < categoryWarps.size() - 1) {
-                    sb.append("<color:#888888>, </color>");
+                    sb.append("<dark_gray>, ");
                 }
             }
             player.sendMessage(mm.deserialize(sb.toString()));
@@ -136,16 +136,16 @@ public class WarpsCommand extends Command {
     private void sendPageFooter(Player player, int page, PaginatedList<Warp> paged) {
         if (paged.getTotalPages() <= 1) return;
 
-        StringBuilder footer = new StringBuilder("<gray>Page <white>")
-                .append(page).append("</white>/").append(paged.getTotalPages());
+        StringBuilder footer = new StringBuilder("<white>Page <#FFD000>")
+                .append(page).append(" <white>of <#FFD000>").append(paged.getTotalPages());
 
         if (paged.hasPreviousPage(page)) {
             footer.append("  <click:run_command:/warps ").append(page - 1)
-                    .append("><gray>[</gray><white>←</white><gray>]</gray></click>");
+                    .append("><dark_gray>[<#FFD000>←<dark_gray>]</click>");
         }
         if (paged.hasNextPage(page)) {
             footer.append("  <click:run_command:/warps ").append(page + 1)
-                    .append("><gray>[</gray><white>→</white><gray>]</gray></click>");
+                    .append("><dark_gray>[<#FFD000>→<dark_gray>]</click>");
         }
 
         player.sendMessage(mm.deserialize(footer.toString()));

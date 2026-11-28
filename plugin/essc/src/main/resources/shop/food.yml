@@ -297,7 +297,7 @@ items:
 
   cod:
     material: COD
-    name: "<#C0C0C0>Raw Cod"
+    name: "<white>Raw Cod"
     buy-price: 4
     sell-price: 2
     slot: 21

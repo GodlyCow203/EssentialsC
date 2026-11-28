@@ -1,7 +1,7 @@
 items:
   wooden_sword:
     material: WOODEN_SWORD
-    name: "<color:#8B4513>Wooden Sword"
+    name: "<#8B4513>Wooden Sword"
     buy-price: 200
     sell-price: 65
     slot: 10
@@ -9,7 +9,7 @@ items:
 
   stone_sword:
     material: STONE_SWORD
-    name: "<color:#808080>Stone Sword"
+    name: "<white>Stone Sword"
     buy-price: 400
     sell-price: 130
     slot: 11
@@ -17,7 +17,7 @@ items:
 
   iron_sword:
     material: IRON_SWORD
-    name: "<color:#C0C0C0>Iron Sword"
+    name: "<white>Iron Sword"
     buy-price: 1500
     sell-price: 500
     slot: 12
@@ -25,7 +25,7 @@ items:
 
   golden_sword:
     material: GOLDEN_SWORD
-    name: "<color:#FFD700>Golden Sword"
+    name: "<#FFD700>Golden Sword"
     buy-price: 2800
     sell-price: 900
     slot: 14
@@ -33,7 +33,7 @@ items:
 
   diamond_sword:
     material: DIAMOND_SWORD
-    name: "<color:#00CED1>Diamond Sword"
+    name: "<#00CED1>Diamond Sword"
     buy-price: 7000
     sell-price: 2300
     slot: 15
@@ -41,7 +41,7 @@ items:
 
   netherite_sword:
     material: NETHERITE_SWORD
-    name: "<color:#4B0082>Netherite Sword"
+    name: "<#4B0082>Netherite Sword"
     buy-price: 18000
     sell-price: 6000
     slot: 16
@@ -49,7 +49,7 @@ items:
 
   leather_helmet:
     material: LEATHER_HELMET
-    name: "<color:#8B4513>Leather Helmet"
+    name: "<#8B4513>Leather Helmet"
     buy-price: 300
     sell-price: 100
     slot: 19
@@ -57,7 +57,7 @@ items:
 
   chainmail_helmet:
     material: CHAINMAIL_HELMET
-    name: "<color:#A9A9A9>Chainmail Helmet"
+    name: "<white>Chainmail Helmet"
     buy-price: 800
     sell-price: 250
     slot: 20
@@ -65,7 +65,7 @@ items:
 
   iron_helmet:
     material: IRON_HELMET
-    name: "<color:#C0C0C0>Iron Helmet"
+    name: "<white>Iron Helmet"
     buy-price: 2000
     sell-price: 650
     slot: 21
@@ -73,7 +73,7 @@ items:
 
   golden_helmet:
     material: GOLDEN_HELMET
-    name: "<color:#FFD700>Golden Helmet"
+    name: "<#FFD700>Golden Helmet"
     buy-price: 3500
     sell-price: 1100
     slot: 23
@@ -81,7 +81,7 @@ items:
 
   diamond_helmet:
     material: DIAMOND_HELMET
-    name: "<color:#00CED1>Diamond Helmet"
+    name: "<#00CED1>Diamond Helmet"
     buy-price: 8500
     sell-price: 2800
     slot: 24
@@ -89,7 +89,7 @@ items:
 
   netherite_helmet:
     material: NETHERITE_HELMET
-    name: "<color:#4B0082>Netherite Helmet"
+    name: "<#4B0082>Netherite Helmet"
     buy-price: 20000
     sell-price: 6500
     slot: 25
@@ -97,7 +97,7 @@ items:
 
   leather_chestplate:
     material: LEATHER_CHESTPLATE
-    name: "<color:#8B4513>Leather Chestplate"
+    name: "<#8B4513>Leather Chestplate"
     buy-price: 480
     sell-price: 160
     slot: 28
@@ -105,7 +105,7 @@ items:
 
   chainmail_chestplate:
     material: CHAINMAIL_CHESTPLATE
-    name: "<color:#A9A9A9>Chainmail Chestplate"
+    name: "<white>Chainmail Chestplate"
     buy-price: 1200
     sell-price: 400
     slot: 29
@@ -113,7 +113,7 @@ items:
 
   iron_chestplate:
     material: IRON_CHESTPLATE
-    name: "<color:#C0C0C0>Iron Chestplate"
+    name: "<white>Iron Chestplate"
     buy-price: 3200
     sell-price: 1050
     slot: 30
@@ -121,7 +121,7 @@ items:
 
   golden_chestplate:
     material: GOLDEN_CHESTPLATE
-    name: "<color:#FFD700>Golden Chestplate"
+    name: "<#FFD700>Golden Chestplate"
     buy-price: 5600
     sell-price: 1850
     slot: 32
@@ -129,7 +129,7 @@ items:
 
   diamond_chestplate:
     material: DIAMOND_CHESTPLATE
-    name: "<color:#00CED1>Diamond Chestplate"
+    name: "<#00CED1>Diamond Chestplate"
     buy-price: 13000
     sell-price: 4300
     slot: 33
@@ -137,7 +137,7 @@ items:
 
   netherite_chestplate:
     material: NETHERITE_CHESTPLATE
-    name: "<color:#4B0082>Netherite Chestplate"
+    name: "<#4B0082>Netherite Chestplate"
     buy-price: 32000
     sell-price: 10500
     slot: 34
@@ -145,7 +145,7 @@ items:
 
   leather_leggings:
     material: LEATHER_LEGGINGS
-    name: "<color:#8B4513>Leather Leggings"
+    name: "<#8B4513>Leather Leggings"
     buy-price: 420
     sell-price: 140
     slot: 37
@@ -153,7 +153,7 @@ items:
 
   chainmail_leggings:
     material: CHAINMAIL_LEGGINGS
-    name: "<color:#A9A9A9>Chainmail Leggings"
+    name: "<white>Chainmail Leggings"
     buy-price: 1050
     sell-price: 350
     slot: 38
@@ -161,7 +161,7 @@ items:
 
   iron_leggings:
     material: IRON_LEGGINGS
-    name: "<color:#C0C0C0>Iron Leggings"
+    name: "<white>Iron Leggings"
     buy-price: 2800
     sell-price: 900
     slot: 39
@@ -169,7 +169,7 @@ items:
 
   golden_leggings:
     material: GOLDEN_LEGGINGS
-    name: "<color:#FFD700>Golden Leggings"
+    name: "<#FFD700>Golden Leggings"
     buy-price: 4900
     sell-price: 1600
     slot: 41
@@ -177,7 +177,7 @@ items:
 
   diamond_leggings:
     material: DIAMOND_LEGGINGS
-    name: "<color:#00CED1>Diamond Leggings"
+    name: "<#00CED1>Diamond Leggings"
     buy-price: 11500
     sell-price: 3800
     slot: 42
@@ -185,7 +185,7 @@ items:
 
   netherite_leggings:
     material: NETHERITE_LEGGINGS
-    name: "<color:#4B0082>Netherite Leggings"
+    name: "<#4B0082>Netherite Leggings"
     buy-price: 28000
     sell-price: 9200
     slot: 43
@@ -193,7 +193,7 @@ items:
 
   leather_boots:
     material: LEATHER_BOOTS
-    name: "<color:#8B4513>Leather Boots"
+    name: "<#8B4513>Leather Boots"
     buy-price: 360
     sell-price: 120
     slot: 10
@@ -201,7 +201,7 @@ items:
 
   chainmail_boots:
     material: CHAINMAIL_BOOTS
-    name: "<color:#A9A9A9>Chainmail Boots"
+    name: "<white>Chainmail Boots"
     buy-price: 900
     sell-price: 300
     slot: 11
@@ -209,7 +209,7 @@ items:
 
   iron_boots:
     material: IRON_BOOTS
-    name: "<color:#C0C0C0>Iron Boots"
+    name: "<white>Iron Boots"
     buy-price: 2400
     sell-price: 800
     slot: 12
@@ -217,7 +217,7 @@ items:
 
   golden_boots:
     material: GOLDEN_BOOTS
-    name: "<color:#FFD700>Golden Boots"
+    name: "<#FFD700>Golden Boots"
     buy-price: 4200
     sell-price: 1400
     slot: 14
@@ -225,7 +225,7 @@ items:
 
   diamond_boots:
     material: DIAMOND_BOOTS
-    name: "<color:#00CED1>Diamond Boots"
+    name: "<#00CED1>Diamond Boots"
     buy-price: 10000
     sell-price: 3300
     slot: 15
@@ -233,7 +233,7 @@ items:
 
   netherite_boots:
     material: NETHERITE_BOOTS
-    name: "<color:#4B0082>Netherite Boots"
+    name: "<#4B0082>Netherite Boots"
     buy-price: 25000
     sell-price: 8200
     slot: 16
@@ -241,7 +241,7 @@ items:
 
   bow:
     material: BOW
-    name: "<color:#8B4513>Bow"
+    name: "<#8B4513>Bow"
     buy-price: 1200
     sell-price: 400
     slot: 19
@@ -249,7 +249,7 @@ items:
 
   crossbow:
     material: CROSSBOW
-    name: "<color:#696969>Crossbow"
+    name: "<#696969>Crossbow"
     buy-price: 2500
     sell-price: 800
     slot: 20
@@ -257,7 +257,7 @@ items:
 
   arrow:
     material: ARROW
-    name: "<color:#D3D3D3>Arrow"
+    name: "<#D3D3D3>Arrow"
     buy-price: 10
     sell-price: 3
     slot: 21
@@ -265,7 +265,7 @@ items:
 
   spectral_arrow:
     material: SPECTRAL_ARROW
-    name: "<color:#FFD700>Spectral Arrow"
+    name: "<#FFD700>Spectral Arrow"
     buy-price: 50
     sell-price: 15
     slot: 23
@@ -273,7 +273,7 @@ items:
 
   tipped_arrow:
     material: TIPPED_ARROW
-    name: "<color:#9932CC>Tipped Arrow"
+    name: "<#9932CC>Tipped Arrow"
     buy-price: 150
     sell-price: 50
     slot: 24
@@ -281,7 +281,7 @@ items:
 
   shield:
     material: SHIELD
-    name: "<color:#8B4513>Shield"
+    name: "<#8B4513>Shield"
     buy-price: 1500
     sell-price: 500
     slot: 25
@@ -289,7 +289,7 @@ items:
 
   trident:
     material: TRIDENT
-    name: "<color:#00CED1>Trident"
+    name: "<#00CED1>Trident"
     buy-price: 8000
     sell-price: 2500
     slot: 28
@@ -297,7 +297,7 @@ items:
 
   mace:
     material: MACE
-    name: "<color:#4B0082>Mace"
+    name: "<#4B0082>Mace"
     buy-price: 18000
     sell-price: 6000
     slot: 29
@@ -305,7 +305,7 @@ items:
 
   turtle_helmet:
     material: TURTLE_HELMET
-    name: "<color:#228B22>Turtle Helmet"
+    name: "<#228B22>Turtle Helmet"
     buy-price: 5000
     sell-price: 1600
     slot: 30
@@ -313,7 +313,7 @@ items:
 
   totem_of_undying:
     material: TOTEM_OF_UNDYING
-    name: "<color:#FFD700>Totem of Undying"
+    name: "<#FFD700>Totem of Undying"
     buy-price: 50000
     sell-price: 15000
     slot: 32
@@ -321,7 +321,7 @@ items:
 
   arrow_bundle:
     material: ARROW
-    name: "<color:#D3D3D3>Arrow (x64)"
+    name: "<#D3D3D3>Arrow (x64)"
     buy-price: 500
     sell-price: 150
     slot: 33

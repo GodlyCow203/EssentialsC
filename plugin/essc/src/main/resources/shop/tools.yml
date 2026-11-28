@@ -1,7 +1,7 @@
 items:
   wooden_pickaxe:
     material: WOODEN_PICKAXE
-    name: "<color:#8B4513>Wooden Pickaxe"
+    name: "<#8B4513>Wooden Pickaxe"
     buy-price: 150
     sell-price: 50
     slot: 10
@@ -9,7 +9,7 @@ items:
 
   stone_pickaxe:
     material: STONE_PICKAXE
-    name: "<color:#808080>Stone Pickaxe"
+    name: "<white>Stone Pickaxe"
     buy-price: 300
     sell-price: 100
     slot: 11
@@ -17,7 +17,7 @@ items:
 
   iron_pickaxe:
     material: IRON_PICKAXE
-    name: "<color:#C0C0C0>Iron Pickaxe"
+    name: "<white>Iron Pickaxe"
     buy-price: 1200
     sell-price: 400
     slot: 12
@@ -25,7 +25,7 @@ items:
 
   golden_pickaxe:
     material: GOLDEN_PICKAXE
-    name: "<color:#FFD700>Golden Pickaxe"
+    name: "<#FFD700>Golden Pickaxe"
     buy-price: 2500
     sell-price: 800
     slot: 14
@@ -33,7 +33,7 @@ items:
 
   diamond_pickaxe:
     material: DIAMOND_PICKAXE
-    name: "<color:#00CED1>Diamond Pickaxe"
+    name: "<#00CED1>Diamond Pickaxe"
     buy-price: 6000
     sell-price: 2000
     slot: 15
@@ -41,7 +41,7 @@ items:
 
   netherite_pickaxe:
     material: NETHERITE_PICKAXE
-    name: "<color:#4B0082>Netherite Pickaxe"
+    name: "<#4B0082>Netherite Pickaxe"
     buy-price: 15000
     sell-price: 5000
     slot: 16
@@ -49,7 +49,7 @@ items:
 
   wooden_axe:
     material: WOODEN_AXE
-    name: "<color:#8B4513>Wooden Axe"
+    name: "<#8B4513>Wooden Axe"
     buy-price: 150
     sell-price: 50
     slot: 19
@@ -57,7 +57,7 @@ items:
 
   stone_axe:
     material: STONE_AXE
-    name: "<color:#808080>Stone Axe"
+    name: "<white>Stone Axe"
     buy-price: 300
     sell-price: 100
     slot: 20
@@ -65,7 +65,7 @@ items:
 
   iron_axe:
     material: IRON_AXE
-    name: "<color:#C0C0C0>Iron Axe"
+    name: "<white>Iron Axe"
     buy-price: 1200
     sell-price: 400
     slot: 21
@@ -73,7 +73,7 @@ items:
 
   golden_axe:
     material: GOLDEN_AXE
-    name: "<color:#FFD700>Golden Axe"
+    name: "<#FFD700>Golden Axe"
     buy-price: 2500
     sell-price: 800
     slot: 23
@@ -81,7 +81,7 @@ items:
 
   diamond_axe:
     material: DIAMOND_AXE
-    name: "<color:#00CED1>Diamond Axe"
+    name: "<#00CED1>Diamond Axe"
     buy-price: 6000
     sell-price: 2000
     slot: 24
@@ -89,7 +89,7 @@ items:
 
   netherite_axe:
     material: NETHERITE_AXE
-    name: "<color:#4B0082>Netherite Axe"
+    name: "<#4B0082>Netherite Axe"
     buy-price: 15000
     sell-price: 5000
     slot: 25
@@ -97,7 +97,7 @@ items:
 
   wooden_shovel:
     material: WOODEN_SHOVEL
-    name: "<color:#8B4513>Wooden Shovel"
+    name: "<#8B4513>Wooden Shovel"
     buy-price: 100
     sell-price: 35
     slot: 28
@@ -105,7 +105,7 @@ items:
 
   stone_shovel:
     material: STONE_SHOVEL
-    name: "<color:#808080>Stone Shovel"
+    name: "<white>Stone Shovel"
     buy-price: 220
     sell-price: 75
     slot: 29
@@ -113,7 +113,7 @@ items:
 
   iron_shovel:
     material: IRON_SHOVEL
-    name: "<color:#C0C0C0>Iron Shovel"
+    name: "<white>Iron Shovel"
     buy-price: 800
     sell-price: 280
     slot: 30
@@ -121,7 +121,7 @@ items:
 
   golden_shovel:
     material: GOLDEN_SHOVEL
-    name: "<color:#FFD700>Golden Shovel"
+    name: "<#FFD700>Golden Shovel"
     buy-price: 1800
     sell-price: 600
     slot: 32
@@ -129,7 +129,7 @@ items:
 
   diamond_shovel:
     material: DIAMOND_SHOVEL
-    name: "<color:#00CED1>Diamond Shovel"
+    name: "<#00CED1>Diamond Shovel"
     buy-price: 4500
     sell-price: 1500
     slot: 33
@@ -137,7 +137,7 @@ items:
 
   netherite_shovel:
     material: NETHERITE_SHOVEL
-    name: "<color:#4B0082>Netherite Shovel"
+    name: "<#4B0082>Netherite Shovel"
     buy-price: 12000
     sell-price: 4000
     slot: 34
@@ -145,7 +145,7 @@ items:
 
   wooden_hoe:
     material: WOODEN_HOE
-    name: "<color:#8B4513>Wooden Hoe"
+    name: "<#8B4513>Wooden Hoe"
     buy-price: 100
     sell-price: 35
     slot: 37
@@ -153,7 +153,7 @@ items:
 
   stone_hoe:
     material: STONE_HOE
-    name: "<color:#808080>Stone Hoe"
+    name: "<white>Stone Hoe"
     buy-price: 220
     sell-price: 75
     slot: 38
@@ -161,7 +161,7 @@ items:
 
   iron_hoe:
     material: IRON_HOE
-    name: "<color:#C0C0C0>Iron Hoe"
+    name: "<white>Iron Hoe"
     buy-price: 800
     sell-price: 280
     slot: 39
@@ -169,7 +169,7 @@ items:
 
   golden_hoe:
     material: GOLDEN_HOE
-    name: "<color:#FFD700>Golden Hoe"
+    name: "<#FFD700>Golden Hoe"
     buy-price: 1800
     sell-price: 600
     slot: 41
@@ -177,7 +177,7 @@ items:
 
   diamond_hoe:
     material: DIAMOND_HOE
-    name: "<color:#00CED1>Diamond Hoe"
+    name: "<#00CED1>Diamond Hoe"
     buy-price: 4500
     sell-price: 1500
     slot: 42
@@ -185,7 +185,7 @@ items:
 
   netherite_hoe:
     material: NETHERITE_HOE
-    name: "<color:#4B0082>Netherite Hoe"
+    name: "<#4B0082>Netherite Hoe"
     buy-price: 12000
     sell-price: 4000
     slot: 43
@@ -193,7 +193,7 @@ items:
 
   trident:
     material: TRIDENT
-    name: "<color:#00CED1>Trident"
+    name: "<#00CED1>Trident"
     buy-price: 8000
     sell-price: 2500
     slot: 10
@@ -201,7 +201,7 @@ items:
 
   mace:
     material: MACE
-    name: "<color:#4B0082>Mace"
+    name: "<#4B0082>Mace"
     buy-price: 18000
     sell-price: 6000
     slot: 11
@@ -209,7 +209,7 @@ items:
 
   bow:
     material: BOW
-    name: "<color:#8B4513>Bow"
+    name: "<#8B4513>Bow"
     buy-price: 1200
     sell-price: 400
     slot: 12
@@ -217,7 +217,7 @@ items:
 
   crossbow:
     material: CROSSBOW
-    name: "<color:#696969>Crossbow"
+    name: "<#696969>Crossbow"
     buy-price: 2500
     sell-price: 800
     slot: 14
@@ -225,7 +225,7 @@ items:
 
   shield:
     material: SHIELD
-    name: "<color:#8B4513>Shield"
+    name: "<#8B4513>Shield"
     buy-price: 1500
     sell-price: 500
     slot: 15
@@ -233,7 +233,7 @@ items:
 
   elytra:
     material: ELYTRA
-    name: "<color:#9932CC>Elytra"
+    name: "<#9932CC>Elytra"
     buy-price: 25000
     sell-price: 8000
     slot: 16
@@ -241,7 +241,7 @@ items:
 
   shears:
     material: SHEARS
-    name: "<color:#C0C0C0>Shears"
+    name: "<white>Shears"
     buy-price: 600
     sell-price: 200
     slot: 19
@@ -249,7 +249,7 @@ items:
 
   flint_and_steel:
     material: FLINT_AND_STEEL
-    name: "<color:#FF4500>Flint and Steel"
+    name: "<#FF4500>Flint and Steel"
     buy-price: 450
     sell-price: 150
     slot: 20
@@ -257,7 +257,7 @@ items:
 
   fishing_rod:
     material: FISHING_ROD
-    name: "<color:#8B4513>Fishing Rod"
+    name: "<#8B4513>Fishing Rod"
     buy-price: 900
     sell-price: 300
     slot: 21
@@ -265,7 +265,7 @@ items:
 
   brush:
     material: BRUSH
-    name: "<color:#D2B48C>Brush"
+    name: "<#D2B48C>Brush"
     buy-price: 2000
     sell-price: 650
     slot: 23
@@ -273,7 +273,7 @@ items:
 
   spyglass:
     material: SPYGLASS
-    name: "<color:#708090>Spyglass"
+    name: "<#708090>Spyglass"
     buy-price: 1800
     sell-price: 600
     slot: 24
@@ -281,7 +281,7 @@ items:
 
   carrot_on_a_stick:
     material: CARROT_ON_A_STICK
-    name: "<color:#FF8C00>Carrot on a Stick"
+    name: "<#FF8C00>Carrot on a Stick"
     buy-price: 1200
     sell-price: 400
     slot: 25
@@ -289,7 +289,7 @@ items:
 
   warped_fungus_on_a_stick:
     material: WARPED_FUNGUS_ON_A_STICK
-    name: "<color:#00CED1>Warped Fungus on a Stick"
+    name: "<#00CED1>Warped Fungus on a Stick"
     buy-price: 1500
     sell-price: 500
     slot: 28

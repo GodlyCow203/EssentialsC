@@ -243,14 +243,14 @@ public class ShopManager {
         ConfigurationSection categories = config.createSection("categories");
 
         ConfigurationSection farming = categories.createSection("farming");
-        farming.set("name", "<color:#06FFA5>Farming");
+        farming.set("name", "<b><#FFD000>Farming");
         farming.set("material", "WHEAT");
         farming.set("slot", 20);
         farming.set("file", "farming.yml");
         farming.set("lore", Arrays.asList(
-                "<color:#AAAAAA>Buy and sell farming items",
+                "<white>Buy and sell farming items",
                 "",
-                "<color:#FFE66D>Click to open"
+                "<dark_gray>» <#FFD000>Click to open"
         ));
 
         try {

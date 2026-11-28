@@ -8,7 +8,7 @@ items:
   #   material: SUNFLOWER
   #   name: "Fancy Decoration"
   #   lore:
-  #     - "<gray>This item is pure decoration"
+  #     - "<white>This item is pure decoration"
   #   slot: 4
   #   glow: true
   #   decoration: true

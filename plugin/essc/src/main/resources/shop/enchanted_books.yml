@@ -3,9 +3,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       protection: 1
-    name: "<color:#1E90FF>Protection I"
+    name: "<#1E90FF>Protection I"
     lore:
-      - "<color:#888888>Reduces damage"
+      - "<white>Reduces damage"
     buy-price: 5000
     sell-price: 1000
     slot: 10
@@ -15,9 +15,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       protection: 2
-    name: "<color:#1E90FF>Protection II"
+    name: "<#1E90FF>Protection II"
     lore:
-      - "<color:#888888>Reduces damage"
+      - "<white>Reduces damage"
     buy-price: 8000
     sell-price: 1600
     slot: 11
@@ -27,9 +27,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       protection: 3
-    name: "<color:#1E90FF>Protection III"
+    name: "<#1E90FF>Protection III"
     lore:
-      - "<color:#888888>Reduces damage"
+      - "<white>Reduces damage"
     buy-price: 12000
     sell-price: 2400
     slot: 12
@@ -39,9 +39,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       protection: 4
-    name: "<color:#1E90FF>Protection IV"
+    name: "<#1E90FF>Protection IV"
     lore:
-      - "<color:#888888>Reduces damage"
+      - "<white>Reduces damage"
     buy-price: 20000
     sell-price: 4000
     slot: 13
@@ -51,9 +51,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_protection: 1
-    name: "<color:#FF4500>Fire Protection I"
+    name: "<#FF4500>Fire Protection I"
     lore:
-      - "<color:#888888>Reduces fire damage"
+      - "<white>Reduces fire damage"
     buy-price: 4000
     sell-price: 800
     slot: 14
@@ -63,9 +63,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_protection: 2
-    name: "<color:#FF4500>Fire Protection II"
+    name: "<#FF4500>Fire Protection II"
     lore:
-      - "<color:#888888>Reduces fire damage"
+      - "<white>Reduces fire damage"
     buy-price: 6000
     sell-price: 1200
     slot: 15
@@ -75,9 +75,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_protection: 3
-    name: "<color:#FF4500>Fire Protection III"
+    name: "<#FF4500>Fire Protection III"
     lore:
-      - "<color:#888888>Reduces fire damage"
+      - "<white>Reduces fire damage"
     buy-price: 9000
     sell-price: 1800
     slot: 16
@@ -87,9 +87,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_protection: 4
-    name: "<color:#FF4500>Fire Protection IV"
+    name: "<#FF4500>Fire Protection IV"
     lore:
-      - "<color:#888888>Reduces fire damage"
+      - "<white>Reduces fire damage"
     buy-price: 15000
     sell-price: 3000
     slot: 19
@@ -99,9 +99,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       blast_protection: 1
-    name: "<color:#8B0000>Blast Protection I"
+    name: "<#8B0000>Blast Protection I"
     lore:
-      - "<color:#888888>Reduces explosion damage"
+      - "<white>Reduces explosion damage"
     buy-price: 4000
     sell-price: 800
     slot: 20
@@ -111,9 +111,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       blast_protection: 2
-    name: "<color:#8B0000>Blast Protection II"
+    name: "<#8B0000>Blast Protection II"
     lore:
-      - "<color:#888888>Reduces explosion damage"
+      - "<white>Reduces explosion damage"
     buy-price: 6000
     sell-price: 1200
     slot: 21
@@ -123,9 +123,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       blast_protection: 3
-    name: "<color:#8B0000>Blast Protection III"
+    name: "<#8B0000>Blast Protection III"
     lore:
-      - "<color:#888888>Reduces explosion damage"
+      - "<white>Reduces explosion damage"
     buy-price: 9000
     sell-price: 1800
     slot: 22
@@ -135,9 +135,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       blast_protection: 4
-    name: "<color:#8B0000>Blast Protection IV"
+    name: "<#8B0000>Blast Protection IV"
     lore:
-      - "<color:#888888>Reduces explosion damage"
+      - "<white>Reduces explosion damage"
     buy-price: 15000
     sell-price: 3000
     slot: 23
@@ -147,9 +147,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       projectile_protection: 1
-    name: "<color:#2F4F4F>Projectile Protection I"
+    name: "<#2F4F4F>Projectile Protection I"
     lore:
-      - "<color:#888888>Reduces projectile damage"
+      - "<white>Reduces projectile damage"
     buy-price: 4000
     sell-price: 800
     slot: 24
@@ -159,9 +159,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       projectile_protection: 2
-    name: "<color:#2F4F4F>Projectile Protection II"
+    name: "<#2F4F4F>Projectile Protection II"
     lore:
-      - "<color:#888888>Reduces projectile damage"
+      - "<white>Reduces projectile damage"
     buy-price: 6000
     sell-price: 1200
     slot: 25
@@ -171,9 +171,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       projectile_protection: 3
-    name: "<color:#2F4F4F>Projectile Protection III"
+    name: "<#2F4F4F>Projectile Protection III"
     lore:
-      - "<color:#888888>Reduces projectile damage"
+      - "<white>Reduces projectile damage"
     buy-price: 9000
     sell-price: 1800
     slot: 28
@@ -183,9 +183,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       projectile_protection: 4
-    name: "<color:#2F4F4F>Projectile Protection IV"
+    name: "<#2F4F4F>Projectile Protection IV"
     lore:
-      - "<color:#888888>Reduces projectile damage"
+      - "<white>Reduces projectile damage"
     buy-price: 15000
     sell-price: 3000
     slot: 29
@@ -195,9 +195,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       thorns: 1
-    name: "<color:#8B008B>Thorns I"
+    name: "<#8B008B>Thorns I"
     lore:
-      - "<color:#888888>Damages attackers"
+      - "<white>Damages attackers"
     buy-price: 6000
     sell-price: 1200
     slot: 30
@@ -207,9 +207,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       thorns: 2
-    name: "<color:#8B008B>Thorns II"
+    name: "<#8B008B>Thorns II"
     lore:
-      - "<color:#888888>Damages attackers"
+      - "<white>Damages attackers"
     buy-price: 10000
     sell-price: 2000
     slot: 31
@@ -219,9 +219,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       thorns: 3
-    name: "<color:#8B008B>Thorns III"
+    name: "<#8B008B>Thorns III"
     lore:
-      - "<color:#888888>Damages attackers"
+      - "<white>Damages attackers"
     buy-price: 16000
     sell-price: 3200
     slot: 32
@@ -231,9 +231,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       respiration: 1
-    name: "<color:#00CED1>Respiration I"
+    name: "<#00CED1>Respiration I"
     lore:
-      - "<color:#888888>Extended underwater breathing"
+      - "<white>Extended underwater breathing"
     buy-price: 5000
     sell-price: 1000
     slot: 33
@@ -243,9 +243,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       respiration: 2
-    name: "<color:#00CED1>Respiration II"
+    name: "<#00CED1>Respiration II"
     lore:
-      - "<color:#888888>Extended underwater breathing"
+      - "<white>Extended underwater breathing"
     buy-price: 8000
     sell-price: 1600
     slot: 34
@@ -255,9 +255,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       respiration: 3
-    name: "<color:#00CED1>Respiration III"
+    name: "<#00CED1>Respiration III"
     lore:
-      - "<color:#888888>Extended underwater breathing"
+      - "<white>Extended underwater breathing"
     buy-price: 12000
     sell-price: 2400
     slot: 37
@@ -267,9 +267,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       aqua_affinity: 1
-    name: "<color:#4682B4>Aqua Affinity"
+    name: "<#4682B4>Aqua Affinity"
     lore:
-      - "<color:#888888>Faster underwater mining"
+      - "<white>Faster underwater mining"
     buy-price: 15000
     sell-price: 3000
     slot: 38
@@ -279,9 +279,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       feather_falling: 1
-    name: "<color:#DDA0DD>Feather Falling I"
+    name: "<#DDA0DD>Feather Falling I"
     lore:
-      - "<color:#888888>Reduces fall damage"
+      - "<white>Reduces fall damage"
     buy-price: 5000
     sell-price: 1000
     slot: 39
@@ -291,9 +291,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       feather_falling: 2
-    name: "<color:#DDA0DD>Feather Falling II"
+    name: "<#DDA0DD>Feather Falling II"
     lore:
-      - "<color:#888888>Reduces fall damage"
+      - "<white>Reduces fall damage"
     buy-price: 8000
     sell-price: 1600
     slot: 40
@@ -303,9 +303,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       feather_falling: 3
-    name: "<color:#DDA0DD>Feather Falling III"
+    name: "<#DDA0DD>Feather Falling III"
     lore:
-      - "<color:#888888>Reduces fall damage"
+      - "<white>Reduces fall damage"
     buy-price: 12000
     sell-price: 2400
     slot: 41
@@ -315,9 +315,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       feather_falling: 4
-    name: "<color:#DDA0DD>Feather Falling IV"
+    name: "<#DDA0DD>Feather Falling IV"
     lore:
-      - "<color:#888888>Reduces fall damage"
+      - "<white>Reduces fall damage"
     buy-price: 18000
     sell-price: 3600
     slot: 42
@@ -327,9 +327,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       depth_strider: 1
-    name: "<color:#00FFFF>Depth Strider I"
+    name: "<#00FFFF>Depth Strider I"
     lore:
-      - "<color:#888888>Faster underwater movement"
+      - "<white>Faster underwater movement"
     buy-price: 6000
     sell-price: 1200
     slot: 43
@@ -339,9 +339,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       depth_strider: 2
-    name: "<color:#00FFFF>Depth Strider II"
+    name: "<#00FFFF>Depth Strider II"
     lore:
-      - "<color:#888888>Faster underwater movement"
+      - "<white>Faster underwater movement"
     buy-price: 10000
     sell-price: 2000
     slot: 21
@@ -352,9 +352,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       depth_strider: 3
-    name: "<color:#00FFFF>Depth Strider III"
+    name: "<#00FFFF>Depth Strider III"
     lore:
-      - "<color:#888888>Faster underwater movement"
+      - "<white>Faster underwater movement"
     buy-price: 16000
     sell-price: 3200
     slot: 10
@@ -364,9 +364,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       frost_walker: 1
-    name: "<color:#E0FFFF>Frost Walker I"
+    name: "<#E0FFFF>Frost Walker I"
     lore:
-      - "<color:#888888>Freezes water under feet"
+      - "<white>Freezes water under feet"
     buy-price: 12000
     sell-price: 2400
     slot: 11
@@ -376,9 +376,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       frost_walker: 2
-    name: "<color:#E0FFFF>Frost Walker II"
+    name: "<#E0FFFF>Frost Walker II"
     lore:
-      - "<color:#888888>Freezes water under feet"
+      - "<white>Freezes water under feet"
     buy-price: 20000
     sell-price: 4000
     slot: 12
@@ -388,9 +388,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       soul_speed: 1
-    name: "<color:#4B0082>Soul Speed I"
+    name: "<#4B0082>Soul Speed I"
     lore:
-      - "<color:#888888>Faster on soul sand"
+      - "<white>Faster on soul sand"
     buy-price: 8000
     sell-price: 1600
     slot: 13
@@ -400,9 +400,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       soul_speed: 2
-    name: "<color:#4B0082>Soul Speed II"
+    name: "<#4B0082>Soul Speed II"
     lore:
-      - "<color:#888888>Faster on soul sand"
+      - "<white>Faster on soul sand"
     buy-price: 13000
     sell-price: 2600
     slot: 14
@@ -412,9 +412,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       soul_speed: 3
-    name: "<color:#4B0082>Soul Speed III"
+    name: "<#4B0082>Soul Speed III"
     lore:
-      - "<color:#888888>Faster on soul sand"
+      - "<white>Faster on soul sand"
     buy-price: 20000
     sell-price: 4000
     slot: 15
@@ -424,9 +424,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       swift_sneak: 1
-    name: "<color:#2F2F2F>Swift Sneak I"
+    name: "<#2F2F2F>Swift Sneak I"
     lore:
-      - "<color:#888888>Faster sneaking"
+      - "<white>Faster sneaking"
     buy-price: 15000
     sell-price: 3000
     slot: 16
@@ -436,9 +436,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       swift_sneak: 2
-    name: "<color:#2F2F2F>Swift Sneak II"
+    name: "<#2F2F2F>Swift Sneak II"
     lore:
-      - "<color:#888888>Faster sneaking"
+      - "<white>Faster sneaking"
     buy-price: 25000
     sell-price: 5000
     slot: 19
@@ -448,9 +448,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       swift_sneak: 3
-    name: "<color:#2F2F2F>Swift Sneak III"
+    name: "<#2F2F2F>Swift Sneak III"
     lore:
-      - "<color:#888888>Faster sneaking"
+      - "<white>Faster sneaking"
     buy-price: 40000
     sell-price: 8000
     slot: 20
@@ -460,9 +460,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sharpness: 1
-    name: "<color:#DC143C>Sharpness I"
+    name: "<#DC143C>Sharpness I"
     lore:
-      - "<color:#888888>Increases damage"
+      - "<white>Increases damage"
     buy-price: 5000
     sell-price: 1000
     slot: 21
@@ -472,9 +472,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sharpness: 2
-    name: "<color:#DC143C>Sharpness II"
+    name: "<#DC143C>Sharpness II"
     lore:
-      - "<color:#888888>Increases damage"
+      - "<white>Increases damage"
     buy-price: 8000
     sell-price: 1600
     slot: 22
@@ -484,9 +484,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sharpness: 3
-    name: "<color:#DC143C>Sharpness III"
+    name: "<#DC143C>Sharpness III"
     lore:
-      - "<color:#888888>Increases damage"
+      - "<white>Increases damage"
     buy-price: 12000
     sell-price: 2400
     slot: 23
@@ -496,9 +496,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sharpness: 4
-    name: "<color:#DC143C>Sharpness IV"
+    name: "<#DC143C>Sharpness IV"
     lore:
-      - "<color:#888888>Increases damage"
+      - "<white>Increases damage"
     buy-price: 18000
     sell-price: 3600
     slot: 24
@@ -508,9 +508,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sharpness: 5
-    name: "<color:#DC143C>Sharpness V"
+    name: "<#DC143C>Sharpness V"
     lore:
-      - "<color:#888888>Increases damage"
+      - "<white>Increases damage"
     buy-price: 30000
     sell-price: 6000
     slot: 25
@@ -520,9 +520,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       smite: 1
-    name: "<color:#FFD700>Smite I"
+    name: "<#FFD700>Smite I"
     lore:
-      - "<color:#888888>Damage to undead"
+      - "<white>Damage to undead"
     buy-price: 4000
     sell-price: 800
     slot: 28
@@ -532,9 +532,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       smite: 2
-    name: "<color:#FFD700>Smite II"
+    name: "<#FFD700>Smite II"
     lore:
-      - "<color:#888888>Damage to undead"
+      - "<white>Damage to undead"
     buy-price: 6000
     sell-price: 1200
     slot: 29
@@ -544,9 +544,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       smite: 3
-    name: "<color:#FFD700>Smite III"
+    name: "<#FFD700>Smite III"
     lore:
-      - "<color:#888888>Damage to undead"
+      - "<white>Damage to undead"
     buy-price: 9000
     sell-price: 1800
     slot: 30
@@ -556,9 +556,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       smite: 4
-    name: "<color:#FFD700>Smite IV"
+    name: "<#FFD700>Smite IV"
     lore:
-      - "<color:#888888>Damage to undead"
+      - "<white>Damage to undead"
     buy-price: 14000
     sell-price: 2800
     slot: 31
@@ -568,9 +568,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       smite: 5
-    name: "<color:#FFD700>Smite V"
+    name: "<#FFD700>Smite V"
     lore:
-      - "<color:#888888>Damage to undead"
+      - "<white>Damage to undead"
     buy-price: 22000
     sell-price: 4400
     slot: 32
@@ -580,9 +580,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       bane_of_arthropods: 1
-    name: "<color:#556B2F>Bane of Arthropods I"
+    name: "<#556B2F>Bane of Arthropods I"
     lore:
-      - "<color:#888888>Damage to spiders"
+      - "<white>Damage to spiders"
     buy-price: 4000
     sell-price: 800
     slot: 33
@@ -592,9 +592,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       bane_of_arthropods: 2
-    name: "<color:#556B2F>Bane of Arthropods II"
+    name: "<#556B2F>Bane of Arthropods II"
     lore:
-      - "<color:#888888>Damage to spiders"
+      - "<white>Damage to spiders"
     buy-price: 6000
     sell-price: 1200
     slot: 34
@@ -604,9 +604,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       bane_of_arthropods: 3
-    name: "<color:#556B2F>Bane of Arthropods III"
+    name: "<#556B2F>Bane of Arthropods III"
     lore:
-      - "<color:#888888>Damage to spiders"
+      - "<white>Damage to spiders"
     buy-price: 9000
     sell-price: 1800
     slot: 37
@@ -616,9 +616,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       bane_of_arthropods: 4
-    name: "<color:#556B2F>Bane of Arthropods IV"
+    name: "<#556B2F>Bane of Arthropods IV"
     lore:
-      - "<color:#888888>Damage to spiders"
+      - "<white>Damage to spiders"
     buy-price: 14000
     sell-price: 2800
     slot: 38
@@ -628,9 +628,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       bane_of_arthropods: 5
-    name: "<color:#556B2F>Bane of Arthropods V"
+    name: "<#556B2F>Bane of Arthropods V"
     lore:
-      - "<color:#888888>Damage to spiders"
+      - "<white>Damage to spiders"
     buy-price: 22000
     sell-price: 4400
     slot: 39
@@ -640,9 +640,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       knockback: 1
-    name: "<color:#D2691E>Knockback I"
+    name: "<#D2691E>Knockback I"
     lore:
-      - "<color:#888888>Knocks enemies back"
+      - "<white>Knocks enemies back"
     buy-price: 6000
     sell-price: 1200
     slot: 40
@@ -652,9 +652,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       knockback: 2
-    name: "<color:#D2691E>Knockback II"
+    name: "<#D2691E>Knockback II"
     lore:
-      - "<color:#888888>Knocks enemies back"
+      - "<white>Knocks enemies back"
     buy-price: 10000
     sell-price: 2000
     slot: 41
@@ -664,9 +664,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_aspect: 1
-    name: "<color:#FF4500>Fire Aspect I"
+    name: "<#FF4500>Fire Aspect I"
     lore:
-      - "<color:#888888>Sets target on fire"
+      - "<white>Sets target on fire"
     buy-price: 10000
     sell-price: 2000
     slot: 42
@@ -676,9 +676,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fire_aspect: 2
-    name: "<color:#FF4500>Fire Aspect II"
+    name: "<#FF4500>Fire Aspect II"
     lore:
-      - "<color:#888888>Sets target on fire"
+      - "<white>Sets target on fire"
     buy-price: 18000
     sell-price: 3600
     slot: 43
@@ -688,9 +688,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       looting: 1
-    name: "<color:#32CD32>Looting I"
+    name: "<#32CD32>Looting I"
     lore:
-      - "<color:#888888>More mob drops"
+      - "<white>More mob drops"
     buy-price: 12000
     sell-price: 2400
     slot: 22
@@ -700,9 +700,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       looting: 2
-    name: "<color:#32CD32>Looting II"
+    name: "<#32CD32>Looting II"
     lore:
-      - "<color:#888888>More mob drops"
+      - "<white>More mob drops"
     buy-price: 20000
     sell-price: 4000
     slot: 10
@@ -712,9 +712,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       looting: 3
-    name: "<color:#32CD32>Looting III"
+    name: "<#32CD32>Looting III"
     lore:
-      - "<color:#888888>More mob drops"
+      - "<white>More mob drops"
     buy-price: 35000
     sell-price: 7000
     slot: 11
@@ -724,9 +724,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sweeping_edge: 1
-    name: "<color:#B22222>Sweeping Edge I"
+    name: "<#B22222>Sweeping Edge I"
     lore:
-      - "<color:#888888>Increases sweeping damage"
+      - "<white>Increases sweeping damage"
     buy-price: 8000
     sell-price: 1600
     slot: 12
@@ -736,9 +736,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sweeping_edge: 2
-    name: "<color:#B22222>Sweeping Edge II"
+    name: "<#B22222>Sweeping Edge II"
     lore:
-      - "<color:#888888>Increases sweeping damage"
+      - "<white>Increases sweeping damage"
     buy-price: 14000
     sell-price: 2800
     slot: 13
@@ -748,9 +748,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       sweeping_edge: 3
-    name: "<color:#B22222>Sweeping Edge III"
+    name: "<#B22222>Sweeping Edge III"
     lore:
-      - "<color:#888888>Increases sweeping damage"
+      - "<white>Increases sweeping damage"
     buy-price: 25000
     sell-price: 5000
     slot: 14
@@ -760,9 +760,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       efficiency: 1
-    name: "<color:#FFD700>Efficiency I"
+    name: "<#FFD700>Efficiency I"
     lore:
-      - "<color:#888888>Faster mining"
+      - "<white>Faster mining"
     buy-price: 5000
     sell-price: 1000
     slot: 15
@@ -772,9 +772,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       efficiency: 2
-    name: "<color:#FFD700>Efficiency II"
+    name: "<#FFD700>Efficiency II"
     lore:
-      - "<color:#888888>Faster mining"
+      - "<white>Faster mining"
     buy-price: 8000
     sell-price: 1600
     slot: 16
@@ -784,9 +784,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       efficiency: 3
-    name: "<color:#FFD700>Efficiency III"
+    name: "<#FFD700>Efficiency III"
     lore:
-      - "<color:#888888>Faster mining"
+      - "<white>Faster mining"
     buy-price: 12000
     sell-price: 2400
     slot: 19
@@ -796,9 +796,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       efficiency: 4
-    name: "<color:#FFD700>Efficiency IV"
+    name: "<#FFD700>Efficiency IV"
     lore:
-      - "<color:#888888>Faster mining"
+      - "<white>Faster mining"
     buy-price: 18000
     sell-price: 3600
     slot: 20
@@ -808,9 +808,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       efficiency: 5
-    name: "<color:#FFD700>Efficiency V"
+    name: "<#FFD700>Efficiency V"
     lore:
-      - "<color:#888888>Faster mining"
+      - "<white>Faster mining"
     buy-price: 30000
     sell-price: 6000
     slot: 21
@@ -820,9 +820,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       silk_touch: 1
-    name: "<color:#E0FFFF>Silk Touch"
+    name: "<#E0FFFF>Silk Touch"
     lore:
-      - "<color:#888888>Mined blocks drop themselves"
+      - "<white>Mined blocks drop themselves"
     buy-price: 50000
     sell-price: 10000
     slot: 22
@@ -832,9 +832,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       unbreaking: 1
-    name: "<color:#4169E1>Unbreaking I"
+    name: "<#4169E1>Unbreaking I"
     lore:
-      - "<color:#888888>Increases durability"
+      - "<white>Increases durability"
     buy-price: 6000
     sell-price: 1200
     slot: 23
@@ -844,9 +844,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       unbreaking: 2
-    name: "<color:#4169E1>Unbreaking II"
+    name: "<#4169E1>Unbreaking II"
     lore:
-      - "<color:#888888>Increases durability"
+      - "<white>Increases durability"
     buy-price: 10000
     sell-price: 2000
     slot: 24
@@ -856,9 +856,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       unbreaking: 3
-    name: "<color:#4169E1>Unbreaking III"
+    name: "<#4169E1>Unbreaking III"
     lore:
-      - "<color:#888888>Increases durability"
+      - "<white>Increases durability"
     buy-price: 18000
     sell-price: 3600
     slot: 25
@@ -868,9 +868,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fortune: 1
-    name: "<color:#32CD32>Fortune I"
+    name: "<#32CD32>Fortune I"
     lore:
-      - "<color:#888888>More ore drops"
+      - "<white>More ore drops"
     buy-price: 12000
     sell-price: 2400
     slot: 28
@@ -880,9 +880,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fortune: 2
-    name: "<color:#32CD32>Fortune II"
+    name: "<#32CD32>Fortune II"
     lore:
-      - "<color:#888888>More ore drops"
+      - "<white>More ore drops"
     buy-price: 22000
     sell-price: 4400
     slot: 29
@@ -892,9 +892,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       fortune: 3
-    name: "<color:#32CD32>Fortune III"
+    name: "<#32CD32>Fortune III"
     lore:
-      - "<color:#888888>More ore drops"
+      - "<white>More ore drops"
     buy-price: 45000
     sell-price: 9000
     slot: 30
@@ -904,9 +904,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       mending: 1
-    name: "<color:#00FF7F>Mending"
+    name: "<#00FF7F>Mending"
     lore:
-      - "<color:#888888>Repairs with XP"
+      - "<white>Repairs with XP"
     buy-price: 60000
     sell-price: 12000
     slot: 31
@@ -916,9 +916,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       power: 1
-    name: "<color:#FF6347>Power I"
+    name: "<#FF6347>Power I"
     lore:
-      - "<color:#888888>Increases arrow damage"
+      - "<white>Increases arrow damage"
     buy-price: 5000
     sell-price: 1000
     slot: 32
@@ -928,9 +928,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       power: 2
-    name: "<color:#FF6347>Power II"
+    name: "<#FF6347>Power II"
     lore:
-      - "<color:#888888>Increases arrow damage"
+      - "<white>Increases arrow damage"
     buy-price: 8000
     sell-price: 1600
     slot: 33
@@ -940,9 +940,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       power: 3
-    name: "<color:#FF6347>Power III"
+    name: "<#FF6347>Power III"
     lore:
-      - "<color:#888888>Increases arrow damage"
+      - "<white>Increases arrow damage"
     buy-price: 12000
     sell-price: 2400
     slot: 34
@@ -952,9 +952,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       power: 4
-    name: "<color:#FF6347>Power IV"
+    name: "<#FF6347>Power IV"
     lore:
-      - "<color:#888888>Increases arrow damage"
+      - "<white>Increases arrow damage"
     buy-price: 18000
     sell-price: 3600
     slot: 37
@@ -964,9 +964,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       power: 5
-    name: "<color:#FF6347>Power V"
+    name: "<#FF6347>Power V"
     lore:
-      - "<color:#888888>Increases arrow damage"
+      - "<white>Increases arrow damage"
     buy-price: 30000
     sell-price: 6000
     slot: 38
@@ -976,9 +976,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       punch: 1
-    name: "<color:#FF8C00>Punch I"
+    name: "<#FF8C00>Punch I"
     lore:
-      - "<color:#888888>Knocks targets back"
+      - "<white>Knocks targets back"
     buy-price: 10000
     sell-price: 2000
     slot: 39
@@ -988,9 +988,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       punch: 2
-    name: "<color:#FF8C00>Punch II"
+    name: "<#FF8C00>Punch II"
     lore:
-      - "<color:#888888>Knocks targets back"
+      - "<white>Knocks targets back"
     buy-price: 18000
     sell-price: 3600
     slot: 40
@@ -1000,9 +1000,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       flame: 1
-    name: "<color:#FF4500>Flame"
+    name: "<#FF4500>Flame"
     lore:
-      - "<color:#888888>Arrows set fire"
+      - "<white>Arrows set fire"
     buy-price: 25000
     sell-price: 5000
     slot: 41
@@ -1012,9 +1012,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       infinity: 1
-    name: "<color:#191970>Infinity"
+    name: "<#191970>Infinity"
     lore:
-      - "<color:#888888>Infinite normal arrows"
+      - "<white>Infinite normal arrows"
     buy-price: 40000
     sell-price: 8000
     slot: 42
@@ -1024,9 +1024,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       loyalty: 1
-    name: "<color:#4169E1>Loyalty I"
+    name: "<#4169E1>Loyalty I"
     lore:
-      - "<color:#888888>Trident returns"
+      - "<white>Trident returns"
     buy-price: 10000
     sell-price: 2000
     slot: 43
@@ -1036,9 +1036,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       loyalty: 2
-    name: "<color:#4169E1>Loyalty II"
+    name: "<#4169E1>Loyalty II"
     lore:
-      - "<color:#888888>Trident returns faster"
+      - "<white>Trident returns faster"
     buy-price: 16000
     sell-price: 3200
     slot: 23
@@ -1048,9 +1048,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       loyalty: 3
-    name: "<color:#4169E1>Loyalty III"
+    name: "<#4169E1>Loyalty III"
     lore:
-      - "<color:#888888>Trident returns instantly"
+      - "<white>Trident returns instantly"
     buy-price: 26000
     sell-price: 5200
     slot: 10
@@ -1060,9 +1060,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       impaling: 1
-    name: "<color:#1E90FF>Impaling I"
+    name: "<#1E90FF>Impaling I"
     lore:
-      - "<color:#888888>Damage to aquatic mobs"
+      - "<white>Damage to aquatic mobs"
     buy-price: 6000
     sell-price: 1200
     slot: 11
@@ -1072,9 +1072,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       impaling: 2
-    name: "<color:#1E90FF>Impaling II"
+    name: "<#1E90FF>Impaling II"
     lore:
-      - "<color:#888888>Damage to aquatic mobs"
+      - "<white>Damage to aquatic mobs"
     buy-price: 9000
     sell-price: 1800
     slot: 12
@@ -1084,9 +1084,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       impaling: 3
-    name: "<color:#1E90FF>Impaling III"
+    name: "<#1E90FF>Impaling III"
     lore:
-      - "<color:#888888>Damage to aquatic mobs"
+      - "<white>Damage to aquatic mobs"
     buy-price: 14000
     sell-price: 2800
     slot: 13
@@ -1096,9 +1096,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       impaling: 4
-    name: "<color:#1E90FF>Impaling IV"
+    name: "<#1E90FF>Impaling IV"
     lore:
-      - "<color:#888888>Damage to aquatic mobs"
+      - "<white>Damage to aquatic mobs"
     buy-price: 22000
     sell-price: 4400
     slot: 14
@@ -1108,9 +1108,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       impaling: 5
-    name: "<color:#1E90FF>Impaling V"
+    name: "<#1E90FF>Impaling V"
     lore:
-      - "<color:#888888>Damage to aquatic mobs"
+      - "<white>Damage to aquatic mobs"
     buy-price: 35000
     sell-price: 7000
     slot: 15
@@ -1120,9 +1120,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       riptide: 1
-    name: "<color:#4682B4>Riptide I"
+    name: "<#4682B4>Riptide I"
     lore:
-      - "<color:#888888>Launch when throwing"
+      - "<white>Launch when throwing"
     buy-price: 15000
     sell-price: 3000
     slot: 16
@@ -1132,9 +1132,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       riptide: 2
-    name: "<color:#4682B4>Riptide II"
+    name: "<#4682B4>Riptide II"
     lore:
-      - "<color:#888888>Launch when throwing"
+      - "<white>Launch when throwing"
     buy-price: 24000
     sell-price: 4800
     slot: 19
@@ -1144,9 +1144,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       riptide: 3
-    name: "<color:#4682B4>Riptide III"
+    name: "<#4682B4>Riptide III"
     lore:
-      - "<color:#888888>Launch when throwing"
+      - "<white>Launch when throwing"
     buy-price: 38000
     sell-price: 7600
     slot: 20
@@ -1156,9 +1156,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       channeling: 1
-    name: "<color:#87CEEB>Channeling"
+    name: "<#87CEEB>Channeling"
     lore:
-      - "<color:#888888>Summons lightning"
+      - "<white>Summons lightning"
     buy-price: 45000
     sell-price: 9000
     slot: 21
@@ -1168,9 +1168,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       multishot: 1
-    name: "<color:#DAA520>Multishot"
+    name: "<#DAA520>Multishot"
     lore:
-      - "<color:#888888>Shoot 3 arrows"
+      - "<white>Shoot 3 arrows"
     buy-price: 35000
     sell-price: 7000
     slot: 22
@@ -1180,9 +1180,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       quick_charge: 1
-    name: "<color:#CD853F>Quick Charge I"
+    name: "<#CD853F>Quick Charge I"
     lore:
-      - "<color:#888888>Faster crossbow loading"
+      - "<white>Faster crossbow loading"
     buy-price: 8000
     sell-price: 1600
     slot: 23
@@ -1192,9 +1192,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       quick_charge: 2
-    name: "<color:#CD853F>Quick Charge II"
+    name: "<#CD853F>Quick Charge II"
     lore:
-      - "<color:#888888>Faster crossbow loading"
+      - "<white>Faster crossbow loading"
     buy-price: 14000
     sell-price: 2800
     slot: 24
@@ -1204,9 +1204,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       quick_charge: 3
-    name: "<color:#CD853F>Quick Charge III"
+    name: "<#CD853F>Quick Charge III"
     lore:
-      - "<color:#888888>Faster crossbow loading"
+      - "<white>Faster crossbow loading"
     buy-price: 25000
     sell-price: 5000
     slot: 25
@@ -1216,9 +1216,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       piercing: 1
-    name: "<color:#708090>Piercing I"
+    name: "<#708090>Piercing I"
     lore:
-      - "<color:#888888>Arrows pierce mobs"
+      - "<white>Arrows pierce mobs"
     buy-price: 8000
     sell-price: 1600
     slot: 28
@@ -1228,9 +1228,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       piercing: 2
-    name: "<color:#708090>Piercing II"
+    name: "<#708090>Piercing II"
     lore:
-      - "<color:#888888>Arrows pierce mobs"
+      - "<white>Arrows pierce mobs"
     buy-price: 13000
     sell-price: 2600
     slot: 29
@@ -1240,9 +1240,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       piercing: 3
-    name: "<color:#708090>Piercing III"
+    name: "<#708090>Piercing III"
     lore:
-      - "<color:#888888>Arrows pierce mobs"
+      - "<white>Arrows pierce mobs"
     buy-price: 20000
     sell-price: 4000
     slot: 30
@@ -1252,9 +1252,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       piercing: 4
-    name: "<color:#708090>Piercing IV"
+    name: "<#708090>Piercing IV"
     lore:
-      - "<color:#888888>Arrows pierce mobs"
+      - "<white>Arrows pierce mobs"
     buy-price: 32000
     sell-price: 6400
     slot: 31
@@ -1264,9 +1264,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       luck_of_the_sea: 1
-    name: "<color:#00FA9A>Luck of the Sea I"
+    name: "<#00FA9A>Luck of the Sea I"
     lore:
-      - "<color:#888888>Better fishing loot"
+      - "<white>Better fishing loot"
     buy-price: 6000
     sell-price: 1200
     slot: 32
@@ -1276,9 +1276,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       luck_of_the_sea: 2
-    name: "<color:#00FA9A>Luck of the Sea II"
+    name: "<#00FA9A>Luck of the Sea II"
     lore:
-      - "<color:#888888>Better fishing loot"
+      - "<white>Better fishing loot"
     buy-price: 10000
     sell-price: 2000
     slot: 33
@@ -1288,9 +1288,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       luck_of_the_sea: 3
-    name: "<color:#00FA9A>Luck of the Sea III"
+    name: "<#00FA9A>Luck of the Sea III"
     lore:
-      - "<color:#888888>Better fishing loot"
+      - "<white>Better fishing loot"
     buy-price: 18000
     sell-price: 3600
     slot: 34
@@ -1300,9 +1300,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       lure: 1
-    name: "<color:#87CEFA>Lure I"
+    name: "<#87CEFA>Lure I"
     lore:
-      - "<color:#888888>Faster fishing"
+      - "<white>Faster fishing"
     buy-price: 5000
     sell-price: 1000
     slot: 37
@@ -1312,9 +1312,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       lure: 2
-    name: "<color:#87CEFA>Lure II"
+    name: "<#87CEFA>Lure II"
     lore:
-      - "<color:#888888>Faster fishing"
+      - "<white>Faster fishing"
     buy-price: 8000
     sell-price: 1600
     slot: 38
@@ -1324,9 +1324,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       lure: 3
-    name: "<color:#87CEFA>Lure III"
+    name: "<#87CEFA>Lure III"
     lore:
-      - "<color:#888888>Faster fishing"
+      - "<white>Faster fishing"
     buy-price: 14000
     sell-price: 2800
     slot: 39
@@ -1336,9 +1336,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       binding_curse: 1
-    name: "<color:#800080>Curse of Binding"
+    name: "<#800080>Curse of Binding"
     lore:
-      - "<color:#888888>Cannot remove armor"
+      - "<white>Cannot remove armor"
     buy-price: 1000
     sell-price: 200
     slot: 40
@@ -1348,9 +1348,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       vanishing_curse: 1
-    name: "<color:#800080>Curse of Vanishing"
+    name: "<#800080>Curse of Vanishing"
     lore:
-      - "<color:#888888>Item disappears on death"
+      - "<white>Item disappears on death"
     buy-price: 1000
     sell-price: 200
     slot: 41
@@ -1360,9 +1360,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       density: 1
-    name: "<color:#A9A9A9>Density I"
+    name: "<white>Density I"
     lore:
-      - "<color:#888888>Increased mace damage"
+      - "<white>Increased mace damage"
     buy-price: 8000
     sell-price: 1600
     slot: 42
@@ -1372,9 +1372,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       density: 2
-    name: "<color:#A9A9A9>Density II"
+    name: "<white>Density II"
     lore:
-      - "<color:#888888>Increased mace damage"
+      - "<white>Increased mace damage"
     buy-price: 13000
     sell-price: 2600
     slot: 43
@@ -1384,9 +1384,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       density: 3
-    name: "<color:#A9A9A9>Density III"
+    name: "<white>Density III"
     lore:
-      - "<color:#888888>Increased mace damage"
+      - "<white>Increased mace damage"
     buy-price: 21000
     sell-price: 4200
     slot: 24
@@ -1396,9 +1396,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       density: 4
-    name: "<color:#A9A9A9>Density IV"
+    name: "<white>Density IV"
     lore:
-      - "<color:#888888>Increased mace damage"
+      - "<white>Increased mace damage"
     buy-price: 34000
     sell-price: 6800
     slot: 10
@@ -1408,9 +1408,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       density: 5
-    name: "<color:#A9A9A9>Density V"
+    name: "<white>Density V"
     lore:
-      - "<color:#888888>Increased mace damage"
+      - "<white>Increased mace damage"
     buy-price: 55000
     sell-price: 11000
     slot: 11
@@ -1420,9 +1420,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       breach: 1
-    name: "<color:#CD5C5C>Breach I"
+    name: "<#CD5C5C>Breach I"
     lore:
-      - "<color:#888888>Ignores armor"
+      - "<white>Ignores armor"
     buy-price: 10000
     sell-price: 2000
     slot: 12
@@ -1432,9 +1432,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       breach: 2
-    name: "<color:#CD5C5C>Breach II"
+    name: "<#CD5C5C>Breach II"
     lore:
-      - "<color:#888888>Ignores armor"
+      - "<white>Ignores armor"
     buy-price: 16000
     sell-price: 3200
     slot: 13
@@ -1444,9 +1444,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       breach: 3
-    name: "<color:#CD5C5C>Breach III"
+    name: "<#CD5C5C>Breach III"
     lore:
-      - "<color:#888888>Ignores armor"
+      - "<white>Ignores armor"
     buy-price: 26000
     sell-price: 5200
     slot: 14
@@ -1456,9 +1456,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       breach: 4
-    name: "<color:#CD5C5C>Breach IV"
+    name: "<#CD5C5C>Breach IV"
     lore:
-      - "<color:#888888>Ignores armor"
+      - "<white>Ignores armor"
     buy-price: 42000
     sell-price: 8400
     slot: 15
@@ -1468,9 +1468,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       wind_burst: 1
-    name: "<color:#B0E0E6>Wind Burst I"
+    name: "<#B0E0E6>Wind Burst I"
     lore:
-      - "<color:#888888>Launch after smash attack"
+      - "<white>Launch after smash attack"
     buy-price: 12000
     sell-price: 2400
     slot: 16
@@ -1480,9 +1480,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       wind_burst: 2
-    name: "<color:#B0E0E6>Wind Burst II"
+    name: "<#B0E0E6>Wind Burst II"
     lore:
-      - "<color:#888888>Launch after smash attack"
+      - "<white>Launch after smash attack"
     buy-price: 20000
     sell-price: 4000
     slot: 19
@@ -1492,9 +1492,9 @@ items:
     enchanted-book: true
     enchanted-book-enchants:
       wind_burst: 3
-    name: "<color:#B0E0E6>Wind Burst III"
+    name: "<#B0E0E6>Wind Burst III"
     lore:
-      - "<color:#888888>Launch after smash attack"
+      - "<white>Launch after smash attack"
     buy-price: 35000
     sell-price: 7000
     slot: 20

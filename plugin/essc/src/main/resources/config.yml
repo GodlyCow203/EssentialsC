@@ -25,25 +25,30 @@ fallback-language: en_US
 # Whether to strip MiniMessage color formatting from console output.
 strip-colors-from-console: true
 
+# Show plugin messages in small caps (ᴛʜɪs sᴛʏʟᴇ) instead of the normal Minecraft font.
+# Only the message text is converted. Placeholders (player names, numbers, ...),
+# commands like /home and links stay in the normal font so players can still read/type them.
+small-caps-messages: false
+
 # Help
 #
 # Colors used in the /command help output.
-# Accepts any MiniMessage color tag, e.g. <white>, <gray>, <color:#RRGGBB>
+# Accepts any MiniMessage color tag, e.g. <white>, <dark_gray>, <#RRGGBB>
 # To customize the help output for individual commands, see commands.yml.
 help:
   colors:
     # Color for section labels (Usage, Arguments, Permission)
-    label: <color:#FFF200>
+    label: <#FFD000>
     # Color for the command name header
-    header: <color:#FFF200>
+    header: <#FFD000>
     # Color for descriptive / body text
-    body: <gray>
+    body: <white>
     # Color for the divider lines
     divider: <dark_gray>
     # Color for required argument tokens  e.g. <player>
     arg-required: <white>
     # Color for optional argument tokens  e.g. [player]
-    arg-optional: <gray>
+    arg-optional: <white>
 
 # Backup
 #
@@ -91,7 +96,7 @@ enchant:
 
 broadcast:
   # Prefix prepended to all broadcast messages. Supports MiniMessage.
-  prefix: <#333333>[<#F55E27>Broadcast<#333333>] <white>
+  prefix: '<#FFD000><b>Broadcast<reset><dark_gray> » <white>'
 
 trash:
   enabled: true
@@ -125,9 +130,8 @@ motd:
 
   # Lines sent to the player on join. Supports MiniMessage, <player>, {PLAYER}, and {ONLINE}.
   lines:
-    - <gray>You can customize this message in config.yml.
-    - <gray>Set <white>motd.enabled</white><gray> to <red>false</red><gray> to disable
-      it completely.
+    - <white>You can customize this message in <#FFD000>config.yml<white>.
+    - <white>Set <#FFD000>motd.enabled <white>to <#B52121>false <white>to disable it completely.
 
 
 # DISCORD
@@ -138,14 +142,13 @@ discord:
   # The message(s) sent when a player runs /discord.
   # Supports MiniMessage formatting.
   message:
-    - <#5865F2><bold>DISCORD</bold> <#444444>┃ <white>Stay Connected</white>
+    - <#FFD000><b>Discord<reset><dark_gray> » <white>Stay connected!
     - ''
-    - <gray>Join our community server to stay updated with</gray>
-    - <gray>announcements, participate in events, and chat</gray>
-    - <gray>with other players in real-time.</gray>
+    - <white>Join our <#FFD000>community server <white>to stay updated with
+    - <white>announcements, take part in events and chat
+    - <white>with other players in real time.
     - ''
-    - <#5865F2>➜ <click:open_url:'https://discord.gg/example'><hover:show_text:'<gray>Click
-      to open invite'><white><underlined>https://discord.gg/example</underlined></white></hover></click>
+    - "<dark_gray>» <click:open_url:'https://discord.gg/example'><hover:show_text:'<white>Click to <#FFD000>join'><#FFD000><underlined>https://discord.gg/example</underlined></hover></click>"
 
 
 # LuckPerms Integration
@@ -272,7 +275,7 @@ chat:
   enabled: true
 
   # the message that will be displayed instead of the link
-  link-removal-message: <#F54927>[<#FF917D>link removed<#F54927>]
+  link-removal-message: <dark_gray>[<#B52121>link removed<dark_gray>]
 
   # Which links should we allow ?
   link-whitelist:
@@ -297,7 +300,7 @@ chat:
     # Format used when a player is mentioned.
     # Available placeholder: <player>
     # Supports MiniMessage formatting.
-    format: <#4BA8DE><player><reset>
+    format: <#FFD000><player><reset>
 
 
 # Player List
@@ -562,17 +565,16 @@ join-leave-messages:
   enabled: true
 
   # The message broadcast when a player joins.
-  join: <dark_gray>[<#70F40B>+<dark_gray>] <#A3F863><player> joined the game
+  join: <dark_gray>[<#FFD000>+<dark_gray>] <#FFD000><player> <white>joined the game
 
   # The message broadcast when a player leaves.
-  leave: <dark_gray>[<#F52727>-<dark_gray>] <#FA8F8F><player> left the game
+  leave: <dark_gray>[<#B52121>-<dark_gray>] <#B52121><player> <white>left the game
 
   # Whether vanished players should be hidden from other players.
   hide-vanished: true
 
   # Message broadcast when a player joins the server for the first time.
-  first-join: <#F5CF27><b>Welcome!<reset> <#F8DC63><player> just joined for the first
-    time!
+  first-join: <#FFD000><b>Welcome!<reset> <#FFD000><player> <white>just joined for the first time!
 
 
 
@@ -628,23 +630,23 @@ scoreboard:
   update-interval: 20
 
   # The title shown at the top of the scoreboard. Supports MiniMessage.
-  title: <#279FF5><b>ꜱᴇʀᴠᴇʀɴᴀᴍᴇ
+  title: <#FFD000><b>ꜱᴇʀᴠᴇʀɴᴀᴍᴇ
 
   # The lines displayed on the scoreboard, from top to bottom.
   # Supports MiniMessage and PlaceholderAPI placeholders.
   # Use "" for an empty line.
   lines:
     - ''
-    - <#279FF5><b>%player_name%:<reset>
-    - '<#279FF5><b>|<reset> <#9CD6FF>ʀᴀɴᴋ: <white>%luckperms_prefix%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ʙᴀʟᴀɴᴄᴇ: <white>%vault_eco_balance_formatted%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ᴋɪʟʟѕ: <white>%statistic_player_kills%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ᴅᴇᴀᴛʜѕ: <white>%statistic_deaths%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ʟᴀᴛᴇɴᴄʏ: <white>%player_ping%<#9CD6FF>ᴍꜱ'
+    - <#FFD000><b>%player_name%<reset>
+    - '<dark_gray>» <white>ʀᴀɴᴋ: <#FFD000>%luckperms_prefix%'
+    - '<dark_gray>» <white>ʙᴀʟᴀɴᴄᴇ: <#FFD000>%vault_eco_balance_formatted%'
+    - '<dark_gray>» <white>ᴋɪʟʟѕ: <#FFD000>%statistic_player_kills%'
+    - '<dark_gray>» <white>ᴅᴇᴀᴛʜѕ: <#FFD000>%statistic_deaths%'
+    - '<dark_gray>» <white>ʟᴀᴛᴇɴᴄʏ: <#FFD000>%player_ping%ᴍꜱ'
     - ''
-    - '<#279FF5><b>|<reset> <#9CD6FF>ᴏɴʟɪɴᴇ: <white>%server_online%<gray>/<white>%server_max_players%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ᴛᴘꜱ: <white>%server_tps_1%'
-    - '<#279FF5><b>|<reset> <#9CD6FF>ᴠᴇʀꜱɪᴏɴ: <white>%server_version%'
+    - '<dark_gray>» <white>ᴏɴʟɪɴᴇ: <#FFD000>%server_online%<dark_gray>/<#FFD000>%server_max_players%'
+    - '<dark_gray>» <white>ᴛᴘꜱ: <#FFD000>%server_tps_1%'
+    - '<dark_gray>» <white>ᴠᴇʀꜱɪᴏɴ: <#FFD000>%server_version%'
 
 # Small caps font generator: https://www.piliapp.com/cool-text/small-caps/
 
@@ -747,7 +749,7 @@ nickname:
 
   # Format for the hover text when hovering a nickname in chat.
   # Available placeholders: <realname>, <nick>, <prefix>, <suffix>
-  hover-format: '<gray>Real name: <white><realname>'
+  hover-format: '<white>Real name: <#FFD000><realname>'
 
   # Whether clicking a nickname in chat suggests the /msg <player> command.
   click-suggest-msg: true
@@ -968,15 +970,15 @@ afk:
   tab-placeholder-enabled: true
 
   # The prefix shown in TAB while a player is AFK. Supports MiniMessage.
-  tab-placeholder: '<color:#FF6B6B>[AFK]</color> '
+  tab-placeholder: '<dark_gray>[<#FFD000>AFK<dark_gray>] '
 
   # Broadcast a message to the server when a player enters or leaves AFK mode.
   broadcast-enabled: true
 
   # Show a title on screen when the player enters AFK mode.
   title-enabled: true
-  title: <color:#FF6B6B>You are now AFK</color>
-  subtitle: <color:#FFE66D>Move to return</color>
+  title: <#FFD000>You are now AFK
+  subtitle: <white>Move to return
 
   # Prevent AFK players from taking damage from any source.
   prevent-damage: true

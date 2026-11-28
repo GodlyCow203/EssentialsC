@@ -63,27 +63,27 @@ public class UserCommand extends Command {
             case "profile" -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
                 sendProfileSection(sender, profile);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
             case "states" -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
                 sendStatesSection(sender, profile, targetUuid);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
             case "punishments" -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
                 sendPunishmentsSection(sender, profile, targetUuid);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
             case "locations" -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
                 sendLocationsSection(sender, profile);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
             case "cooldowns" -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
                 sendCooldownsSection(sender, targetUuid);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
             default -> {
                 sender.sendMessage(lang.get(sender, "user.header", Map.of("player", profile.getUsername())));
@@ -92,7 +92,7 @@ public class UserCommand extends Command {
                 sendPunishmentsSection(sender, profile, targetUuid);
                 sendLocationsSection(sender, profile);
                 sendCooldownsSection(sender, targetUuid);
-                sender.sendMessage(lang.get(sender, "user.footer"));
+                lang.sendLine(sender, lang.get(sender, "user.footer"));
             }
         }
 

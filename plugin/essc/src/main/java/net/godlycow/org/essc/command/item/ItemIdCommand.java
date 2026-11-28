@@ -90,7 +90,7 @@ public class ItemIdCommand extends Command {
             player.sendMessage(lang.get(player, "itemid.durability_info", durabilityPlaceholders));
         }
 
-        player.sendMessage(lang.get(player, "itemid.footer"));
+        lang.sendLine(player, lang.get(player, "itemid.footer"));
 
         return true;
     }

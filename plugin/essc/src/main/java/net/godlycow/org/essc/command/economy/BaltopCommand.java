@@ -86,6 +86,6 @@ public class BaltopCommand extends Command {
             sender.sendMessage(lang.get(sender, "baltop.next", Map.of("page", String.valueOf(page + 1))));
         }
 
-        sender.sendMessage(lang.get(sender, "baltop.footer"));
+        lang.sendLine(sender, lang.get(sender, "baltop.footer"));
     }
 }

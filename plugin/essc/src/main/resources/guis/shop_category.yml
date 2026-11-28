@@ -8,7 +8,7 @@ items:
   #   material: SUNFLOWER
   #   name: "Fancy Decoration"
   #   lore:
-  #     - "<gray>This item is pure decoration"
+  #     - "<white>This item is pure decoration"
   #   slot: 4
   #   glow: true
   #   decoration: true
@@ -24,7 +24,7 @@ items:
     slot: 53
   page-indicator:
     material: WRITABLE_BOOK
-    name: <color:#F5C827>Page <current>/<max>
+    name: <white>Page <#FFD000><current><dark_gray>/<white><max>
     slot: 4
   back:
     material: EXPERIENCE_BOTTLE

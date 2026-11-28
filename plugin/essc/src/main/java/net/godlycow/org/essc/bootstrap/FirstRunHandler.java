@@ -60,7 +60,7 @@ public class FirstRunHandler implements Listener {
         if (!player.isOp() && !player.hasPermission("essentialsc.admin")) return;
 
         pendingNotice = false;
-        sendNotice(player, "<color:#AAAAAA>First time setup detected. Installing recommended <color:#FFFFFF>PlaceholderAPI</color> expansions...");
+        sendNotice(player, "<#FFD000><b>EssC<reset><dark_gray> » <white>First time setup detected. Installing recommended <#FFD000>PlaceholderAPI <white>expansions...");
 
         String[] expansions = {"Vault", "Player", "Server", "Statistic", "LuckPerms"};
 
@@ -79,8 +79,8 @@ public class FirstRunHandler implements Listener {
                     plugin.getLogger().warning("Failed to reload PlaceholderAPI: " + e.getMessage());
                 }
                 if (player.isOnline()) {
-                    sendNotice(player, "<color:#AAAAAA>Installed: <color:#FFFFFF>Vault, Player, Server, Statistic, LuckPerms</color>. PlaceholderAPI reloaded.");
-                    sendNotice(player, "<color:#AAAAAA>This message will not appear again.");
+                    sendNotice(player, "<#FFD000><b>EssC<reset><dark_gray> » <white>Installed: <#FFD000>Vault, Player, Server, Statistic, LuckPerms<white>. PlaceholderAPI reloaded.");
+                    sendNotice(player, "<#FFD000><b>EssC<reset><dark_gray> » <white>This message will <#FFD000>not <white>appear again.");
                 }
             }, 40L);
             return;

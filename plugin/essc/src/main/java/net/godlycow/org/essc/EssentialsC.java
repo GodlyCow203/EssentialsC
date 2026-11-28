@@ -213,6 +213,16 @@ public final class EssentialsC extends JavaPlugin implements Listener {
         return languageManager;
     }
 
+    private net.godlycow.org.essc.language.LangUpdateNotice langUpdateNotice;
+
+    public net.godlycow.org.essc.language.LangUpdateNotice getLangUpdateNotice() {
+        return langUpdateNotice;
+    }
+
+    public void setLangUpdateNotice(net.godlycow.org.essc.language.LangUpdateNotice langUpdateNotice) {
+        this.langUpdateNotice = langUpdateNotice;
+    }
+
     public void setLanguageManager(LanguageManager languageManager) {
         this.languageManager = languageManager;
     }

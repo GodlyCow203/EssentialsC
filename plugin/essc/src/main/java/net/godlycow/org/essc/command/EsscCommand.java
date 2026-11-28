@@ -4,6 +4,7 @@ import net.godlycow.org.essc.CommandRegistration;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.modules.backup.BackupManager;
 import net.godlycow.org.essc.command.admin.DumpCommand;
+import net.godlycow.org.essc.command.admin.InfoCommand;
 import net.godlycow.org.essc.integration.placeholderapi.PlaceholderHook;
 import net.godlycow.org.essc.util.PaginatedList;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -253,6 +254,17 @@ public class EsscCommand extends Command {
 
             case "help" -> showHelp(sender);
 
+            case "info" -> new InfoCommand(plugin).execute(sender);
+
+            case "langnotice" -> {
+                if (!(sender instanceof Player player)) {
+                    sender.sendMessage(lang.get(sender, "lang-update.player_only"));
+                    return true;
+                }
+                if (plugin.getLangUpdateNotice() != null) plugin.getLangUpdateNotice().dismiss(player.getUniqueId());
+                player.sendMessage(lang.get(player, "lang-update.dismissed"));
+            }
+
 
 
             default -> {
@@ -347,7 +359,7 @@ public class EsscCommand extends Command {
         )));
 
         for (String placeholder : paginated.getPage(page)) {
-            sender.sendMessage(MM.deserialize("<color:#AAAAAA>• </color><color:#FFFFFF>" + placeholder + "</color>"));
+            sender.sendMessage(MM.deserialize(" <dark_gray>» <white>" + placeholder));
         }
 
         sender.sendMessage(lang.get(sender, "essc.placeholders.footer", Map.of(
@@ -390,7 +402,7 @@ public class EsscCommand extends Command {
         )));
 
         for (String cmd : paginated.getPage(page)) {
-            sender.sendMessage(MM.deserialize("<color:#AAAAAA>• </color><color:#FFFFFF>/" + cmd + "</color>"));
+            sender.sendMessage(MM.deserialize(" <dark_gray>» <white>/" + cmd));
         }
 
         sender.sendMessage(lang.get(sender, "essc.commands.footer", Map.of(
@@ -428,7 +440,7 @@ public class EsscCommand extends Command {
     @Override
     public List<String> tabComplete(CommandSender sender, String[] args) {
         if (args.length == 1) {
-            return filter(List.of("reload", "backup", "version", "debug", "help", "placeholders", "commands", "dump"), args[0]);
+            return filter(List.of("info", "reload", "backup", "version", "debug", "help", "placeholders", "commands", "dump"), args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("placeholders")) {
             if (plugin.getServer().getPluginManager().getPlugin("PlaceholderAPI") == null) {

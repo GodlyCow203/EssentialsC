@@ -1,7 +1,7 @@
 items:
   coal:
     material: COAL
-    name: "<color:#2F2F2F>Coal"
+    name: "<#2F2F2F>Coal"
     buy-price: 20
     sell-price: 4
     slot: 10
@@ -9,7 +9,7 @@ items:
 
   char_coal:
     material: CHARCOAL
-    name: "<color:#2F2F2F>Char Coal"
+    name: "<#2F2F2F>Char Coal"
     buy-price: 25
     sell-price: 6
     slot: 11
@@ -25,7 +25,7 @@ items:
 
   copper:
     material: RAW_COPPER
-    name: "<color:#B87333>Copper"
+    name: "<#B87333>Copper"
     buy-price: 230
     sell-price: 75
     slot: 19
@@ -33,7 +33,7 @@ items:
 
   copper_ingot:
     material: COPPER_INGOT
-    name: "<color:#B87333>Copper Ingot"
+    name: "<#B87333>Copper Ingot"
     buy-price: 250
     sell-price: 80
     slot: 20
@@ -41,7 +41,7 @@ items:
 
   copper_block:
     material: COPPER_BLOCK
-    name: "<color:#B87333>Copper Block"
+    name: "<#B87333>Copper Block"
     buy-price: 2250
     sell-price: 720
     slot: 21
@@ -49,7 +49,7 @@ items:
 
   raw_iron:
     material: RAW_IRON
-    name: "<color:#D2691E>Raw Iron"
+    name: "<#D2691E>Raw Iron"
     buy-price: 200
     sell-price: 65
     slot: 28
@@ -57,7 +57,7 @@ items:
 
   iron_ingot:
     material: IRON_INGOT
-    name: "<color:#C0C0C0>Iron Ingot"
+    name: "<white>Iron Ingot"
     buy-price: 300
     sell-price: 100
     slot: 29
@@ -65,7 +65,7 @@ items:
 
   iron_block:
     material: IRON_BLOCK
-    name: "<color:#C0C0C0>Iron Block"
+    name: "<white>Iron Block"
     buy-price: 2700
     sell-price: 900
     slot: 30
@@ -73,7 +73,7 @@ items:
 
   raw_gold:
     material: RAW_GOLD
-    name: "<color:#FFD700>Raw Gold"
+    name: "<#FFD700>Raw Gold"
     buy-price: 550
     sell-price: 180
     slot: 37
@@ -81,7 +81,7 @@ items:
 
   gold_ingot:
     material: GOLD_INGOT
-    name: "<color:#FFD700>Gold Ingot"
+    name: "<#FFD700>Gold Ingot"
     buy-price: 800
     sell-price: 260
     slot: 38
@@ -89,7 +89,7 @@ items:
 
   gold_block:
     material: GOLD_BLOCK
-    name: "<color:#FFD700>Gold Block"
+    name: "<#FFD700>Gold Block"
     buy-price: 7200
     sell-price: 2340
     slot: 39

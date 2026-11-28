@@ -1,7 +1,7 @@
 items:
   chest:
     material: CHEST
-    name: "<color:#8B4513>Chest"
+    name: "<#8B4513>Chest"
     buy-price: 80
     sell-price: 25
     slot: 10
@@ -9,7 +9,7 @@ items:
 
   trapped_chest:
     material: TRAPPED_CHEST
-    name: "<color:#8B4513>Trapped Chest"
+    name: "<#8B4513>Trapped Chest"
     buy-price: 150
     sell-price: 50
     slot: 11
@@ -17,7 +17,7 @@ items:
 
   barrel:
     material: BARREL
-    name: "<color:#8B4513>Barrel"
+    name: "<#8B4513>Barrel"
     buy-price: 90
     sell-price: 30
     slot: 12
@@ -25,7 +25,7 @@ items:
 
   ender_chest:
     material: ENDER_CHEST
-    name: "<color:#9932CC>Ender Chest"
+    name: "<#9932CC>Ender Chest"
     buy-price: 5000
     sell-price: 1600
     slot: 14
@@ -33,7 +33,7 @@ items:
 
   shulker_box:
     material: SHULKER_BOX
-    name: "<color:#9932CC>Shulker Box"
+    name: "<#9932CC>Shulker Box"
     buy-price: 8000
     sell-price: 2600
     slot: 15
@@ -41,7 +41,7 @@ items:
 
   bundle:
     material: BUNDLE
-    name: "<color:#8B4513>Bundle"
+    name: "<#8B4513>Bundle"
     buy-price: 600
     sell-price: 200
     slot: 16
@@ -49,7 +49,7 @@ items:
 
   crafting_table:
     material: CRAFTING_TABLE
-    name: "<color:#8B4513>Crafting Table"
+    name: "<#8B4513>Crafting Table"
     buy-price: 40
     sell-price: 12
     slot: 19
@@ -57,7 +57,7 @@ items:
 
   furnace:
     material: FURNACE
-    name: "<color:#808080>Furnace"
+    name: "<white>Furnace"
     buy-price: 120
     sell-price: 40
     slot: 20
@@ -65,7 +65,7 @@ items:
 
   blast_furnace:
     material: BLAST_FURNACE
-    name: "<color:#696969>Blast Furnace"
+    name: "<#696969>Blast Furnace"
     buy-price: 800
     sell-price: 260
     slot: 21
@@ -73,7 +73,7 @@ items:
 
   smoker:
     material: SMOKER
-    name: "<color:#8B4513>Smoker"
+    name: "<#8B4513>Smoker"
     buy-price: 600
     sell-price: 200
     slot: 23
@@ -81,7 +81,7 @@ items:
 
   cartography_table:
     material: CARTOGRAPHY_TABLE
-    name: "<color:#8B4513>Cartography Table"
+    name: "<#8B4513>Cartography Table"
     buy-price: 300
     sell-price: 100
     slot: 24
@@ -89,7 +89,7 @@ items:
 
   fletching_table:
     material: FLETCHING_TABLE
-    name: "<color:#8B4513>Fletching Table"
+    name: "<#8B4513>Fletching Table"
     buy-price: 250
     sell-price: 80
     slot: 25
@@ -97,7 +97,7 @@ items:
 
   anvil:
     material: ANVIL
-    name: "<color:#C0C0C0>Anvil"
+    name: "<white>Anvil"
     buy-price: 2500
     sell-price: 800
     slot: 28
@@ -105,7 +105,7 @@ items:
 
   chipped_anvil:
     material: CHIPPED_ANVIL
-    name: "<color:#C0C0C0>Chipped Anvil"
+    name: "<white>Chipped Anvil"
     buy-price: 1800
     sell-price: 600
     slot: 29
@@ -113,7 +113,7 @@ items:
 
   damaged_anvil:
     material: DAMAGED_ANVIL
-    name: "<color:#C0C0C0>Damaged Anvil"
+    name: "<white>Damaged Anvil"
     buy-price: 1200
     sell-price: 400
     slot: 30
@@ -121,7 +121,7 @@ items:
 
   grindstone:
     material: GRINDSTONE
-    name: "<color:#808080>Grindstone"
+    name: "<white>Grindstone"
     buy-price: 400
     sell-price: 130
     slot: 32
@@ -129,7 +129,7 @@ items:
 
   smithing_table:
     material: SMITHING_TABLE
-    name: "<color:#8B4513>Smithing Table"
+    name: "<#8B4513>Smithing Table"
     buy-price: 900
     sell-price: 300
     slot: 33
@@ -137,7 +137,7 @@ items:
 
   loom:
     material: LOOM
-    name: "<color:#8B4513>Loom"
+    name: "<#8B4513>Loom"
     buy-price: 250
     sell-price: 80
     slot: 34
@@ -145,7 +145,7 @@ items:
 
   enchanting_table:
     material: ENCHANTING_TABLE
-    name: "<color:#9932CC>Enchanting Table"
+    name: "<#9932CC>Enchanting Table"
     buy-price: 3500
     sell-price: 1150
     slot: 37
@@ -153,7 +153,7 @@ items:
 
   brewing_stand:
     material: BREWING_STAND
-    name: "<color:#2F2F2F>Brewing Stand"
+    name: "<#2F2F2F>Brewing Stand"
     buy-price: 600
     sell-price: 200
     slot: 38
@@ -161,7 +161,7 @@ items:
 
   cauldron:
     material: CAULDRON
-    name: "<color:#708090>Cauldron"
+    name: "<#708090>Cauldron"
     buy-price: 700
     sell-price: 230
     slot: 39
@@ -169,7 +169,7 @@ items:
 
   end_crystal:
     material: END_CRYSTAL
-    name: "<color:#FF69B4>End Crystal"
+    name: "<#FF69B4>End Crystal"
     buy-price: 1500
     sell-price: 500
     slot: 41
@@ -177,7 +177,7 @@ items:
 
   beacon:
     material: BEACON
-    name: "<color:#00CED1>Beacon"
+    name: "<#00CED1>Beacon"
     buy-price: 25000
     sell-price: 8000
     slot: 42
@@ -185,7 +185,7 @@ items:
 
   conduit:
     material: CONDUIT
-    name: "<color:#FF69B4>Conduit"
+    name: "<#FF69B4>Conduit"
     buy-price: 8000
     sell-price: 2600
     slot: 43
@@ -193,7 +193,7 @@ items:
 
   torch:
     material: TORCH
-    name: "<color:#FFA500>Torch"
+    name: "<#FFA500>Torch"
     buy-price: 15
     sell-price: 5
     slot: 10
@@ -201,7 +201,7 @@ items:
 
   soul_torch:
     material: SOUL_TORCH
-    name: "<color:#00CED1>Soul Torch"
+    name: "<#00CED1>Soul Torch"
     buy-price: 25
     sell-price: 8
     slot: 11
@@ -209,7 +209,7 @@ items:
 
   lantern:
     material: LANTERN
-    name: "<color:#FFA500>Lantern"
+    name: "<#FFA500>Lantern"
     buy-price: 180
     sell-price: 60
     slot: 12
@@ -217,7 +217,7 @@ items:
 
   soul_lantern:
     material: SOUL_LANTERN
-    name: "<color:#00CED1>Soul Lantern"
+    name: "<#00CED1>Soul Lantern"
     buy-price: 220
     sell-price: 70
     slot: 14
@@ -225,7 +225,7 @@ items:
 
   candle:
     material: CANDLE
-    name: "<color:#F5DEB3>Candle"
+    name: "<#F5DEB3>Candle"
     buy-price: 80
     sell-price: 25
     slot: 15
@@ -233,7 +233,7 @@ items:
 
   end_rod:
     material: END_ROD
-    name: "<color:#F5F5DC>End Rod"
+    name: "<#F5F5DC>End Rod"
     buy-price: 350
     sell-price: 110
     slot: 16
@@ -241,7 +241,7 @@ items:
 
   painting:
     material: PAINTING
-    name: "<color:#8B4513>Painting"
+    name: "<#8B4513>Painting"
     buy-price: 100
     sell-price: 30
     slot: 19
@@ -249,7 +249,7 @@ items:
 
   item_frame:
     material: ITEM_FRAME
-    name: "<color:#8B4513>Item Frame"
+    name: "<#8B4513>Item Frame"
     buy-price: 150
     sell-price: 50
     slot: 20
@@ -257,7 +257,7 @@ items:
 
   glow_item_frame:
     material: GLOW_ITEM_FRAME
-    name: "<color:#90EE90>Glow Item Frame"
+    name: "<#90EE90>Glow Item Frame"
     buy-price: 400
     sell-price: 130
     slot: 21
@@ -265,7 +265,7 @@ items:
 
   armor_stand:
     material: ARMOR_STAND
-    name: "<color:#8B4513>Armor Stand"
+    name: "<#8B4513>Armor Stand"
     buy-price: 200
     sell-price: 65
     slot: 23
@@ -273,7 +273,7 @@ items:
 
   flower_pot:
     material: FLOWER_POT
-    name: "<color:#D2691E>Flower Pot"
+    name: "<#D2691E>Flower Pot"
     buy-price: 60
     sell-price: 20
     slot: 24
@@ -281,7 +281,7 @@ items:
 
   lectern:
     material: LECTERN
-    name: "<color:#8B4513>Lectern"
+    name: "<#8B4513>Lectern"
     buy-price: 350
     sell-price: 110
     slot: 25
@@ -289,7 +289,7 @@ items:
 
   jukebox:
     material: JUKEBOX
-    name: "<color:#8B4513>Jukebox"
+    name: "<#8B4513>Jukebox"
     buy-price: 2500
     sell-price: 800
     slot: 28
@@ -297,7 +297,7 @@ items:
 
   note_block:
     material: NOTE_BLOCK
-    name: "<color:#8B4513>Note Block"
+    name: "<#8B4513>Note Block"
     buy-price: 200
     sell-price: 65
     slot: 29
@@ -305,7 +305,7 @@ items:
 
   bell:
     material: BELL
-    name: "<color:#FFD700>Bell"
+    name: "<#FFD700>Bell"
     buy-price: 1500
     sell-price: 500
     slot: 30
@@ -313,7 +313,7 @@ items:
 
   campfire:
     material: CAMPFIRE
-    name: "<color:#FF4500>Campfire"
+    name: "<#FF4500>Campfire"
     buy-price: 300
     sell-price: 100
     slot: 32
@@ -321,7 +321,7 @@ items:
 
   soul_campfire:
     material: SOUL_CAMPFIRE
-    name: "<color:#00CED1>Soul Campfire"
+    name: "<#00CED1>Soul Campfire"
     buy-price: 350
     sell-price: 115
     slot: 33
@@ -329,7 +329,7 @@ items:
 
   lodestone:
     material: LODESTONE
-    name: "<color:#708090>Lodestone"
+    name: "<#708090>Lodestone"
     buy-price: 2000
     sell-price: 650
     slot: 34
@@ -337,7 +337,7 @@ items:
 
   clock:
     material: CLOCK
-    name: "<color:#FFD700>Clock"
+    name: "<#FFD700>Clock"
     buy-price: 600
     sell-price: 200
     slot: 37
@@ -345,7 +345,7 @@ items:
 
   compass:
     material: COMPASS
-    name: "<color:#C0C0C0>Compass"
+    name: "<white>Compass"
     buy-price: 450
     sell-price: 150
     slot: 38
@@ -353,7 +353,7 @@ items:
 
   recovery_compass:
     material: RECOVERY_COMPASS
-    name: "<color:#00CED1>Recovery Compass"
+    name: "<#00CED1>Recovery Compass"
     buy-price: 2500
     sell-price: 800
     slot: 39
@@ -361,7 +361,7 @@ items:
 
   name_tag:
     material: NAME_TAG
-    name: "<color:#FFD700>Name Tag"
+    name: "<#FFD700>Name Tag"
     buy-price: 800
     sell-price: 260
     slot: 41
@@ -369,7 +369,7 @@ items:
 
   saddle:
     material: SADDLE
-    name: "<color:#8B4513>Saddle"
+    name: "<#8B4513>Saddle"
     buy-price: 1200
     sell-price: 400
     slot: 42
@@ -377,7 +377,7 @@ items:
 
   lead:
     material: LEAD
-    name: "<color:#8B4513>Lead"
+    name: "<#8B4513>Lead"
     buy-price: 150
     sell-price: 50
     slot: 43
@@ -385,7 +385,7 @@ items:
 
   totem_of_undying:
     material: TOTEM_OF_UNDYING
-    name: "<color:#FFD700>Totem of Undying"
+    name: "<#FFD700>Totem of Undying"
     buy-price: 50000
     sell-price: 15000
     slot: 10
@@ -393,7 +393,7 @@ items:
 
   no_dragon_egg:
     material:
-    name: "<color:#9932CC>Dragon Egg"
+    name: "<#9932CC>Dragon Egg"
     buy-price: 100000
     sell-price: 30000
     slot: 11
@@ -401,7 +401,7 @@ items:
 
   elytra:
     material: ELYTRA
-    name: "<color:#9932CC>Elytra"
+    name: "<#9932CC>Elytra"
     buy-price: 25000
     sell-price: 8000
     slot: 12
@@ -409,7 +409,7 @@ items:
 
   dragon_head:
     material: DRAGON_HEAD
-    name: "<color:#2F2F2F>Dragon Head"
+    name: "<#2F2F2F>Dragon Head"
     buy-price: 15000
     sell-price: 5000
     slot: 14
@@ -417,7 +417,7 @@ items:
 
   player_head:
     material: PLAYER_HEAD
-    name: "<color:#F4A460>Player Head"
+    name: "<#F4A460>Player Head"
     buy-price: 5000
     sell-price: 1600
     slot: 15
@@ -425,7 +425,7 @@ items:
 
   creeper_head:
     material: CREEPER_HEAD
-    name: "<color:#228B22>Creeper Head"
+    name: "<#228B22>Creeper Head"
     buy-price: 3000
     sell-price: 1000
     slot: 16
@@ -433,7 +433,7 @@ items:
 
   zombie_head:
     material: ZOMBIE_HEAD
-    name: "<color:#2F4F4F>Zombie Head"
+    name: "<#2F4F4F>Zombie Head"
     buy-price: 2500
     sell-price: 800
     slot: 19
@@ -441,7 +441,7 @@ items:
 
   skeleton_skull:
     material: SKELETON_SKULL
-    name: "<color:#F5F5DC>Skeleton Skull"
+    name: "<#F5F5DC>Skeleton Skull"
     buy-price: 2500
     sell-price: 800
     slot: 20
@@ -449,7 +449,7 @@ items:
 
   wither_skeleton_skull:
     material: WITHER_SKELETON_SKULL
-    name: "<color:#2F2F2F>Wither Skeleton Skull"
+    name: "<#2F2F2F>Wither Skeleton Skull"
     buy-price: 8000
     sell-price: 2600
     slot: 21
@@ -457,7 +457,7 @@ items:
 
   piglin_head:
     material: PIGLIN_HEAD
-    name: "<color:#FF69B4>Piglin Head"
+    name: "<#FF69B4>Piglin Head"
     buy-price: 4000
     sell-price: 1300
     slot: 23
@@ -465,7 +465,7 @@ items:
 
   experience_bottle:
     material: EXPERIENCE_BOTTLE
-    name: "<color:#90EE90>Bottle o' Enchanting"
+    name: "<#90EE90>Bottle o' Enchanting"
     buy-price: 150
     sell-price: 50
     slot: 24
@@ -473,7 +473,7 @@ items:
 
   enchanted_book:
     material: ENCHANTED_BOOK
-    name: "<color:#9932CC>Enchanted Book"
+    name: "<#9932CC>Enchanted Book"
     buy-price: 1000
     sell-price: 300
     slot: 25
@@ -481,7 +481,7 @@ items:
 
   respawn_anchor:
     material: RESPAWN_ANCHOR
-    name: "<color:#4B0082>Respawn Anchor"
+    name: "<#4B0082>Respawn Anchor"
     buy-price: 3000
     sell-price: 1000
     slot: 28
@@ -489,7 +489,7 @@ items:
 
   crying_obsidian:
     material: CRYING_OBSIDIAN
-    name: "<color:#4B0082>Crying Obsidian"
+    name: "<#4B0082>Crying Obsidian"
     buy-price: 800
     sell-price: 260
     slot: 29
@@ -497,7 +497,7 @@ items:
 
   sponge:
     material: SPONGE
-    name: "<color:#FFD700>Sponge"
+    name: "<#FFD700>Sponge"
     buy-price: 2000
     sell-price: 650
     slot: 30
@@ -505,7 +505,7 @@ items:
 
   wet_sponge:
     material: WET_SPONGE
-    name: "<color:#FFD700>Wet Sponge"
+    name: "<#FFD700>Wet Sponge"
     buy-price: 500
     sell-price: 160
     slot: 32
@@ -513,7 +513,7 @@ items:
 
   sea_pickle:
     material: SEA_PICKLE
-    name: "<color:#9ACD32>Sea Pickle"
+    name: "<#9ACD32>Sea Pickle"
     buy-price: 80
     sell-price: 25
     slot: 33
@@ -521,7 +521,7 @@ items:
 
   turtle_egg:
     material: TURTLE_EGG
-    name: "<color:#F5F5DC>Turtle Egg"
+    name: "<#F5F5DC>Turtle Egg"
     buy-price: 500
     sell-price: 160
     slot: 34
@@ -529,7 +529,7 @@ items:
 
   snowball:
     material: SNOWBALL
-    name: "<color:#F0F8FF>Snowball"
+    name: "<#F0F8FF>Snowball"
     buy-price: 10
     sell-price: 3
     slot: 37
@@ -537,7 +537,7 @@ items:
 
   egg:
     material: EGG
-    name: "<color:#F5F5DC>Egg"
+    name: "<#F5F5DC>Egg"
     buy-price: 20
     sell-price: 6
     slot: 38
@@ -545,7 +545,7 @@ items:
 
   bone:
     material: BONE
-    name: "<color:#F5F5DC>Bone"
+    name: "<#F5F5DC>Bone"
     buy-price: 30
     sell-price: 10
     slot: 39
@@ -553,7 +553,7 @@ items:
 
   slime_ball:
     material: SLIME_BALL
-    name: "<color:#90EE90>Slimeball"
+    name: "<#90EE90>Slimeball"
     buy-price: 150
     sell-price: 50
     slot: 41
@@ -561,7 +561,7 @@ items:
 
   magma_cream:
     material: MAGMA_CREAM
-    name: "<color:#FF4500>Magma Cream"
+    name: "<#FF4500>Magma Cream"
     buy-price: 200
     sell-price: 65
     slot: 42
@@ -569,7 +569,7 @@ items:
 
   blaze_rod:
     material: BLAZE_ROD
-    name: "<color:#FF8C00>Blaze Rod"
+    name: "<#FF8C00>Blaze Rod"
     buy-price: 300
     sell-price: 100
     slot: 43

@@ -1,9 +1,9 @@
 kits:
   starter:
-    display-name: "<#4A4A4A><b>Starter Kit"
+    display-name: "<#FFD000><b>Starter Kit"
     description:
-      - "<bold><#4A4A4A>|</bold> <gray>Everything you need to begin"
-      - "<bold><#4A4A4A>|</bold> <gray>Food, tools, and basic supplies"
+      - "<bold><dark_gray>|</bold> <white>Everything you need to begin"
+      - "<bold><dark_gray>|</bold> <white>Food, tools, and basic supplies"
 
     cooldown: 86400
     one-time: false
@@ -15,7 +15,7 @@ kits:
     items:
       - type: STONE_SWORD
         amount: 1
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -25,7 +25,7 @@ kits:
 
       - type: STONE_PICKAXE
         amount: 1
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -35,7 +35,7 @@ kits:
 
       - type: STONE_SHOVEL
         amount: 1
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -45,7 +45,7 @@ kits:
 
       - type: BREAD
         amount: 16
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -55,7 +55,7 @@ kits:
 
       - type: SUGAR_CANE
         amount: 16
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -65,7 +65,7 @@ kits:
 
       - type: CARROT
         amount: 4
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -75,7 +75,7 @@ kits:
 
       - type: POTATO
         amount: 4
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -85,7 +85,7 @@ kits:
 
       - type: GOLDEN_APPLE
         amount: 1
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
@@ -95,7 +95,7 @@ kits:
 
       - type: APPLE
         amount: 8
-        name: "<b><#4A4A4A>Kit Starter"
+        name: "<b><#FFD000>Kit Starter"
         lore: []
         enchantments: {}
         unbreakable: false
