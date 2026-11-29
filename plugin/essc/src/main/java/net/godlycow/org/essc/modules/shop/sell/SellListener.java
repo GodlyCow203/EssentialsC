@@ -68,7 +68,7 @@ public class SellListener implements Listener {
             ItemStack cursorItem = event.getCurrentItem();
             if (cursorItem == null || cursorItem.getType().isAir()) return;
 
-            for (int inputSlot : SellGUI.getInputSlots()) {
+            for (int inputSlot : gui.getInputSlots()) {
                 ItemStack existing = gui.getInventory().getItem(inputSlot);
 
                 if (existing == null || existing.getType().isAir()) {

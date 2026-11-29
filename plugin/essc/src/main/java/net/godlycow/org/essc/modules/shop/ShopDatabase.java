@@ -5,7 +5,10 @@ import net.godlycow.org.essc.storage.database.Database;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -63,7 +66,45 @@ public class ShopDatabase {
             stmt.execute();
         }
 
+        try (Connection conn = database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement("""
+                CREATE TABLE IF NOT EXISTS shop_stock (
+                    item_key TEXT PRIMARY KEY,
+                    configured INTEGER NOT NULL,
+                    stock INTEGER NOT NULL
+                )
+            """)) {
+            stmt.execute();
+        }
+
         plugin.debug("Shop database tables initialized");
+    }
+
+    public record StockEntry(int configured, int stock) {}
+
+    public Map<String, StockEntry> loadStock() throws SQLException {
+        Map<String, StockEntry> result = new HashMap<>();
+        try (Connection conn = database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement("SELECT item_key, configured, stock FROM shop_stock");
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                result.put(rs.getString("item_key"), new StockEntry(rs.getInt("configured"), rs.getInt("stock")));
+            }
+        }
+        return result;
+    }
+
+    public CompletableFuture<Void> saveStock(String key, StockEntry entry) {
+        return database.async(conn -> {
+            try (PreparedStatement stmt = conn.prepareStatement(
+                    "INSERT OR REPLACE INTO shop_stock (item_key, configured, stock) VALUES (?, ?, ?)")) {
+                stmt.setString(1, key);
+                stmt.setInt(2, entry.configured());
+                stmt.setInt(3, entry.stock());
+                stmt.executeUpdate();
+                return null;
+            }
+        });
     }
 
     public CompletableFuture<Void> logPurchase(UUID uuid, String itemId, int amount, double price) {

@@ -38,6 +38,24 @@ public final class SkullTextureUtil {
         }
     }
 
+    public static boolean matches( SkullMeta meta, String value, Logger logger ) {
+        String expected = resolveToUrl(value, logger);
+
+        if (expected == null) {
+            return false;
+        }
+
+        PlayerProfile profile = meta.getOwnerProfile();
+        URL skin = profile == null ? null : profile.getTextures().getSkin();
+
+        return skin != null && textureId(skin.toString()).equals(textureId(expected));
+    }
+
+    //http and https links point at the same texture, so only compare the hash
+    private static String textureId(String url) {
+        return url.substring(url.lastIndexOf('/') + 1);
+    }
+
     private static String resolveToUrl(String value, Logger logger) {
         if (value.startsWith("http://") || value.startsWith("https://")) {
             return value;

@@ -759,7 +759,8 @@ nickname:
 # Shop
 #
 # System settings for the /shop command.
-# GUI appearance, button layout, and category configuration are in shop/main.yml.
+# Categories are in shop/main.yml, their items in the other shop files.
+# GUI titles, sizes and buttons are in guis/shop_main.yml and guis/shop_category.yml.
 
 shop:
   # Set to false to disable the shop system and unregister /shop.
@@ -813,8 +814,8 @@ sell:
     title: <dark_gray>Sell Items</dark_gray>
 
     # The size of the sell GUI inventory.
-    # Must be a multiple of 9 (9, 18, 27, 36, 45, or 54).
-    # 54 provides 21 input slots with borders and a sell button.
+    # Must be 36, 45 or 54. These give 7, 14 and 21 input slots.
+    # Smaller values use 36.
     size: 54
 
     # The material used for the GUI border.

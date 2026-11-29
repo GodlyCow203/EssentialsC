@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class ShopCategory {
     private final String id;
@@ -22,14 +23,14 @@ public class ShopCategory {
     public ShopCategory(String id) {
         this.id = id;
         this.lore = new ArrayList<>();
-        this.pages = new HashMap<>();
+        this.pages = new TreeMap<>();
         this.enabled = true;
         this.fileName = id + ".yml";
     }
 
     public void addItem(ShopItem item) {
         int page = item.getPage();
-        pages.computeIfAbsent(page, k -> new HashMap<>()).put(item.getSlot(), item);
+        pages.computeIfAbsent(page, k -> new TreeMap<>()).put(item.getSlot(), item);
     }
 
     public Map<Integer, ShopItem> getPageItems(int page) {

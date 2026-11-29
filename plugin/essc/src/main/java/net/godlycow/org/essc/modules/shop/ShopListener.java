@@ -181,10 +181,10 @@ public class ShopListener implements Listener {
         }
 
         if (event.isLeftClick()) {
-            int amount = event.isShiftClick() ? Math.min(64, item.getMaxStack()) : 1;
+            int amount = event.isShiftClick() ? item.getMaxStack() : 1;
             shopManager.processPurchase(player, item, amount);
         } else if (event.isRightClick()) {
-            int amount = event.isShiftClick() ? Math.min(64, item.getMaxStack()) : 1;
+            int amount = event.isShiftClick() ? item.getMaxStack() : 1;
             shopManager.processSale(player, item, amount);
         }
     }

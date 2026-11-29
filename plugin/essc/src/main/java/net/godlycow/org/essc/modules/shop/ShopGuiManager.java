@@ -150,7 +150,7 @@ public class ShopGuiManager {
         if (backBtn != null) {
             for (int slot : backBtn.getSlots()) {
                 if (slot >= 0 && slot < inv.getSize()) {
-                    inv.setItem(slot, buildButton(backBtn, player));
+                    inv.setItem(slot, guiFramework.getItemBuilder().build(backBtn, player));
                 }
             }
         }
@@ -239,56 +239,43 @@ public class ShopGuiManager {
     }
 
     private ItemStack createBalanceItem(Player player, GuiButton config, double balance) {
-        ItemStack item = new ItemStack(config.getMaterial(), config.getAmount());
+        Map<String, String> placeholders = Map.of(
+                "currency", balance == 1.0
+                        ? plugin.getConfigManager().getShopCurrencySingular()
+                        : plugin.getConfigManager().getShopCurrencyPlural(),
+                "balance", FormatUtil.formatNumber(balance)
+        );
+
+        ItemStack item = guiFramework.getItemBuilder().build(config, player, placeholders);
         ItemMeta meta = item.getItemMeta();
         if (meta == null)
             return item;
 
-        if (config.getMaterial() == Material.PLAYER_HEAD && meta instanceof SkullMeta skullMeta) {
-            if (config.getSkullTexture() != null) {
-                SkullTextureUtil.applyTexture(skullMeta, config.getSkullTexture(), plugin.getLogger());
-            } else {
-                skullMeta.setOwnerProfile(player.getPlayerProfile());
-            }
-            item.setItemMeta(skullMeta);
-            meta = item.getItemMeta();
+        if (meta instanceof SkullMeta skullMeta && config.getSkullTexture() == null) {
+            skullMeta.setOwnerProfile(player.getPlayerProfile());
         }
 
-        String formattedBalance = FormatUtil.formatNumber(balance);
-        String currency = balance == 1.0 ?
-                plugin.getConfigManager().getShopCurrencySingular() :
-                plugin.getConfigManager().getShopCurrencyPlural();
-
-        meta.displayName(resolveText(config.getName(), player).decoration(TextDecoration.ITALIC, false));
-
-        List<Component> lore = new ArrayList<>();
-
-        Map<String, String> balancePlaceholders = Map.of(
-                "currency", currency,
-                "balance", formattedBalance
-
-        );
-        lore.add(plugin.getLanguageManager().get(player, "shop.gui.main.balance-line", balancePlaceholders).decoration(TextDecoration.ITALIC, false));
-        lore.add(mm.deserialize("").decoration(TextDecoration.ITALIC, false));
-        lore.add(plugin.getLanguageManager().get(player, "shop.gui.main.balance-refresh-hint").decoration(TextDecoration.ITALIC, false));
-
-        meta.lore(lore);
+        if (config.getLore().isEmpty()) {
+            meta.lore(List.of(
+                    plugin.getLanguageManager().get(player, "shop.gui.main.balance-line", placeholders).decoration(TextDecoration.ITALIC, false),
+                    Component.empty(),
+                    plugin.getLanguageManager().get(player, "shop.gui.main.balance-refresh-hint").decoration(TextDecoration.ITALIC, false)
+            ));
+        }
 
         String action = config.getAction();
-        if (action != null && !action.isEmpty()) {
-            meta.getPersistentDataContainer().set(
-                    new NamespacedKey(plugin, "gui_action"),
-                    PersistentDataType.STRING,
-                    action
-            );
-        }
+        meta.getPersistentDataContainer().set(
+                new NamespacedKey(plugin, "gui_action"),
+                PersistentDataType.STRING,
+                action == null || action.isEmpty() ? "balance" : action
+        );
 
         item.setItemMeta(meta);
         return item;
     }
 
     private ItemStack createNavItem(GuiButton config, int targetPage, Player player) {
-        ItemStack item = buildButton(config, player);
+        ItemStack item = guiFramework.getItemBuilder().build(config, player);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return item;
 
@@ -300,99 +287,10 @@ public class ShopGuiManager {
     }
 
     private ItemStack createPageIndicator(GuiButton config, int currentPage, int maxPage, Player player) {
-        String name = config.getName()
-                .replace("<current>", String.valueOf(currentPage))
-                .replace("<max>", String.valueOf(maxPage));
-
-        Material material = config.getMaterial();
-        ItemStack item = new ItemStack(material);
-        ItemMeta meta = item.getItemMeta();
-        if (meta == null) return item;
-
-        meta.displayName(mm.deserialize(name).decoration(TextDecoration.ITALIC, false));
-
-        if (!config.getLore().isEmpty()) {
-            List<Component> lore = new ArrayList<>();
-            for (String line : config.getLore()) {
-                lore.add(mm.deserialize(line).decoration(TextDecoration.ITALIC, false));
-            }
-            meta.lore(lore);
-        }
-
-        if (config.isHideAttributes()) {
-            meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES);
-        }
-        if (config.isHideEnchants()) {
-            meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);
-        }
-        if (config.isGlow()) {
-            meta.addEnchant(org.bukkit.enchantments.Enchantment.LURE, 1, true);
-            meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);
-        }
-        if (config.getCustomModelData() != null) {
-            meta.setCustomModelData(config.getCustomModelData());
-        }
-
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    private ItemStack buildButton(GuiButton config, Player player) {
-        if (config.getMaterial() == Material.PLAYER_HEAD && config.getSkullTexture() != null) {
-            ItemStack item = new ItemStack(Material.PLAYER_HEAD, config.getAmount());
-            SkullMeta skullMeta = (SkullMeta) item.getItemMeta();
-            if (skullMeta == null) return item;
-            SkullTextureUtil.applyTexture(skullMeta, config.getSkullTexture(), plugin.getLogger());
-
-            Component name = resolveText(config.getName(), player);
-            skullMeta.displayName(net.godlycow.org.essc.util.ComponentHelper.noItalic(name));
-
-            if (!config.getLore().isEmpty()) {
-                List<Component> lore = new ArrayList<>();
-                for (String line : config.getLore()) {
-                    lore.add(net.godlycow.org.essc.util.ComponentHelper.noItalic(resolveText(line, player)));
-                }
-                skullMeta.lore(lore);
-            }
-
-            if (config.isHideAttributes()) {
-                skullMeta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES);
-            }
-            if (config.isHideEnchants()) {
-                skullMeta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);
-            }
-            if (config.isGlow()) {
-                skullMeta.addEnchant(org.bukkit.enchantments.Enchantment.LURE, 1, true);
-                skullMeta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS);
-            }
-            if (config.getCustomModelData() != null) {
-                skullMeta.setCustomModelData(config.getCustomModelData());
-            }
-
-            String action = config.getAction();
-            if (action != null && !action.isEmpty()) {
-                skullMeta.getPersistentDataContainer().set(
-                        new NamespacedKey(plugin, "gui_action"),
-                        PersistentDataType.STRING,
-                        action
-                );
-            }
-
-            item.setItemMeta(skullMeta);
-            return item;
-        }
-
-        return guiFramework.getItemBuilder().build(config, player);
-    }
-
-    private Component resolveText(String text, Player player) {
-        if (text == null || text.isEmpty()) {
-            return Component.empty();
-        }
-        if (text.startsWith("lang:")) {
-            return plugin.getLanguageManager().get(player, text.substring(5));
-        }
-        return mm.deserialize(text);
+        return guiFramework.getItemBuilder().build(config, player, Map.of(
+                "current", String.valueOf(currentPage),
+                "max", String.valueOf(maxPage)
+        ));
     }
 
     public void updateBalanceSlot(Player player, double balance, String templateId) {

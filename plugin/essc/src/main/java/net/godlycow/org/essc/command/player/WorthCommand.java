@@ -47,9 +47,9 @@ public class WorthCommand extends Command {
             return true;
         }
 
-        double worth = plugin.getSellManager().getItemWorth(hand);
+        double worth = plugin.getSellManager().getItemWorth(player, hand);
         //use the items shop config name
-        ShopItem shopItem = plugin.getSellManager().findMatchingShopItem(hand);
+        ShopItem shopItem = plugin.getSellManager().findMatchingShopItem(player, hand);
         String itemName = shopItem != null && shopItem.getDisplayName() != null
                 ? shopItem.getDisplayName()
                 : hand.getType().name().toLowerCase();

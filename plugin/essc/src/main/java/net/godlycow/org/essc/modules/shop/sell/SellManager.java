@@ -5,12 +5,9 @@ import net.godlycow.org.essc.util.InventoryViewCompat;
 import net.godlycow.org.essc.modules.shop.ShopCategory;
 import net.godlycow.org.essc.modules.shop.ShopItem;
 import net.godlycow.org.essc.modules.shop.ShopTransaction;
-import org.bukkit.Material;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -69,13 +66,13 @@ public class SellManager {
         activeGUIs.remove(player);
     }
 
-    public double getItemWorth(ItemStack item) {
+    public double getItemWorth(Player player, ItemStack item) {
         if (item == null || item.getType().isAir()) return 0.0;
 
-        ShopItem shopItem = findMatchingShopItem(item);
+        ShopItem shopItem = findMatchingShopItem(player, item);
         if (shopItem == null || !shopItem.isSellable()) return 0.0;
 
-        return shopItem.getSellPrice() * item.getAmount();
+        return shopItem.getUnitSellPrice() * item.getAmount();
     }
 
     public SellResult sellItem(Player player, ItemStack item) {
@@ -83,12 +80,12 @@ public class SellManager {
             return new SellResult(0, 0, true);
         }
 
-        ShopItem shopItem = findMatchingShopItem(item);
+        ShopItem shopItem = findMatchingShopItem(player, item);
         if (shopItem == null || !shopItem.isSellable()) {
             return new SellResult(0, 0, false);
         }
 
-        double totalPrice = shopItem.getSellPrice() * item.getAmount();
+        double totalPrice = shopItem.getUnitSellPrice() * item.getAmount();
 
         if (plugin.getEconomyManager() != null) {
             plugin.getEconomyManager().deposit(player.getUniqueId(), BigDecimal.valueOf(totalPrice));
@@ -130,10 +127,10 @@ public class SellManager {
             ItemStack item = player.getInventory().getItem(i);
             if (item == null || item.getType().isAir()) continue;
 
-            ShopItem shopItem = findMatchingShopItem(item);
+            ShopItem shopItem = findMatchingShopItem(player, item);
             if (shopItem == null || !shopItem.isSellable()) continue;
 
-            double price = shopItem.getSellPrice() * item.getAmount();
+            double price = shopItem.getUnitSellPrice() * item.getAmount();
             totalWorth += price;
             totalItems += item.getAmount();
             entries.add(ShopTransaction.Entry.of(shopItem, item.getAmount(), price));
@@ -152,71 +149,38 @@ public class SellManager {
     public double calculateInventoryWorth(Player player) {
         double total = 0.0;
         for (ItemStack item : player.getInventory().getContents()) {
-            total += getItemWorth(item);
+            total += getItemWorth(player, item);
         }
         return total;
     }
 
     public ShopItem findMatchingShopItem(ItemStack item) {
+        return findMatchingShopItem(null, item);
+    }
+
+    //with a player, only entries that player may use in /shop are considered
+    public ShopItem findMatchingShopItem(Player player, ItemStack item) {
         if (plugin.getShopManager() == null) return null;
 
-        Material type = item.getType();
-        ItemMeta meta = item.getItemMeta();
+        boolean compareName = !plugin.getConfigManager().isShopStripItemNames();
+        ShopItem best = null;
 
         for (ShopCategory category : plugin.getShopManager().getCategories().values()) {
+            if (player != null && (!category.isEnabled() || !isAllowed(player, category.getPermission()))) continue;
+
             for (int page = 1; page <= category.getMaxPage(); page++) {
                 for (ShopItem shopItem : category.getPageItems(page).values()) {
-
-                    Material expected = shopItem.getMaterial();
-                    if (shopItem.isSpawner() && expected != Material.SPAWNER)
-                    {
-                        expected = Material.SPAWNER;
-                    }
-                    if (shopItem.isEnchantedBook() && expected != Material.ENCHANTED_BOOK)
-                    {
-                        expected = Material.ENCHANTED_BOOK;
-                    }
-
-                    if (expected != type)
-                        continue;
-
-                    if (shopItem.isEnchantedBook() && type == Material.ENCHANTED_BOOK) {
-                        if (meta instanceof org.bukkit.inventory.meta.EnchantmentStorageMeta bookMeta) {
-                            if (bookMeta.getStoredEnchants().equals(shopItem.getStoredEnchantments())) {
-                                return shopItem;
-                            }
-                        }
-                        continue;
-                    }
-
-                    if (shopItem.isSpawner() && type == Material.SPAWNER) {
-                        if (meta instanceof org.bukkit.inventory.meta.BlockStateMeta blockMeta) {
-                            if (blockMeta.getBlockState() instanceof org.bukkit.block.CreatureSpawner spawner) {
-
-                               EntityType spawnedType = spawner.getSpawnedType();
-
-                                if (spawnedType != null && spawnedType.name().equalsIgnoreCase(shopItem.getSpawnerType())) {
-                                    return shopItem;
-                                }
-                            }
-                        }
-                        continue;
-                    }
-
-                    if (!shopItem.getEnchantments().isEmpty()) {
-                        if (meta != null && meta.getEnchants().equals(shopItem.getEnchantments())) {
-                            return shopItem;
-                        }
-                        continue;
-                    }
-
-                    if (shopItem.getEnchantments().isEmpty() && (meta == null || meta.getEnchants().isEmpty())) {
-                        return shopItem;
-                    }
+                    if (player != null && !isAllowed(player, shopItem.getPermission())) continue;
+                    if (best != null && shopItem.getMatchPriority() <= best.getMatchPriority()) continue;
+                    if (shopItem.matches(item, compareName)) best = shopItem;
                 }
             }
         }
-        return null;
+        return best;
+    }
+
+    private boolean isAllowed(Player player, String permission) {
+        return permission == null || player.hasPermission(permission);
     }
 
     public static class SellResult {

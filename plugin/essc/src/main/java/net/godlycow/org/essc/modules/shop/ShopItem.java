@@ -5,6 +5,7 @@ import net.godlycow.org.essc.util.SkullTextureUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -47,6 +48,8 @@ public class ShopItem {
     private int page;
     private String permission;
     private int stock;
+    private int configuredStock;
+    private boolean strictMatch;
     private int maxStack;
     private List<String> commands;
     private String category;
@@ -106,8 +109,7 @@ public class ShopItem {
         }
 
         if (glow) {
-            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            applyGlow(meta);
         }
 
         if (!nbtData.isEmpty()) {
@@ -249,8 +251,7 @@ public class ShopItem {
 
         if (glow)
         {
-            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            applyGlow(meta);
         }
 
         if (meta instanceof SkullMeta skullMeta
@@ -267,55 +268,115 @@ public class ShopItem {
         }
     }
 
-    public ItemStack createComparisonItem(int amount) {
-        Material itemMaterial = this.material;
-        if (spawner && itemMaterial != Material.SPAWNER) {
-            itemMaterial = Material.SPAWNER;
+    private static void applyGlow(ItemMeta meta) {
+        try {
+            meta.setEnchantmentGlintOverride(true);
+        } catch (NoSuchMethodError e) {
+            //servers below 1.20.5
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         }
-        if (enchantedBook && itemMaterial != Material.ENCHANTED_BOOK) {
-            itemMaterial = Material.ENCHANTED_BOOK;
-        }
-
-        ItemStack item = new ItemStack(itemMaterial, amount);
-        ItemMeta meta = item.getItemMeta();
-
-        if (enchantedBook || itemMaterial == Material.ENCHANTED_BOOK) {
-            if (meta instanceof EnchantmentStorageMeta bookMeta) {
-                storedEnchantments.forEach((ench, level) -> {
-                    bookMeta.addStoredEnchant(ench, level, true);
-                });
-                item.setItemMeta(bookMeta);
-                return item;
-            }
-        }
-
-        if (spawner || itemMaterial == Material.SPAWNER) {
-            if (meta instanceof BlockStateMeta blockMeta) {
-                if (blockMeta.getBlockState() instanceof CreatureSpawner cs) {
-                    try {
-                        EntityType entityType = EntityType.valueOf(spawnerType.toUpperCase());
-                        cs.setSpawnedType(entityType);
-                        blockMeta.setBlockState(cs);
-                    } catch (IllegalArgumentException e) {
-                        cs.setSpawnedType(EntityType.PIG);
-                        blockMeta.setBlockState(cs);
-                    }
-                    item.setItemMeta(blockMeta);
-                    return item;
-                }
-            }
-        }
-
-        if (!enchantments.isEmpty()) {
-            enchantments.forEach((ench, level) -> meta.addEnchant(ench, level, true));
-            item.setItemMeta(meta);
-            return item;
-        }
-
-        return item;
     }
 
+    public Material getEffectiveMaterial() {
+        if (enchantedBook) return Material.ENCHANTED_BOOK;
+        if (spawner) return Material.SPAWNER;
+        return material;
+    }
 
+    public double getUnitSellPrice() {
+        return sellPrice / amount;
+    }
+
+    public boolean matches(ItemStack other, boolean compareName) {
+        if (other == null || other.getType() != getEffectiveMaterial()) return false;
+
+        ItemMeta meta = other.getItemMeta();
+        if (meta == null) return enchantments.isEmpty() && !strictMatch;
+
+        if (meta instanceof EnchantmentStorageMeta bookMeta) {
+            if (!bookMeta.getStoredEnchants().equals(storedEnchantments)) return false;
+        } else if (other.getType() == Material.SPAWNER) {
+            if (!(meta instanceof BlockStateMeta blockMeta)
+                    || !(blockMeta.getBlockState() instanceof CreatureSpawner cs)
+                    || cs.getSpawnedType() != resolveSpawnerType()) {
+                return false;
+            }
+        } else if (!enchantsWithoutLegacyGlow(meta).equals(enchantments)) {
+            return false;
+        }
+
+        if (hasHeadTexture() && meta instanceof SkullMeta skullMeta && !matchesHead(skullMeta)) return false;
+
+        return !strictMatch || matchesText(meta, compareName);
+    }
+
+    //glowing items sold by older versions carry a hidden Unbreaking I
+    private Map<Enchantment, Integer> enchantsWithoutLegacyGlow(ItemMeta meta) {
+        Map<Enchantment, Integer> enchants = new HashMap<>(meta.getEnchants());
+        if (glow && !enchantments.containsKey(Enchantment.UNBREAKING)
+                && meta.hasItemFlag(ItemFlag.HIDE_ENCHANTS)) {
+            enchants.remove(Enchantment.UNBREAKING, 1);
+        }
+        return enchants;
+    }
+
+    private boolean hasHeadTexture() {
+        return material == Material.PLAYER_HEAD
+                && (textureUrl != null || base64Texture != null || skullOwner != null);
+    }
+
+    private boolean matchesHead(SkullMeta skullMeta) {
+        if (skullOwner != null) {
+            return skullMeta.getOwnerProfile() != null
+                    && skullOwner.equalsIgnoreCase(skullMeta.getOwnerProfile().getName());
+        }
+        return SkullTextureUtil.matches(skullMeta, textureUrl != null ? textureUrl : base64Texture,
+                JavaPlugin.getPlugin(EssentialsC.class).getLogger());
+    }
+
+    private boolean matchesText(ItemMeta meta, boolean compareName) {
+        if (compareName && !serialize(meta.displayName()).equals(serialize(
+                displayName == null ? null : MiniMessage.miniMessage().deserialize(displayName)))) {
+            return false;
+        }
+
+        List<Component> otherLore = meta.lore() == null ? List.of() : meta.lore();
+        if (otherLore.size() != lore.size()) return false;
+        for (int i = 0; i < lore.size(); i++) {
+            if (!serialize(otherLore.get(i)).equals(serialize(MiniMessage.miniMessage().deserialize(lore.get(i))))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String serialize(Component component) {
+        return component == null ? "" : LegacyComponentSerializer.builder().hexColors().build().serialize(component);
+    }
+
+    private EntityType resolveSpawnerType() {
+        try {
+            return EntityType.valueOf(spawnerType.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return EntityType.PIG;
+        }
+    }
+
+    public int getMatchPriority() {
+        return (strictMatch ? 2 : 0) + (hasHeadTexture() ? 1 : 0);
+    }
+
+    public synchronized boolean takeStock(int count) {
+        if (stock == -1) return true;
+        if (stock < count) return false;
+        stock -= count;
+        return true;
+    }
+
+    public synchronized void returnStock(int count) {
+        if (stock != -1) stock += count;
+    }
 
     public ItemStack createDisplayItem(double playerBalance,
                                        net.kyori.adventure.text.Component buyLine,
@@ -346,8 +407,8 @@ public class ShopItem {
             newLore.addAll(meta.lore());
         }
 
-        newLore.add(leftClick);
-        newLore.add(rightClick);
+        if (buyable) newLore.add(leftClick);
+        if (sellable) newLore.add(rightClick);
 
         meta.lore(newLore);
         item.setItemMeta(meta);
@@ -424,10 +485,19 @@ public class ShopItem {
     public void setPermission(String permission) {
         this.permission = permission;
     }
-    public int getStock() {
+    public void setStrictMatch(boolean strictMatch) {
+        this.strictMatch = strictMatch;
+    }
+    public int getConfiguredStock() {
+        return configuredStock;
+    }
+    public void setConfiguredStock(int configuredStock) {
+        this.configuredStock = configuredStock;
+    }
+    public synchronized int getStock() {
         return stock;
     }
-    public void setStock(int stock) {
+    public synchronized void setStock(int stock) {
         this.stock = stock;
     }
     public String getCategory() {

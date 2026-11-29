@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 public class SellGUI {
     private final EssentialsC plugin;
@@ -27,32 +28,24 @@ public class SellGUI {
     private Inventory inv;
     private boolean processed = false;
 
-    private static final int CONFIRM_SLOT = 47;
-    private static final int CANCEL_SLOT = 51;
-    private static final int[] INPUT_SLOTS = {
-            10, 11, 12, 13, 14, 15, 16,
-            19, 20, 21, 22, 23, 24, 25,
-            28, 29, 30, 31, 32, 33, 34
-    };
-    private static final int[] BORDER_SLOTS = {
-            0, 1, 2, 3, 4, 5, 6, 7, 8,
-            9, 17,
-            18, 26,
-            27, 35,
-            36, 37, 38, 39, 40, 41, 42, 43, 44,
-            45, 46, 48, 49, 50, 52, 53
-    };
+    private final int size;
+    private final int confirmSlot;
+    private final int cancelSlot;
 
     public SellGUI(EssentialsC plugin, SellManager sellManager, Player player) {
         this.plugin = plugin;
         this.sellManager = sellManager;
         this.player = player;
         this.mm = MiniMessage.miniMessage();
+
+        int rows = Math.max(4, Math.min(6, (plugin.getConfigManager().getSellGUISize() + 8) / 9));
+        this.size = rows * 9;
+        this.confirmSlot = size - 7;
+        this.cancelSlot = size - 3;
     }
 
     public void open() {
         String title = plugin.getConfigManager().getSellGUITitle();
-        int size = plugin.getConfigManager().getSellGUISize();
 
         inv = Bukkit.createInventory(new SellHolder(), size, mm.deserialize(title));
 
@@ -82,8 +75,8 @@ public class SellGUI {
             border.setItemMeta(meta);
         }
 
-        for (int slot : BORDER_SLOTS) {
-            inv.setItem(slot, border);
+        for (int slot = 0; slot < size; slot++) {
+            if (isBorderSlot(slot)) inv.setItem(slot, border);
         }
     }
 
@@ -147,7 +140,7 @@ public class SellGUI {
         }
 
         confirmButton.setItemMeta(confirmMeta);
-        inv.setItem(CONFIRM_SLOT, confirmButton);
+        inv.setItem(confirmSlot, confirmButton);
 
         ItemStack cancelButton = new ItemStack(Material.RED_DYE);
         ItemMeta cancelMeta = cancelButton.getItemMeta();
@@ -159,15 +152,15 @@ public class SellGUI {
         cancelMeta.lore(ComponentHelper.noItalic(cancelLore));
 
         cancelButton.setItemMeta(cancelMeta);
-        inv.setItem(CANCEL_SLOT, cancelButton);
+        inv.setItem(cancelSlot, cancelButton);
     }
 
     public double calculateTotalWorth() {
         double total = 0.0;
-        for (int slot : INPUT_SLOTS) {
+        for (int slot : getInputSlots()) {
             ItemStack item = inv.getItem(slot);
             if (item != null && !item.getType().isAir()) {
-                total += sellManager.getItemWorth(item);
+                total += sellManager.getItemWorth(player, item);
             }
         }
         return total;
@@ -175,7 +168,7 @@ public class SellGUI {
 
     public int countItems() {
         int count = 0;
-        for (int slot : INPUT_SLOTS) {
+        for (int slot : getInputSlots()) {
             ItemStack item = inv.getItem(slot);
             if (item != null && !item.getType().isAir()) {
                 count += item.getAmount();
@@ -216,7 +209,7 @@ public class SellGUI {
         int totalItems = 0;
         List<ShopTransaction.Entry> entries = new ArrayList<>();
 
-        for (int slot : INPUT_SLOTS) {
+        for (int slot : getInputSlots()) {
             ItemStack item = inv.getItem(slot);
             if (item == null || item.getType().isAir()) continue;
 
@@ -269,7 +262,7 @@ public class SellGUI {
         returnItems();
     }
     private void returnItems() {
-        for (int slot : INPUT_SLOTS) {
+        for (int slot : getInputSlots()) {
             ItemStack item = inv.getItem(slot);
             if (item != null && !item.getType().isAir()) {
                 player.getInventory().addItem(item).values().forEach(i ->
@@ -279,25 +272,19 @@ public class SellGUI {
     }
 
     public boolean isInputSlot(int slot) {
-        for (int inputSlot : INPUT_SLOTS) {
-            if (inputSlot == slot) return true;
-        }
-        return false;
+        return slot >= 9 && slot < size - 18 && slot % 9 != 0 && slot % 9 != 8;
     }
 
     public boolean isConfirmSlot(int slot) {
-        return slot == CONFIRM_SLOT;
+        return slot == confirmSlot;
     }
 
     public boolean isCancelSlot(int slot) {
-        return slot == CANCEL_SLOT;
+        return slot == cancelSlot;
     }
 
     public boolean isBorderSlot(int slot) {
-        for (int borderSlot : BORDER_SLOTS) {
-            if (borderSlot == slot) return true;
-        }
-        return false;
+        return !isInputSlot(slot) && !isConfirmSlot(slot) && !isCancelSlot(slot);
     }
 
     public Inventory getInventory() {
@@ -308,7 +295,7 @@ public class SellGUI {
         return processed;
     }
 
-    public static int[] getInputSlots() {
-        return INPUT_SLOTS;
+    public int[] getInputSlots() {
+        return IntStream.range(0, size).filter(this::isInputSlot).toArray();
     }
 }

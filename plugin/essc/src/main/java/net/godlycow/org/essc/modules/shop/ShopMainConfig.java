@@ -7,7 +7,8 @@ public class ShopMainConfig {
     private final int itemsPerPage;
 
     public ShopMainConfig(YamlConfiguration config) {
-        this.itemsPerPage = config.getInt("items-per-page", 28);
+        int configured = config.getInt("items-per-page", 28);
+        this.itemsPerPage = configured < 1 ? 28 : Math.min(54, configured);
     }
 
     public int getItemsPerPage() {

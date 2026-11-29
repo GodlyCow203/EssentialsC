@@ -25,6 +25,7 @@ items:
     material: EMERALD
     name: lang:shop.gui.main.balance-name
     slot: 48
+    action: balance
 
   left_1:
     material: WHITE_STAINED_GLASS_PANE

@@ -17,6 +17,7 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class GuiItemBuilder {
     private final EssentialsC plugin;
@@ -28,6 +29,10 @@ public class GuiItemBuilder {
     }
 
     public ItemStack build(GuiButton config, Player player) {
+        return build(config, player, Map.of());
+    }
+
+    public ItemStack build(GuiButton config, Player player, Map<String, String> placeholders) {
         if (config == null) {
             return new ItemStack(Material.AIR);
         }
@@ -44,13 +49,13 @@ public class GuiItemBuilder {
             }
         }
 
-        Component name = resolveText(config.getName(), player);
+        Component name = resolveText(config.getName(), player, placeholders);
         meta.displayName(ComponentHelper.noItalic(name));
 
         if (!config.getLore().isEmpty()) {
             List<Component> lore = new ArrayList<>();
             for (String line : config.getLore()) {
-                lore.add(ComponentHelper.noItalic(resolveText(line, player)));
+                lore.add(ComponentHelper.noItalic(resolveText(line, player, placeholders)));
             }
             meta.lore(lore);
         }
@@ -100,12 +105,15 @@ public class GuiItemBuilder {
         return item;
     }
 
-    private Component resolveText(String text, Player player) {
+    private Component resolveText(String text, Player player, Map<String, String> placeholders) {
         if (text == null || text.isEmpty()) {
             return Component.empty();
         }
         if (text.startsWith("lang:")) {
-            return plugin.getLanguageManager().get(player, text.substring(5));
+            return plugin.getLanguageManager().get(player, text.substring(5), placeholders);
+        }
+        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
+            text = text.replace("<" + entry.getKey() + ">", entry.getValue());
         }
         return mm.deserialize(text);
     }
