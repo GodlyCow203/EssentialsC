@@ -20,7 +20,6 @@ tasks.shadowJar {
 repositories {
     maven("https://jitpack.io")
     maven("https://nexus.scarsz.me/content/groups/public/")
-    maven("https://repo.codemc.org/repository/maven-public/")
     maven("https://repo.faststats.dev/releases")
     maven("https://repo.helpch.at/releases/")
     maven("https://repo.opencollab.dev/maven-releases/")
