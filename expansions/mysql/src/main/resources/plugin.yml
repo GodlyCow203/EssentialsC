@@ -14,12 +14,14 @@ commands:
   mysql:
     description: EssentialsC MySQL network sync management command
     usage: /mysql <status|reload|push|pull|baltop|test|version|help>
-    permission: esscmysql.admin
+    permission: esscmysql.use
 
 permissions:
   esscmysql.admin:
     description: Full access to the /mysql management commands
     default: op
+    children:
+      esscmysql.use: true
   esscmysql.use:
     description: Access to read-only /mysql commands (status, baltop, version, help)
     default: true

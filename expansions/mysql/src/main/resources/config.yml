@@ -12,13 +12,13 @@ mysql:
   # JDBC port (3306 is the MySQL default).
   port: 3306
   # Name of the database EssentialsC will use. It must already exist.
-  database: essc_test_01
+  database: essentialsc
   # Credentials used to connect.
   username: root
-  password: 'minecraft'
+  password: ''
 
   # Table prefix so multiple networks can share one database safely.
-  table-prefix: 'essc_test_01'
+  table-prefix: 'essc_net_'
 
   # Connection pool tuning (HikariCP).
   pool:
@@ -34,25 +34,27 @@ mysql:
       characterEncoding: UTF-8
 
 # Unique identifier for this server inside the network. Leave blank to have one
-# generated automatically and persisted. It is only used for diagnostics.
-server-id: 'survival-01'
+# generated automatically and persisted. Every server needs its own id, nickname
+# sync ignores changes that come from the same one.
+server-id: ''
 
 # Enable verbose debug logging to the console.
-debug: true
+debug: false
 
 sync:
   # Economy is the first implemented module.
   economy:
     enabled: true
-    # Pull the network balance into the local economy when a player joins.
+    # Sync a player's balance immediately when they join. Otherwise it happens on
+    # the next push-interval.
     pull-on-join: true
-    # Push the local balance to the network store when a player quits.
+    # Send unsynced balance changes to the network immediately when a player quits.
     push-on-quit: true
-    # How often (in seconds) online players' balances are checked and pushed to
-    # the network store whenever they change. EssentialsC does not expose a
-    # balance-change event, so the expansion detects changes by diffing on this
-    # timer; a small value means other servers see earnings almost immediately
-    # without the player having to join them.
+    # How often (in seconds) online players' balances are synced with the network.
+    # EssentialsC does not expose a balance-change event, so the expansion detects
+    # changes by diffing on this timer; only the difference is sent, so changes
+    # made on several servers add up. A small value means other servers see
+    # earnings almost immediately.
     push-interval-seconds: 2
     # Keep this server's LOCAL EssentialsC economy mirrored from the network for
     # players who are not online here. This makes EssentialsC's own /balance and

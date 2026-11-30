@@ -22,16 +22,23 @@ public class MySQLCommand extends Command {
     private static final String ADMIN_PERMISSION = "esscmysql.admin";
 
     private final MySQLExpansion expansion;
-    private final ConnectionPool pool;
-    private final ExpansionConfig config;
-    private final EconomySyncService economySync;
 
-    public MySQLCommand(MySQLExpansion expansion, EssentialsC plugin, ConnectionPool  pool, ExpansionConfig config,  EconomySyncService economySync) {
+    public MySQLCommand(MySQLExpansion expansion, EssentialsC plugin) {
         super(plugin, "mysql", null, false, 0, "mysql.help.header");
         this.expansion = expansion;
-        this.pool = pool;
-        this.config = config;
-        this.economySync = economySync;
+    }
+
+    // looked up every time, a reload replaces all of them
+    private ConnectionPool pool() {
+        return expansion.getPool();
+    }
+
+    private ExpansionConfig config() {
+        return expansion.getExpansionConfig();
+    }
+
+    private EconomySyncService economySync() {
+        return expansion.getEconomySync();
     }
 
     @Override
@@ -106,7 +113,7 @@ public class MySQLCommand extends Command {
 
                     Map.of("command", "version", "description", lang.getRaw(sender, "mysql.help.version"))));
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
-                    Map.of("command", "baltop", "description", lang.getRaw(sender, "mysql.help.baltop"))));
+                    Map.of("command", "baltop <white>[page]", "description", lang.getRaw(sender, "mysql.help.baltop"))));
         }
         if (sender.hasPermission("esscmysql.admin")) {
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
@@ -114,9 +121,9 @@ public class MySQLCommand extends Command {
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
                     Map.of("command", "test", "description", lang.getRaw(sender, "mysql.help.test"))));
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
-                    Map.of("command", "push", "description", lang.getRaw(sender, "mysql.help.push"))));
+                    Map.of("command", "push <white><player|all>", "description", lang.getRaw(sender, "mysql.help.push"))));
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
-                    Map.of("command", "pull", "description", lang.getRaw(sender, "mysql.help.pull"))));
+                    Map.of("command", "pull <white><player|all>", "description", lang.getRaw(sender, "mysql.help.pull"))));
         }
     }
 
@@ -164,13 +171,15 @@ public class MySQLCommand extends Command {
     private void status(CommandSender sender) {
 
         sender.sendMessage(lang.get(sender, "mysql.status.header"));
-        boolean connected = pool.isConnected();
+        boolean connected = pool().isConnected();
 
         sender.sendMessage(lang.get(sender, "mysql.status.connection",
                 Map.of("state", lang.getRaw(sender, connected ? "mysql.status.connected" : "mysql.status.disconnected"))));
-        sender.sendMessage(lang.get(sender, "mysql.status.database",
-                Map.of("database", config.getMysqlDatabase(), "host", config.getMysqlHost(), "port", String.valueOf(config.getMysqlPort()))));
-        int[] stats = pool.getPoolStats();
+        if (sender.hasPermission(ADMIN_PERMISSION)) {
+            sender.sendMessage(lang.get(sender, "mysql.status.database",
+                    Map.of("database", config().getMysqlDatabase(), "host", config().getMysqlHost(), "port", String.valueOf(config().getMysqlPort()))));
+        }
+        int[] stats = pool().getPoolStats();
 
         if (stats != null) {
             String waiting = stats[3] > 0
@@ -182,9 +191,9 @@ public class MySQLCommand extends Command {
                     "total", String.valueOf(stats[2]),
                     "waiting", waiting)));
         }
-        sender.sendMessage(lang.get(sender, "mysql.status.server_id", Map.of("id", config.getServerId())));
+        sender.sendMessage(lang.get(sender, "mysql.status.server_id", Map.of("id", config().getServerId())));
         sender.sendMessage(lang.get(sender, "mysql.status.economy",
-                Map.of("state", lang.getRaw(sender, economySync.isEnabled() ? "mysql.status.economy_enabled" : "mysql.status.economy_disabled"))));
+                Map.of("state", lang.getRaw(sender, economySync().isEnabled() ? "mysql.status.economy_enabled" : "mysql.status.economy_disabled"))));
         sender.sendMessage(lang.get(sender, "mysql.status.synced_players", Map.of("count", String.valueOf(Bukkit.getOnlinePlayers().size()))));
 
         long uptime = (System.currentTimeMillis() - expansion.getStartTime()) / 1000;
@@ -197,16 +206,18 @@ public class MySQLCommand extends Command {
         String enabled = lang.getRaw(sender, "mysql.status.economy_enabled");
         String disabled = lang.getRaw(sender, "mysql.status.economy_disabled");
         sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.version"), "value", expansion.getDescription().getVersion())));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.host"), "value", config.getMysqlHost() + ":" + config.getMysqlPort())));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.database"), "value", config.getMysqlDatabase())));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.table_prefix"), "value",  config.getTablePrefix())));
-        sender.sendMessage(lang.get(sender, "mysql.version.server_id", Map.of("id", config.getServerId())));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.economy_sync"), "value", economySync.isEnabled() ? enabled : disabled)));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.homes"), "value", config.isHomesEnabled() ? enabled : disabled)));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.warps"), "value", config.isWarpsEnabled() ? enabled : disabled)));
+        if (sender.hasPermission(ADMIN_PERMISSION)) {
+            sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.host"), "value", config().getMysqlHost() + ":" + config().getMysqlPort())));
+            sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.database"), "value", config().getMysqlDatabase())));
+            sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.table_prefix"), "value",  config().getTablePrefix())));
+        }
+        sender.sendMessage(lang.get(sender, "mysql.version.server_id", Map.of("id", config().getServerId())));
+        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.economy_sync"), "value", economySync().isEnabled() ? enabled : disabled)));
+        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.homes"), "value", config().isHomesEnabled() ? enabled : disabled)));
+        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.warps"), "value", config().isWarpsEnabled() ? enabled : disabled)));
         sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.nicknames"), "value", isNicknameSyncActive() ? enabled : disabled)));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.punishments"), "value", config.isPunishmentsEnabled() ? enabled : disabled)));
-        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.kits"), "value",  config.isKitsEnabled() ? enabled : disabled)));
+        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.punishments"), "value", config().isPunishmentsEnabled() ? enabled : disabled)));
+        sender.sendMessage(lang.get(sender, "mysql.version.line", Map.of("name", lang.getRaw(sender, "mysql.version.label.kits"), "value",  config().isKitsEnabled() ? enabled : disabled)));
     }
 
     private boolean isNicknameSyncActive() {
@@ -215,22 +226,22 @@ public class MySQLCommand extends Command {
 
     private void reload(CommandSender sender) {
         sender.sendMessage(lang.get(sender, "mysql.reload.start"));
-        boolean success = expansion.reloadExpansion();
-
-        if (success) {
-            sender.sendMessage(lang.get(sender, "mysql.reload.success"));
-        } else {
-            sender.sendMessage(lang.get(sender, "mysql.reload.failed", Map.of("reason", lang.getRaw(sender, "mysql.reload.reason_connect"))));
-        }
+        expansion.reloadExpansion(success -> {
+            if (success) {
+                sender.sendMessage(lang.get(sender, "mysql.reload.success"));
+            } else {
+                sender.sendMessage(lang.get(sender, "mysql.reload.failed", Map.of("reason", lang.getRaw(sender, "mysql.reload.reason_connect"))));
+            }
+        });
     }
 
     private void test(CommandSender sender) {
-        if (!pool.isConnected()) {
+        if (!pool().isConnected()) {
             sender.sendMessage(lang.get(sender, "mysql.error.not_configured"));
             return;
         }
         sender.sendMessage(lang.get(sender, "mysql.test.start"));
-        pool.testConnection().whenComplete((latency, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+        pool().testConnection().whenComplete((latency, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
             if (error != null) {
                 sender.sendMessage(lang.get(sender, "mysql.test.failed",
                         Map.of("reason", error.getCause() == null
@@ -243,18 +254,18 @@ public class MySQLCommand extends Command {
     }
 
     private void push(CommandSender sender, String[] args) {
-        if (!economySync.isEnabled()) {
+        if (!economySync().isEnabled()) {
             sender.sendMessage(lang.get(sender, "mysql.error.economy_disabled"));
             return;
         }
         if (args.length < 2) {
-            sender.sendMessage(lang.get(sender, "mysql.error.usage", Map.of("usage", "/mysql push <player|all>")));
+            sender.sendMessage(lang.get(sender, "mysql.error.usage", Map.of("usage", "/mysql push <white><player|all>")));
             return;
         }
         String target = args[1];
         if (target.equalsIgnoreCase("all")) {
             sender.sendMessage(lang.get(sender, "mysql.push.all_start"));
-            economySync.forcePushAll().whenComplete((count, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+            economySync().forcePushAll().whenComplete((count, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
                 if (error != null) {
                     reportError(sender, "push all", error);
                     return;
@@ -275,9 +286,8 @@ public class MySQLCommand extends Command {
             sender.sendMessage(lang.get(sender, "mysql.error.economy_disabled"));
             return;
         }
-        var  balance = manager.getCachedBalance(uuid);
         sender.sendMessage(lang.get(sender, "mysql.push.start", Map.of("name", player.getName())));
-        economySync.push(uuid, player.getName(), balance).whenComplete((v, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+        economySync().forcePush(uuid, player.getName()).whenComplete((balance, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
             if (error != null) {
                 reportError(sender, "push " + player.getName(), error);
                 return;
@@ -293,18 +303,18 @@ public class MySQLCommand extends Command {
     }
 
     private void pull(CommandSender sender, String[] args) {
-        if (!economySync.isEnabled()) {
+        if (!economySync().isEnabled()) {
             sender.sendMessage(lang.get(sender, "mysql.error.economy_disabled"));
             return;
         }
         if (args.length < 2) {
-            sender.sendMessage(lang.get(sender, "mysql.error.usage", Map.of("usage", "/mysql pull <player|all>")));
+            sender.sendMessage(lang.get(sender, "mysql.error.usage", Map.of("usage", "/mysql pull <white><player|all>")));
             return;
         }
         String target = args[1];
         if (target.equalsIgnoreCase("all")) {
             sender.sendMessage(lang.get(sender, "mysql.pull.all_start"));
-            economySync.forcePullAll().whenComplete((count, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+            economySync().forcePullAll().whenComplete((count, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
                 if (error != null) {
                     reportError(sender, "pull all", error);
                     return;
@@ -325,8 +335,10 @@ public class MySQLCommand extends Command {
             return;
         }
         sender.sendMessage(lang.get(sender, "mysql.pull.start", Map.of("name", player.getName())));
-        economySync.pullSingle(player).whenComplete((balance, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
-            if (error != null || balance == null) {
+        economySync().forcePull(player.getUniqueId(), player.getName()).whenComplete((balance, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+            if (error != null) {
+                reportError(sender, "pull " + player.getName(), error);
+            } else if (balance == null) {
                 sender.sendMessage(lang.get(sender, "mysql.pull.not_found", Map.of("name", player.getName())));
             } else {
                 sender.sendMessage(lang.get(sender, "mysql.pull.done", Map.of("name", player.getName(), "balance", manager.format(balance))));
@@ -335,7 +347,7 @@ public class MySQLCommand extends Command {
     }
 
     private void baltop(CommandSender sender, String[] args) {
-        if (!economySync.isEnabled()) {
+        if (!economySync().isEnabled()) {
             sender.sendMessage(lang.get(sender, "mysql.error.economy_disabled"));
             return;
         }
@@ -351,11 +363,11 @@ public class MySQLCommand extends Command {
                 return;
             }
         }
-        int pageSize = config.getBaltopPageSize();
+        int pageSize = config().getBaltopPageSize();
         final int requestedPage = page;
         int limit = pageSize * page + pageSize;
 
-        economySync.getNetworkTop(limit).whenComplete((entries, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
+        economySync().getNetworkTop(limit).whenComplete((entries, error) -> Bukkit.getGlobalRegionScheduler().run(expansion, task -> {
             if (error != null || entries == null || entries.isEmpty()) {
                 sender.sendMessage(lang.get(sender, "mysql.baltop.empty"));
                 return;

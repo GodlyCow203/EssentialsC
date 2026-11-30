@@ -16,7 +16,8 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 public class MySQLExpansion extends JavaPlugin {
 
@@ -58,12 +59,10 @@ public class MySQLExpansion extends JavaPlugin {
         console.sendMessage(lang.get(console, "mysql.enable.connecting"));
 
         this.pool = new ConnectionPool(this, config);
-        if (!pool.connect()) {
-            console.sendMessage(lang.get(console, "mysql.enable.failed_not_configured"));
-        }
+        boolean created = pool.connect();
 
         this.schema = new SchemaManager(this, pool,  config.getTablePrefix());
-        this.schema.ensureSchema();
+        CompletableFuture<Boolean> ready = created ? schema.ensureSchema() : CompletableFuture.completedFuture(false);
 
         this.economySync = new EconomySyncService(this, essentialsC, pool, schema, config, config.getServerId());
         this.economySync.init();
@@ -72,13 +71,6 @@ public class MySQLExpansion extends JavaPlugin {
         if (economySync.isEnabled()) {
             this.listener = new EconomySyncListener(economySync);
             Bukkit.getPluginManager().registerEvents(listener, this);
-            if (pool.isConnected()) {
-
-                console.sendMessage(lang.get(console, "mysql.enable.connected"));
-            } else {
-                console.sendMessage(lang.get(console, "mysql.enable.failed_not_configured"));
-
-            }
         } else if (essentialsC.getEconomyManager() == null) {
 
             console.sendMessage(lang.get(console, "mysql.enable.economy_disabled"));
@@ -87,6 +79,23 @@ public class MySQLExpansion extends JavaPlugin {
         startNicknameSync();
 
         registerCommand();
+
+        boolean economyActive = economySync.isEnabled();
+        runWhenDone(ready, connected -> {
+            if (!connected) {
+                console.sendMessage(lang.get(console, "mysql.enable.failed_not_configured"));
+            } else if (economyActive) {
+                console.sendMessage(lang.get(console, "mysql.enable.connected"));
+            }
+        });
+    }
+
+    private void runWhenDone( CompletableFuture<Boolean> future, Consumer<Boolean> action) {
+        future.thenAccept(result -> {
+            if (isEnabled()) {
+                Bukkit.getGlobalRegionScheduler().run(this, task -> action.accept(result));
+            }
+        });
     }
 
     private void startNicknameSync() {
@@ -113,12 +122,24 @@ public class MySQLExpansion extends JavaPlugin {
         }
     }
 
+    public ConnectionPool getPool() {
+        return pool;
+    }
+
+    public ExpansionConfig getExpansionConfig() {
+        return config;
+    }
+
+    public EconomySyncService getEconomySync() {
+        return economySync;
+    }
+
     public NicknameSyncService getNicknameSync() {
         return nicknameSync;
     }
 
     private void registerCommand() {
-        MySQLCommand executor = new MySQLCommand(this, essentialsC, pool, config, economySync);
+        MySQLCommand executor = new MySQLCommand(this, essentialsC);
         getCommand("mysql").setExecutor(executor);
         getCommand("mysql").setTabCompleter(executor);
     }
@@ -140,12 +161,15 @@ public class MySQLExpansion extends JavaPlugin {
         getLogger().info("EssentialsC MySQL expansion disabled.");
     }
 
-    public boolean reloadExpansion() {
+    public void reloadExpansion(Consumer<Boolean> callback) {
+        String oldNetwork = networkKey();
         reloadConfig();
         this.config = new ExpansionConfig(this);
 
+        EconomySyncService oldEconomySync = economySync;
         if (economySync != null) {
             economySync.stop();
+            economySync.flush();
         }
 
         stopNicknameSync();
@@ -159,12 +183,15 @@ public class MySQLExpansion extends JavaPlugin {
         }
 
         this.pool = new ConnectionPool(this, config);
-        boolean connected = pool.connect();
+        boolean created = pool.connect();
 
         this.schema = new SchemaManager(this, pool, config.getTablePrefix());
-        this.schema.ensureSchema();
+        CompletableFuture<Boolean> ready = created ? schema.ensureSchema() : CompletableFuture.completedFuture(false);
 
         this.economySync = new EconomySyncService(this, essentialsC, pool, schema, config, config.getServerId());
+        if (oldEconomySync != null && oldNetwork.equals(networkKey())) {
+            economySync.inheritState(oldEconomySync);
+        }
         this.economySync.init();
         this.economySync.start();
 
@@ -176,7 +203,11 @@ public class MySQLExpansion extends JavaPlugin {
 
         startNicknameSync();
 
-        return connected;
+        runWhenDone(ready, callback);
+    }
+
+    private String networkKey() {
+        return config.getMysqlHost() + ":" + config.getMysqlPort() + "/" + config.getMysqlDatabase() + "/" + config.getTablePrefix();
     }
 
 

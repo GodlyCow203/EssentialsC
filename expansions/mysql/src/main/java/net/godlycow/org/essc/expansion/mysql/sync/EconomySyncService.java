@@ -11,14 +11,23 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.function.Supplier;
 
 
 public class EconomySyncService {
@@ -32,12 +41,12 @@ public class EconomySyncService {
 
     private final String serverId;
 
-    private final Map<UUID,BigDecimal> lastPushed = new ConcurrentHashMap<>();
-    private ScheduledTask pushTask;
+    private final Map<UUID, BigDecimal> base = new ConcurrentHashMap<>();
+    private final Map<UUID, CompletableFuture<?>> running = new ConcurrentHashMap<>();
 
-    private final Map<UUID, BigDecimal> lastNetwork = new ConcurrentHashMap<>();
-    private boolean enabled = false;
+    private ScheduledTask pushTask;
     private ScheduledTask mirrorTask;
+    private volatile boolean enabled = false;
 
     public EconomySyncService( MySQLExpansion plugin, EssentialsC essentialsC,  ConnectionPool pool, SchemaManager schema, ExpansionConfig config, String serverId) {
 
@@ -104,26 +113,13 @@ public class EconomySyncService {
         }
     }
 
-    public void onJoin( Player player) {
+    public void onJoin(Player player) {
 
         if (!enabled || !config.isPullOnJoin()) {
             return;
         }
 
-        UUID uuid = player.getUniqueId();
-
-        fetchNetworkBalance(uuid).thenAccept(balance -> {
-            if (balance != null) {
-                lastNetwork.put(uuid, balance);
-                applyBalance(player, uuid, balance); //apply balance for a joinin player
-            } else { // or else keep local value
-                lastPushed.put(uuid, essentialsC.getEconomyManager().getCachedBalance(uuid));
-                plugin.debug("no network balance for " + player.getName() + "; keeping local value");
-            }
-        }).exceptionally(error -> {
-            plugin.getLogger().warning("Failed to pull network balance for " +  player.getName() + ": " + error.getMessage());
-            return null;
-        });
+        syncLogged(player.getUniqueId(), player.getName());
     }
 
     public void onQuit(Player player) {
@@ -131,65 +127,178 @@ public class EconomySyncService {
             return;
         }
 
-        push(player.getUniqueId(), player.getName(),
-                essentialsC.getEconomyManager().getCachedBalance(player.getUniqueId()));
-        lastPushed.remove(player.getUniqueId());
+        syncLogged(player.getUniqueId(), player.getName());
     }
 
-    private void applyBalance(Player player, UUID uuuid,  BigDecimal balance) {
+    public void inheritState(EconomySyncService previous) {
+        base.putAll(previous.base);
+    }
+
+    private CompletableFuture<BigDecimal> sync(UUID uuid, String name) {
+        return queue(uuid, () -> readLocal(uuid, name).thenCompose(local -> {
+            BigDecimal known = base.get(uuid);
+            CompletableFuture<Void> pushed;
+
+            if (known == null) {
+                pushed = insertIfAbsent(uuid, name, local);
+            } else if (known.compareTo(local) != 0) {
+                pushed = pushDelta(uuid, name, known, local);
+            } else {
+                pushed = CompletableFuture.completedFuture(null);
+            }
+
+            return pushed.thenCompose(ignored -> fetchNetworkBalance(uuid))
+                    .thenCompose(network -> {
+                        if (network == null) { //row was removed from the database
+                            base.remove(uuid);
+                            return CompletableFuture.completedFuture(local);
+                        }
+                        return applyNetwork(uuid, local, network);
+                    });
+        }));
+    }
+
+    private void syncLogged(UUID uuid, String name) {
+        sync(uuid, name).exceptionally(error -> {
+            plugin.getLogger().warning("Failed to sync balance for " + name + ": " + rootMessage(error));
+            return null;
+        });
+    }
+
+    private CompletableFuture<Void> insertIfAbsent(UUID uuid, String name, BigDecimal local) {
+        String sql = "INSERT IGNORE INTO " + schema.balancesTable()
+                + " (uuid, username, balance, server_id, last_updated) VALUES (?, ?, ?, ?, ?)";
+
+        return pool.update(sql, uuid.toString(), name, local, serverId, System.currentTimeMillis())
+                .thenAccept(ignored -> { });
+    }
+
+    private CompletableFuture<Void> pushDelta(UUID uuid, String name, BigDecimal known, BigDecimal local) {
+        String sql = "UPDATE " + schema.balancesTable()
+                + " SET balance = balance + ?, username = ?, server_id = ?, last_updated = ? WHERE uuid = ?";
+        BigDecimal delta = local.subtract(known);
+
+        return pool.update(sql, delta, name, serverId, System.currentTimeMillis(), uuid.toString())
+                .thenCompose(updated -> {
+                    if (updated == 0) {
+                        return insertIfAbsent(uuid, name, local);
+                    }
+                    //the delta is stored now, never send it twice even if a later step fails
+                    base.put(uuid, local);
+                    plugin.debug("Pushed balance change " + delta.toPlainString() + " for " + name);
+                    return CompletableFuture.completedFuture(null);
+                });
+    }
+
+    private CompletableFuture<BigDecimal> applyNetwork(UUID uuid, BigDecimal local, BigDecimal network) {
+        BigDecimal difference = network.subtract(local);
+
+        if (difference.signum() == 0) {
+            base.put(uuid, network);
+            return CompletableFuture.completedFuture(network);
+        }
 
         EconomyManager manager = essentialsC.getEconomyManager();
-        if (manager == null) {
-            return;
+        return manager.getDatabase().async(conn -> {
+            //relative, so a deposit or withdrawal since the read is not overwritten
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "UPDATE economy SET balance = ROUND(balance + ?, 2), last_updated = strftime('%s', 'now') WHERE uuid = ?")) {
+                ps.setDouble(1, difference.doubleValue());
+                ps.setString(2, uuid.toString());
+                ps.executeUpdate();
+            }
+            manager.invalidateCache(uuid);
+            base.put(uuid, network);
+            return network;
+        }).thenApply(applied -> {
+            manager.getBalance(uuid); //refill the cache
+            plugin.debug("Applied network balance " + applied.toPlainString() + " to " + uuid);
+            return applied;
+        });
+    }
+
+    private CompletableFuture<BigDecimal> readLocal(UUID uuid, String name) {
+        EconomyManager manager = essentialsC.getEconomyManager();
+
+        return manager.createAccount(uuid, name).thenCompose(ignored -> manager.getDatabase().async(conn -> {
+            try (PreparedStatement ps = conn.prepareStatement("SELECT balance FROM economy WHERE uuid = ?")) {
+                ps.setString(1, uuid.toString());
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? scale(rs.getDouble("balance")) : scale(0);
+                }
+            }
+        }));
+    }
+
+    //null reads every account
+    private CompletableFuture<Map<UUID, BigDecimal>> readLocal(Collection<UUID> uuids) {
+        return essentialsC.getEconomyManager().getDatabase().async(conn -> {
+            Map<UUID, BigDecimal> balances = new HashMap<>();
+
+            try (PreparedStatement ps = conn.prepareStatement("SELECT uuid, balance FROM economy" + whereUuidIn(uuids))) {
+                if (uuids != null) {
+                    int index = 1;
+                    for (UUID uuid : uuids) {
+                        ps.setString(index++, uuid.toString());
+                    }
+                }
+                ResultSet rs = ps.executeQuery();
+                while (rs.next()) {
+                    try {
+                        balances.put(UUID.fromString(rs.getString("uuid")), scale(rs.getDouble("balance")));
+                    } catch (IllegalArgumentException ignored) {
+                        //skip malformed uuid rows
+                    }
+                }
+            }
+            return balances;
+        });
+    }
+
+    private static String whereUuidIn(Collection<UUID> uuids) {
+        return uuids == null ? "" : " WHERE uuid IN (" + String.join(",", Collections.nCopies(uuids.size(), "?")) + ")";
+    }
+
+    private static BigDecimal scale(double value) {
+        return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private static String rootMessage(Throwable error) {
+        Throwable cause = error;
+        while (cause.getCause() != null) {
+            cause = cause.getCause();
         }
-        lastNetwork.put(uuuid, balance);
+        return cause.getMessage();
+    }
 
-        manager.createAccount(uuuid, player.getName()).thenCompose(ignored ->
-                manager.setBalance(uuuid, balance)).thenAccept(success -> {
-            if (success) {
-                lastPushed.put(uuuid, balance);
-                plugin.debug("Applied network balance " + balance + " to " + player.getName());
+    //one operation per player at a time
+    private <T> CompletableFuture<T> queue(UUID uuid, Supplier<CompletableFuture<T>> operation) {
+        CompletableFuture<T> result = new CompletableFuture<>();
+        CompletableFuture<?> previous = running.put(uuid, result);
+
+        CompletableFuture<?> start = previous == null ? CompletableFuture.completedFuture(null)
+                : previous.handle((ignored, error) -> null);
+
+        start.thenCompose(ignored -> operation.get()).whenComplete((value, error) -> {
+            running.remove(uuid, result);
+            if (error != null) {
+                result.completeExceptionally(error);
             } else {
-                plugin.getLogger().warning("Could not apply network balance to " +  player.getName()
-                        + " (server balance cap????), Network value: " + balance);
+                result.complete(value);
             }
         });
+        return result;
     }
 
-    public CompletableFuture<BigDecimal> pullSingle(Player player) {
-        UUID uuid = player.getUniqueId();
-
-        return  fetchNetworkBalance(uuid).thenCompose( balance -> {
-
-            if (balance == null) {
-                return CompletableFuture.completedFuture((BigDecimal) null);
-            }
-            CompletableFuture<BigDecimal> result = new CompletableFuture<>();
-
-            applyBalance(player, uuid, balance);
-            lastPushed.put(uuid, balance);
-            result.complete(balance);
-
-
-            return result;
-        });
-    }
-
-    private CompletableFuture<BigDecimal> fetchNetworkBalance(UUID  uuid) {
+    private CompletableFuture<BigDecimal> fetchNetworkBalance(UUID uuid) {
         String sql = "SELECT balance FROM " + schema.balancesTable() + " WHERE uuid = ?";
 
-        return pool.query(sql, rs -> {
-            if (rs.next()) {
-                return rs.getBigDecimal("balance");
-            }
-            return null;
-        }, uuid.toString()).exceptionally(error -> null);
+        return pool.query(sql, rs -> rs.next() ? rs.getBigDecimal("balance") : null, uuid.toString());
     }
 
-    public CompletableFuture <Void> push(UUID uuid, String name, BigDecimal balance) {
-
+    public CompletableFuture<BigDecimal> forcePush(UUID uuid, String name) {
         if (!enabled) {
-            return CompletableFuture.completedFuture(null);
+            return CompletableFuture.failedFuture(new IllegalStateException("economy sync is disabled"));
         }
 
         String sql = "INSERT INTO " + schema.balancesTable()
@@ -197,87 +306,87 @@ public class EconomySyncService {
                 + "ON DUPLICATE KEY UPDATE balance = VALUES(balance), username = VALUES(username), "
                 + "server_id = VALUES(server_id), last_updated = VALUES(last_updated)";
 
-        return pool.update(sql, uuid.toString(), name, balance, serverId,  System.currentTimeMillis())
-                .thenRun(() -> {
-                    lastPushed.put(uuid, balance);
-                    lastNetwork.put(uuid, balance);
-                })
-                .exceptionally(error -> {
-                    plugin.getLogger().warning("Failed to push balance for " + name + ": " + error.getMessage());
-                    return null;
-                });
+        return queue(uuid, () -> readLocal(uuid, name).thenCompose(local ->
+                pool.update(sql, uuid.toString(), name, local, serverId, System.currentTimeMillis())
+                        .thenApply(ignored -> {
+                            base.put(uuid, local);
+                            return local;
+                        })));
+    }
+
+    public CompletableFuture<BigDecimal> forcePull(UUID uuid, String name) {
+        if (!enabled) {
+            return CompletableFuture.failedFuture(new IllegalStateException("economy sync is disabled"));
+        }
+
+        return queue(uuid, () -> readLocal(uuid, name).thenCompose(local ->
+                fetchNetworkBalance(uuid).thenCompose(network -> network == null
+                        ? CompletableFuture.completedFuture((BigDecimal) null)
+                        : applyNetwork(uuid, local, network))));
     }
 
     private void pushOnline() {
 
-        if (!enabled) {
+        if (!enabled || essentialsC.getEconomyManager() == null) {
             return;
         }
 
-        EconomyManager manager = essentialsC.getEconomyManager();
-        if (manager == null) {
-
-
+        Map<UUID, String> online = new HashMap<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            online.put(player.getUniqueId(), player.getName());
+        }
+        if (online.isEmpty()) {
             return;
         }
-        for (Player player :  Bukkit.getOnlinePlayers()) {
 
-            UUID uuid = player.getUniqueId();
-
-            BigDecimal current = manager.getCachedBalance(uuid);
-            BigDecimal previous = lastPushed.get(uuid);
-            if (previous == null || previous.compareTo(current) != 0) {
-                push(uuid, player.getName(), current);
-            }
-        }
-    }
-
-
-    private void mirror() {
-        if (!enabled || !config.isSyncLocal()) {
-            return;
-        }
-        EconomyManager manager = essentialsC.getEconomyManager();
-        if (manager == null) {
-            return;
-        }
-        fetchAllNetworkBalances().thenAccept(rows -> {
+        fetchNetworkBalances(online.keySet()).thenCombine(readLocal(online.keySet()), (rows, locals) -> {
+            Map<UUID, BigDecimal> network = new HashMap<>();
             for (NetworkRow row : rows) {
-                UUID uuid = row.uuid();
-                if (Bukkit.getPlayer(uuid) != null) {
-                    //owned locally, pushOnline handles it,jst  keep the network snapshot fresh
-                    lastNetwork.put(uuid, row.balance());
-
-                    continue;
-                }
-                BigDecimal previousNetwork = lastNetwork.get(uuid);
-                BigDecimal local = manager.getCachedBalance(uuid);
-                if (local.compareTo(row.balance()) != 0) {
-
-                    if (previousNetwork != null && previousNetwork.compareTo(row.balance()) == 0) {
-                        push(uuid, row.name(), local);
-                    } else {
-                        manager.createAccount(uuid, row.name())
-                                .thenCompose(ignored -> manager.setBalance(uuid, row.balance()))
-                                .exceptionally(error -> {
-                                    plugin.getLogger().warning("Failed to mirror network balance for "
-                                            + row.name() + ": " + error.getMessage());
-
-                                    return null;
-                                });
-                    }
-                }
-
-                lastNetwork.put(uuid, row.balance());
+                network.put(row.uuid(), row.balance());
             }
-        }) .exceptionally(error -> {
-            plugin.getLogger().warning("Failed to mirror network balances: " + error.getMessage());
+
+            online.forEach((uuid, name) -> syncIfChanged(uuid, name, network.get(uuid), locals.get(uuid)));
+            return null;
+        }).exceptionally(error -> {
+            plugin.getLogger().warning("Failed to sync online balances: " + rootMessage(error));
             return null;
         });
     }
 
-    private CompletableFuture<List<NetworkRow>> fetchAllNetworkBalances() {
-        String sql = "SELECT uuid, username, balance FROM " + schema.balancesTable();
+    private void syncIfChanged(UUID uuid, String name, BigDecimal network, BigDecimal local) {
+        if (running.containsKey(uuid)) {
+            return;
+        }
+
+        BigDecimal known = base.get(uuid);
+        if (known == null || !known.equals(network) || !known.equals(local)) {
+            syncLogged(uuid, name);
+        }
+    }
+
+    private void mirror() {
+        if (!enabled || !config.isSyncLocal() || essentialsC.getEconomyManager() == null) {
+            return;
+        }
+
+        fetchNetworkBalances(null).thenCombine(readLocal((Collection<UUID>) null), (rows, locals) -> {
+            for (NetworkRow row : rows) {
+                //online players are handled by pushOnline
+                if (Bukkit.getPlayer(row.uuid()) == null) {
+                    syncIfChanged(row.uuid(), row.name(), row.balance(), locals.get(row.uuid()));
+                }
+            }
+            return null;
+        }).exceptionally(error -> {
+            plugin.getLogger().warning("Failed to mirror network balances: " + rootMessage(error));
+            return null;
+        });
+    }
+
+    //null fetches every row
+    private CompletableFuture<List<NetworkRow>> fetchNetworkBalances(Collection<UUID> uuids) {
+        String sql = "SELECT uuid, username, balance FROM " + schema.balancesTable() + whereUuidIn(uuids);
+        Object[] params = uuids == null ? new Object[0] : uuids.stream().map(UUID::toString).toArray();
 
         return pool.query(sql, rs -> {
             List<NetworkRow> rows = new ArrayList<>();
@@ -289,58 +398,35 @@ public class EconomySyncService {
                             rs.getString("username"),
                             rs.getBigDecimal("balance")));
                 } catch (IllegalArgumentException ignored) {
-                    //  skip malformed uuid rows
+                    //skip malformed uuid rows
                 }
             }
             return rows;
-        }).exceptionally(error -> new ArrayList<>());
+        }, params);
     }
 
     private record NetworkRow(UUID uuid, String name, BigDecimal balance) {
     }
 
-    public  CompletableFuture<Integer> forcePushAll() {
-        if (!enabled) {
-            return CompletableFuture.completedFuture(0);
-        }
-
-
-        EconomyManager manager = essentialsC.getEconomyManager();
-        if (manager == null) {
-            return CompletableFuture.completedFuture(0);
-        }
-        int[] count = {0};
-
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
+    public CompletableFuture<Integer> forcePushAll() {
+        List<CompletableFuture<BigDecimal>> futures = new ArrayList<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
-
-            UUID uuid = player.getUniqueId();
-            BigDecimal current = manager.getCachedBalance(uuid);
-            futures.add(push(uuid, player.getName(), current).thenRun(() -> count[0]++));
+            futures.add(forcePush(player.getUniqueId(), player.getName()));
         }
-
-        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenApply(v -> count[0]);
+        return countApplied(futures);
     }
 
     public CompletableFuture<Integer> forcePullAll() {
-
-        if (!enabled) {
-            return CompletableFuture.completedFuture(0);
-        }
-        int[] count = {0};
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
+        List<CompletableFuture<BigDecimal>> futures = new ArrayList<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
-            UUID uuid = player.getUniqueId();
-            CompletableFuture<Void> future = fetchNetworkBalance(uuid).thenAccept(balance -> {
-                if (balance != null) {
-                    applyBalance(player, uuid, balance);
-                    count[0]++;
-                }
-            });
-
-            futures.add(future);
+            futures.add(forcePull(player.getUniqueId(), player.getName()));
         }
-        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenApply(v -> count[0]);
+        return countApplied(futures);
+    }
+
+    private CompletableFuture<Integer> countApplied(List<CompletableFuture<BigDecimal>> futures) {
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
+                .thenApply(v -> (int) futures.stream().filter(future -> future.join() != null).count());
     }
 
     public CompletableFuture<List<BalanceEntry>>  getNetworkTop( int limit) {
@@ -395,21 +481,23 @@ public class EconomySyncService {
     }
 
     public void flush() {
-        if (!enabled) {
+        if (!enabled || essentialsC.getEconomyManager() == null) {
             return;
         }
 
-        EconomyManager manager = essentialsC.getEconomyManager();
-        if (manager == null) {
-            return;
-        }
         for (Player player : Bukkit.getOnlinePlayers()) {
-            UUID uuid = player.getUniqueId();
-            try {
+            syncLogged(player.getUniqueId(), player.getName());
+        }
 
-                push(uuid, player.getName(), manager.getCachedBalance(uuid)).join();
-            } catch (Exception ignored) {
-            }
+        //also covers players who quit moments ago
+        try {
+            CompletableFuture.allOf(running.values().toArray(new CompletableFuture[0])).get(5, TimeUnit.SECONDS);
+        } catch (TimeoutException e) {
+            plugin.getLogger().warning("Timed out while saving balances to the network");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException ignored) {
+            //already logged
         }
     }
 

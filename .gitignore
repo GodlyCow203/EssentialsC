@@ -133,6 +133,7 @@ servers/paper-26.3-fresh/
 servers/paper-26.3-ic/
 servers/paper-26.3-essx/
 servers/paper-26.1-langtest/
+servers/velocity-mysql/
 
 
 # Gradle build folders
