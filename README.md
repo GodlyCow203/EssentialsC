@@ -52,7 +52,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 | **Vanilla commands** | Leaves them alone, everything runs at `normal` priority | Takes over vanilla commands by default |
 | **Turning stuff off** | Almost everything can be switched off completely | Core features load together, plus optional add-on modules |
 | **Storage** | One SQLite database, or MySQL if you want | One YAML file per player |
-| **Languages** | 29 built in, each player picks theirs with `/language` | One language for the whole server, per-player is opt-in |
+| **Languages** | 28 built in, each player picks theirs with `/language` | One language for the whole server, per-player is opt-in |
 | **Menus** | Shop, auction house, kits and RTP all open real menus | Mostly chat and commands, a shop or AH means another plugin |
 | **Switching over** | `/migration essentialsx` with a dry-run mode | No importer |
 | **Mail** | No `/mail` | Has `/mail` |
@@ -67,7 +67,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 * **Vanilla commands.** Everything ships at `normal` priority, so vanilla `/gamemode`, `/give` and friends keep working no matter what. You can still reach everything through `/essentialsc:<command>`, and every command can be turned off, reprioritized, aliased, put on a cooldown or given custom help text in `commands.yml`. EssentialsX takes over vanilla commands by default, and you have to dig through `overridden-commands` and `disabled-commands` to stop it.
 * **Turning stuff off.** Don't use homes, kits, TPA or punishments? Turn them off and they're really gone: no background tasks, no listeners, and the commands don't even get registered. EssentialsX loads its core features together and has optional add-on modules for stuff like chat, spawn and protection.
 * **Storage.** One SQLite database (or MySQL if you want) holding players, homes, kits, punishments and economy. No pile of per-player files. EssentialsX keeps one YAML file per player on disk.
-* **Languages.** 29 languages are built in, and each player picks their own with `/language`. EssentialsX uses one language for the whole server by default. Matching each player's client language is an opt-in setting (`per-player-locale`).
+* **Languages.** 28 languages are built in, and each player picks their own with `/language`. EssentialsX uses one language for the whole server by default. Matching each player's client language is an opt-in setting (`per-player-locale`).
 * **Menus.** Shop, auction house, kits and RTP open real inventories you can click through. No walls of chat, and no extra plugins needed for a shop or an AH. EssentialsX is mostly chat and commands.
 * **Switching over.** `/migration essentialsx` pulls over users, homes, warps, bans, mutes and economy, and dry-run mode shows you what would happen first. EssentialsX has no importer, so you start from zero.
 * **Mail.** EssentialsX has `/mail`, EssentialsC doesn't. For offline messages you're stuck with `/msg` history or Discord.
@@ -101,7 +101,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 * **90+ commands:** turn off, reprioritize, alias, add cooldowns to or change the help text of any of them in `commands.yml`
 * **Turn stuff off:** disable a feature and it's really gone, with no background tasks, no listeners and no registered commands
 * **One database:** SQLite by default, MySQL if you want it
-* **29 languages:** each player picks theirs with `/language`
+* **28 languages:** each player picks theirs with `/language`
 * **MiniMessage:** gradients, hover text and RGB just work in every message
 
 *...and more!*

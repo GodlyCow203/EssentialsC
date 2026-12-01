@@ -13,8 +13,7 @@ dependencies {
     compileOnly("net.kyori:adventure-api:4.17.0")
     compileOnly("net.kyori:adventure-text-minimessage:4.17.0")
     implementation("com.zaxxer:HikariCP:5.1.0")
-    implementation("com.mysql:mysql-connector-j:9.1.0")
-    implementation("com.google.code.gson:gson:2.11.0")
+    implementation("com.mysql:mysql-connector-j:9.7.0")
 }
 
 tasks.shadowJar {

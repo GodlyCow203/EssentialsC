@@ -21,8 +21,10 @@ public class EcoCommand extends Command {
     private static final String PERM_RESET = PERM_BASE + ".reset";
     private static final String PERM_EVERYONE = PERM_BASE + ".everyone";
 
+    private static final List<String> ACTIONS = List.of("give", "take", "set", "reset");
+
     public EcoCommand(EssentialsC plugin) {
-        super(plugin, "eco", PERM_BASE + ".admin", false, 3, "command.usage.eco");
+        super(plugin, "eco", null, false, 2, "command.usage.eco");
     }
 
     @Override
@@ -35,6 +37,11 @@ public class EcoCommand extends Command {
         String action = args[0].toLowerCase();
         String targetName = args[1];
         boolean isEveryone = targetName.equalsIgnoreCase("@everyone") || targetName.equalsIgnoreCase("*");
+
+        if (!ACTIONS.contains(action)) {
+            sendUsage(sender);
+            return true;
+        }
 
         if (!hasActionPermission(sender, action)) {
             sender.sendMessage(lang.get(sender, "error.no_permission"));
@@ -103,10 +110,10 @@ public class EcoCommand extends Command {
 
     private boolean hasActionPermission(CommandSender sender, String action) {
         return switch (action) {
-            case "give" -> sender.hasPermission(PERM_GIVE) || sender.hasPermission(PERM_BASE + ".admin");
-            case "take" -> sender.hasPermission(PERM_TAKE) || sender.hasPermission(PERM_BASE + ".admin");
-            case "set" -> sender.hasPermission(PERM_SET) || sender.hasPermission(PERM_BASE + ".admin");
-            case "reset" -> sender.hasPermission(PERM_RESET) || sender.hasPermission(PERM_BASE + ".admin");
+            case "give" -> sender.hasPermission(PERM_GIVE);
+            case "take" -> sender.hasPermission(PERM_TAKE);
+            case "set" -> sender.hasPermission(PERM_SET);
+            case "reset" -> sender.hasPermission(PERM_RESET);
             default -> false;
         };
     }
@@ -284,14 +291,14 @@ public class EcoCommand extends Command {
     public List<String> tabComplete(CommandSender sender, String[] args) {
         if (args.length == 1) {
             List<String> actions = new ArrayList<>();
-            if (sender.hasPermission(PERM_GIVE) || sender.hasPermission(PERM_BASE + ".admin")) actions.add("give");
-            if (sender.hasPermission(PERM_TAKE) || sender.hasPermission(PERM_BASE + ".admin")) actions.add("take");
-            if (sender.hasPermission(PERM_SET) || sender.hasPermission(PERM_BASE + ".admin")) actions.add("set");
-            if (sender.hasPermission(PERM_RESET) || sender.hasPermission(PERM_BASE + ".admin")) actions.add("reset");
+            if (sender.hasPermission(PERM_GIVE)) actions.add("give");
+            if (sender.hasPermission(PERM_TAKE)) actions.add("take");
+            if (sender.hasPermission(PERM_SET)) actions.add("set");
+            if (sender.hasPermission(PERM_RESET)) actions.add("reset");
             return actions;
         } else if (args.length == 2) {
             List<String> completions = new ArrayList<>();
-            if (sender.hasPermission(PERM_EVERYONE) || sender.hasPermission(PERM_BASE + ".admin")) {
+            if (sender.hasPermission(PERM_EVERYONE)) {
                 completions.add("@everyone");
                 completions.add("*");
             }

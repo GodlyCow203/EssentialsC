@@ -62,7 +62,7 @@ public class HelpManager {
         PluginCommand command = plugin.getServer().getPluginCommand(commandName);
 
         String usage       = command != null && command.getUsage() != null       ? command.getUsage().trim()       : "/" + commandName;
-        String permission  = command != null && command.getPermission() != null   ? command.getPermission().trim()   : null;
+        String permission  = command != null && command.getPermission() != null   ? command.getPermission().trim().replace(";", ", ")   : null;
         String description = command != null && command.getDescription() != null  ? command.getDescription().trim()  : null;
 
         List<String> args = parseArgs(usage);

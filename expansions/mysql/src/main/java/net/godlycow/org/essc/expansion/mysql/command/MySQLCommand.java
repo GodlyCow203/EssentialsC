@@ -19,6 +19,7 @@ import java.util.UUID;
 public class MySQLCommand extends Command {
 
     private static final String USER_PERMISSION = "esscmysql.use";
+    private static final String STATUS_PERMISSION = "esscmysql.status";
     private static final String ADMIN_PERMISSION = "esscmysql.admin";
 
     private final MySQLExpansion expansion;
@@ -51,7 +52,7 @@ public class MySQLCommand extends Command {
         String sub = args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
             case "status" -> {
-                if (!checkPermission(sender, "esscmysql.use"))
+                if (!checkPermission(sender, STATUS_PERMISSION))
                     return true;
                 status(sender);
             }
@@ -106,9 +107,11 @@ public class MySQLCommand extends Command {
 
         sender.sendMessage(lang.get(sender, "mysql.help.header"));
 
-        if (sender.hasPermission("esscmysql.use")) {
+        if (sender.hasPermission(STATUS_PERMISSION)) {
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
                       Map.of("command", "status", "description", lang.getRaw(sender, "mysql.help.status"))));
+        }
+        if (sender.hasPermission("esscmysql.use")) {
             sender.sendMessage(lang.get(sender, "mysql.help.entry",
 
                     Map.of("command", "version", "description", lang.getRaw(sender, "mysql.help.version"))));
@@ -132,8 +135,11 @@ public class MySQLCommand extends Command {
         if (args.length == 1) {
             List<String> commands = new ArrayList<>();
 
+            if (sender.hasPermission(STATUS_PERMISSION))
+                commands.add("status");
+
             if (sender.hasPermission("esscmysql.use"))
-                commands.addAll(List.of("status", "version", "baltop", "help"));
+                commands.addAll(List.of("version", "baltop", "help"));
 
             if (sender.hasPermission("esscmysql.admin"))
                 commands.addAll(List.of("reload", "test", "push", "pull"));

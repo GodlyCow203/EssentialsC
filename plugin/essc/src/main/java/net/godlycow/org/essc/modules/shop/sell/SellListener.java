@@ -5,6 +5,7 @@ import net.godlycow.org.essc.util.InventoryViewCompat;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
@@ -36,6 +37,12 @@ public class SellListener implements Listener {
 
         SellGUI gui = sellManager != null ? sellManager.getActiveGUI(player) : null;
         if (gui == null) return;
+
+        // double-click collecting would pull matching panes and buttons out of the gui
+        if (event.getAction() == InventoryAction.COLLECT_TO_CURSOR) {
+            event.setCancelled(true);
+            return;
+        }
 
         Inventory clickedInv = event.getClickedInventory();
         if (clickedInv == null) return;

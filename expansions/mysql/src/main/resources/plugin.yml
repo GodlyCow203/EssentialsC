@@ -22,6 +22,10 @@ permissions:
     default: op
     children:
       esscmysql.use: true
+      esscmysql.status: true
+  esscmysql.status:
+    description: Access to /mysql status
+    default: op
   esscmysql.use:
-    description: Access to read-only /mysql commands (status, baltop, version, help)
+    description: Access to read-only /mysql commands (baltop, version, help)
     default: true

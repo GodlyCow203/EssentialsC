@@ -1,5 +1,5 @@
 name: EssentialsC
-version: 4.3.6
+version: '${project.version}'
 main: net.godlycow.org.essc.EssentialsC
 api-version: '1.20'
 folia-supported: true
@@ -43,7 +43,7 @@ commands:
   eco:
     description: Admin economy commands
     usage: /eco <give|take|set|reset> <player> <amount>
-    permission: essentialsc.eco.admin
+    permission: essentialsc.eco.give;essentialsc.eco.take;essentialsc.eco.set;essentialsc.eco.reset
 
   baltop:
     description: View top balances
@@ -448,7 +448,7 @@ commands:
   user:
     description: View the internal EssentialsC profile of a player
     usage: /user <player> [profile|states|punishments|locations|cooldowns|all]
-    permission: essentialsc.
+    permission: essentialsc.user
 
   suicide:
     description: Kill yourself
@@ -541,8 +541,13 @@ permissions:
     default: true
 
   essentialsc.eco.admin:
-    description: Admin economy management
+    description: Grants give, take, set and reset for /eco (not @everyone)
     default: op
+    children:
+      essentialsc.eco.give: true
+      essentialsc.eco.take: true
+      essentialsc.eco.set: true
+      essentialsc.eco.reset: true
 
   essentialsc.baltop:
     description: View top balances
@@ -580,13 +585,15 @@ permissions:
     description: View request queue
     default: true
 
-  essentialsc.tpa.bypasscooldown:
+  essentialsc.tpa.bypass.cooldown:
     description: Bypass TPA cooldown
     default: op
 
-  essentialsc.tpa.bypasscost:
-    description: Bypass TPA cost
-    default: op
+  essentialsc.tpa.bypasscooldown:
+    description: Old name of essentialsc.tpa.bypass.cooldown
+    default: false
+    children:
+      essentialsc.tpa.bypass.cooldown: true
 
   essentialsc.tpa.bypass.blocked-worlds:
     description: Use /tpa and /tpahere from or into worlds listed in tpa.blocked-worlds
@@ -804,13 +811,9 @@ permissions:
     default: op
     description: Allow reloading shop configuration
 
-  essentialsc.shop.bypass:
-    default: op
-    description: Bypass shop restrictions
-
   essentialsc.hat:
     description: Allows using /hat command
-    default: true
+    default: op
 
   essentialsc.hat.blocks:
     description: Allows wearing blocks as hats (when blocked in config)
@@ -846,10 +849,6 @@ permissions:
 
   essentialsc.kick:
     description: Allows kicking players
-    default: op
-
-  essentialsc.kick.others:
-    description: Allows kicking other players (implied by base permission)
     default: op
 
   essentialsc.kick.exempt:
@@ -908,10 +907,6 @@ permissions:
     description: Check punishment status
     default: op
 
-  essentialsc.checkpunish.others:
-    description: Check anyone's punishment status
-    default: op
-
   essentialsc.ignore:
     description: Ignore/unignore players
     default: true
@@ -933,8 +928,8 @@ permissions:
     default: true
 
   essentialsc.seen:
-    description: Check online players
-    default: true
+    description: Check online players (shows their world and coordinates)
+    default: op
 
   essentialsc.seen.offline:
     description: Check offline players
@@ -954,15 +949,15 @@ permissions:
 
   essentialsc.top:
     description: Teleport to top block
-    default: true
+    default: op
 
   essentialsc.ptime:
     description: Set personal time
-    default: true
+    default: op
 
   essentialsc.pweather:
     description: Set personal weather
-    default: true
+    default: op
 
   essentialsc.ah.use:
     description: Allows access to the Auction House
@@ -1008,10 +1003,6 @@ permissions:
     description: Allows reloading Auction House configuration
     default: op
 
-  essentialsc.ah.expired.others:
-    description: Allows claiming expired items from other players
-    default: op
-
   essentialsc.ah.listings.1:
     description: Allows up to 1 active auction listing
     default: false
@@ -1051,10 +1042,6 @@ permissions:
   essentialsc.warp:
     description: Allow using warp command
     default: true
-
-  essentialsc.warp.others:
-    description: Warp other players
-    default: op
 
   essentialsc.warp.bypass:
     description: Bypass warp-specific permissions
@@ -1148,10 +1135,6 @@ permissions:
     description: Prevents being kicked for AFK
     default: op
 
-  essentialsc.afk.see.hidden:
-    description: See detailed AFK info in /afklist
-    default: op
-
   essentialsc.version.notify:
     description: Notifies admins of updates on join
     default: op
@@ -1192,9 +1175,15 @@ permissions:
     description: Allows RTP to nether
     default: true
 
-  essentialsc.rtp.world.end:
+  essentialsc.rtp.world.the_end:
     description: Allows RTP to end
+    default: op
+
+  essentialsc.rtp.world.end:
+    description: Old name of essentialsc.rtp.world.the_end
     default: false
+    children:
+      essentialsc.rtp.world.the_end: true
 
   essentialsc.rtp.bypass.cooldown:
     description: Bypass RTP cooldown
@@ -1464,3 +1453,138 @@ permissions:
     description: Allows freezing players who have essentialsc.freeze.bypass
     default: false
 
+  essentialsc.admin:
+    description: Use /essc
+    default: op
+
+  essentialsc.feed:
+    description: Use /feed
+    default: op
+
+  essentialsc.ping:
+    description: Use /ping
+    default: true
+
+  essentialsc.fly:
+    description: Use /fly
+    default: op
+
+  essentialsc.craftingtable:
+    description: Use /craftingtable
+    default: op
+
+  essentialsc.god:
+    description: Use /god
+    default: op
+
+  essentialsc.invsee:
+    description: Use /invsee
+    default: op
+
+  essentialsc.clearinventory:
+    description: Use /clearinventory
+    default: op
+
+  essentialsc.enderchest:
+    description: Use /enderchest
+    default: op
+
+  essentialsc.endersee:
+    description: Use /endersee
+    default: op
+
+  essentialsc.anvil:
+    description: Use /anvil
+    default: op
+
+  essentialsc.rename:
+    description: Use /rename
+    default: op
+
+  essentialsc.repair:
+    description: Use /repair
+    default: op
+
+  essentialsc.nick:
+    description: Use /nick
+    default: op
+
+  essentialsc.realname:
+    description: Use /realname
+    default: op
+
+  essentialsc.playtime:
+    description: Use /playtime
+    default: true
+
+  essentialsc.uptime:
+    description: Use /uptime
+    default: op
+
+  essentialsc.broadcast:
+    description: Use /broadcast
+    default: op
+
+  essentialsc.enchant:
+    description: Use /enchant
+    default: op
+
+  essentialsc.unenchant:
+    description: Use /unenchant
+    default: op
+
+  essentialsc.tphereall:
+    description: Use /tphereall
+    default: op
+
+  essentialsc.afklist:
+    description: Use /afklist
+    default: op
+
+  essentialsc.migration:
+    description: Use /migration
+    default: op
+
+  essentialsc.itemid:
+    description: Use /itemid
+    default: op
+
+  essentialsc.rules:
+    description: Use /rules
+    default: true
+
+  essentialsc.spawnentity:
+    description: Use /spawnentity
+    default: op
+
+  essentialsc.tpoffline:
+    description: Use /tpoffline
+    default: op
+
+  essentialsc.suicide:
+    description: Use /suicide
+    default: op
+
+  essentialsc.trash:
+    description: Use /trash
+    default: op
+
+  essentialsc.stonecutter:
+    description: Use /stonecutter
+    default: op
+
+  essentialsc.discord:
+    description: Use /discord
+    default: true
+
+  essentialsc.vanish.bypass:
+    description: Include vanished players in /tphereall
+    default: op
+
+  essentialsc.kits.networksync.bypass:
+    description: Bypass network-synced kit checks
+    default: op
+
+  essentialsc.worth.bypass-cooldown:
+    description: Bypass the /worth cooldown
+    default: op

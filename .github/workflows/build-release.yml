@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: "21"
           distribution: "temurin"
@@ -54,13 +54,13 @@ jobs:
           echo "commit_id=$COMMIT_ID" >> $GITHUB_OUTPUT
 
       - name: Upload Plugin JARs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: EssentialsC
           path: release/*.jar
 
       - name: Create GitHub Release and Upload JARs
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.get_version.outputs.plugin_version }}-${{ steps.collect_jars.outputs.commit_id }}
           name: EssentialsC v${{ steps.get_version.outputs.plugin_version }}-${{ steps.collect_jars.outputs.commit_id }}
