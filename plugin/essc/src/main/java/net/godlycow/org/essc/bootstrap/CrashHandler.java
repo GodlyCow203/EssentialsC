@@ -6,53 +6,44 @@ import net.godlycow.org.essc.integration.metrics.faststats.FastStatsManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.plugin.Plugin;
+
+import java.util.logging.Level;
 
 public final class CrashHandler {
     private static final Component CRASH_MESSAGE = Component.text()
             .append(Component.text("[EssentialsC] ", NamedTextColor.RED))
-            .append(Component.text("Failed to load — check the console for details.", NamedTextColor.WHITE))
+            .append(Component.text("Failed to load ---- check the console for details.", NamedTextColor.WHITE))
             .build();
 
-    public static void handle(EssentialsC plugin, Throwable ex) {
+    //phase is "load" or "enable"
+    public static void handle(EssentialsC plugin, Throwable ex, String phase) {
         plugin.getLogger().severe("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         plugin.getLogger().severe("  EssentialsC encountered a fatal error during startup.");
         plugin.getLogger().severe("  " + ex.getClass().getSimpleName() + ": " + ex.getMessage());
         plugin.getLogger().severe("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        ex.printStackTrace();
+        plugin.getLogger().log(Level.SEVERE, "Stack trace:", ex);
 
-        FastStatsManager.ERROR_TRACKER.trackError(ex)
-                .attributes(Attributes.empty()
-                        .put("phase", "startup"))
-                .handled(false);
+        trackError(plugin, ex, phase);
 
-        notifyOnlinePlayers(plugin);
-        registerJoinNotifier(plugin);
-
-        plugin.getServer().getPluginManager().disablePlugin(plugin);
-    }
-
-    private static void notifyOnlinePlayers(Plugin plugin) {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             if (player.isOp() || player.hasPermission("essentialsc.admin")) {
                 player.sendMessage(CRASH_MESSAGE);
             }
         }
+
+        //this runs onDisable, which shuts faststats down and sends the error
+        plugin.getServer().getPluginManager().disablePlugin(plugin);
     }
 
-    private static void registerJoinNotifier(Plugin plugin) {
-        plugin.getServer().getPluginManager().registerEvents(new Listener() {
-            @EventHandler(priority = EventPriority.MONITOR)
-            public void onPlayerJoin(PlayerJoinEvent event) {
-                Player player = event.getPlayer();
-                if (player.isOp() || player.hasPermission("essentialsc.admin")) {
-                    player.sendMessage(CRASH_MESSAGE);
-                }
-            }
-        }, plugin);
+    private static void trackError(EssentialsC plugin, Throwable ex, String phase) {
+        try {
+            //faststats only sends anything after ready$, normally that happens at the very end of startup
+            plugin.getFastStatsManager().ready();
+            FastStatsManager.ERROR_TRACKER.trackError(ex)
+                    .attributes(Attributes.empty().put("phase", phase))
+                    .handled(false);
+        } catch (Throwable t) {
+            plugin.getLogger().warning("Could not report the startup error to FastStats: " + t);
+        }
     }
 }

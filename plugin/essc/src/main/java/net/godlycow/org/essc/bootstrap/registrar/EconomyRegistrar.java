@@ -25,13 +25,18 @@ public class EconomyRegistrar {
             EconomyManager economyManager = new EconomyManager(plugin);
             plugin.setEconomyManager(economyManager);
 
-            VaultHook vaultHook = new VaultHook(economyManager);
-            plugin.setVaultHook(vaultHook);
+            //VaultHook implements vault classes, so it cant even be created without vault
+            if (isVaultPresent()) {
+                VaultHook vaultHook = new VaultHook(economyManager);
+                plugin.setVaultHook(vaultHook);
 
-            if (vaultHook.hook()) {
-                plugin.debug("Successfully hooked into Vault!");
+                if (vaultHook.hook()) {
+                    plugin.debug("Successfully hooked into Vault!");
+                } else {
+                    plugin.debug("Using built-in economy system");
+                }
             } else {
-                plugin.debug("Using built-in economy system");
+                plugin.debug("Vault not found, using built-in economy system");
             }
         }
 
@@ -41,6 +46,15 @@ public class EconomyRegistrar {
         register("baltop", new BaltopCommand(plugin));
 
         CommandRegistration.syncCommands();
+    }
+
+    private static boolean isVaultPresent() {
+        try {
+            Class.forName("net.milkbowl.vault.economy.Economy");
+            return true;
+        } catch ( ClassNotFoundException e) {
+            return false;
+        }
     }
 
     public void disable() {

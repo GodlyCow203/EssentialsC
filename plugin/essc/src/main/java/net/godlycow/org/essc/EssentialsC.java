@@ -1,6 +1,7 @@
 package net.godlycow.org.essc;
 
 import net.godlycow.org.essc.api.impl.EssentialsCAPIImpl;
+import net.godlycow.org.essc.bootstrap.CrashHandler;
 import net.godlycow.org.essc.bootstrap.PluginLoader;
 import net.godlycow.org.essc.bootstrap.PluginShutdown;
 import net.godlycow.org.essc.bootstrap.registrar.EconomyRegistrar;
@@ -75,7 +76,7 @@ public final class EssentialsC extends JavaPlugin implements Listener {
     private KitGuiManager kitGuiManager;
     private VanishManager vanishManager;
     private ScoreboardManager scoreboardManager;
-    private EconomyRegistrar economyRegistrar;
+    private final EconomyRegistrar economyRegistrar = new EconomyRegistrar(this);
     private ShopManager shopManager;
     private NickManager nickManager;
     private PunishmentManager punishmentManager;
@@ -109,8 +110,20 @@ public final class EssentialsC extends JavaPlugin implements Listener {
     private final FastStatsManager fastStatsManager = new FastStatsManager(this);
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
+    //set when onLoad blows up, paper still calls onEnable afterwards
+    private Throwable loadFailure;
+
     @Override
     public void onLoad() {
+        try {
+            load();
+        } catch (Throwable ex) {
+            loadFailure = ex;
+            getLogger().severe("EssentialsC failed to load !!!, it will be disabled on enable");
+        }
+    }
+
+    private void load() {
         saveDefaultConfig();
 
         essConfig = new EssConfig(this);
@@ -144,6 +157,10 @@ public final class EssentialsC extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        if (loadFailure != null) {
+            CrashHandler.handle(this, loadFailure, "load");
+            return;
+        }
         new PluginLoader(this).start();
     }
 

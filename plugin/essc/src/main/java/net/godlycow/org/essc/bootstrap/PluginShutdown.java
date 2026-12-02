@@ -97,7 +97,7 @@ public final class PluginShutdown {
     }
 
     private void runBackup() {
-        if (!plugin.getConfigManager().isBackupOnShutdown()) {
+        if (plugin.getConfigManager() == null || !plugin.getConfigManager().isBackupOnShutdown()) {
             return;
         }
 

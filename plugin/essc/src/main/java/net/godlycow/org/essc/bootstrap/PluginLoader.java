@@ -80,8 +80,8 @@ public final class PluginLoader {
     public void start() {
         try {
             load();
-        } catch (Exception ex) {
-            CrashHandler.handle(plugin, ex);
+        } catch (Throwable ex) {
+            CrashHandler.handle(plugin, ex, "enable");
         }
     }
 
@@ -217,7 +217,7 @@ public final class PluginLoader {
         }
 
         if (plugin.getConfigManager().isEconomyEnabled()) {
-            new EconomyRegistrar(plugin).enable();
+            plugin.getEconomyRegistrar().enable();
         }
 
         if (plugin.getEconomyManager() != null) {
