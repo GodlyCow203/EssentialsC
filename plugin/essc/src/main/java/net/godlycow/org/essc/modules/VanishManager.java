@@ -62,12 +62,29 @@ public class VanishManager implements Listener {
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
         }
 
-        if (preventMobTarget) player.setAffectsSpawning(false);
+        if (preventMobTarget) setAffectsSpawning(player, false);
         if (disableCollisions) player.setCollidable(false);
 
         updateTabForAll();
 
         plugin.debug(player.getName() + " is now vanished");
+    }
+
+    private boolean affectsSpawningUnsupported = false;
+
+    // rclight doesnt support per player spawning, skip it there instead of breaking vanish
+    private void setAffectsSpawning( Player player,boolean value) {
+        if (affectsSpawningUnsupported) {
+            return;
+        }
+
+        try {
+            player.setAffectsSpawning(value);
+        } catch (UnsupportedOperationException e) {
+            affectsSpawningUnsupported = true;
+
+            plugin.getLogger().warning("This server does not support Player#setAffectsSpawning, vanished players will still affect mob spawning");
+        }
     }
 
     public void unvanish(Player player) {
@@ -86,7 +103,9 @@ public class VanishManager implements Listener {
 
         player.removePotionEffect(PotionEffectType.INVISIBILITY);
         if (giveNightVision) player.removePotionEffect(PotionEffectType.NIGHT_VISION);
-        if (preventMobTarget) player.setAffectsSpawning(true);
+        if (preventMobTarget) {
+            setAffectsSpawning(player, true);
+        }
         if (disableCollisions) player.setCollidable(true);
 
         updateTabForAll();

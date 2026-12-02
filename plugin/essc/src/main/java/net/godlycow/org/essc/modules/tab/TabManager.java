@@ -60,12 +60,23 @@ public class TabManager implements Listener {
             this.luckPermsEnabled = false;
         }
 
-        if (plugin.getServer().getPluginManager().isPluginEnabled("TAB")) {
+        if (plugin.getServer().getPluginManager().isPluginEnabled("TAB") && isTabApiAvailable()) {
             this.tabHook = new TABHook(plugin);
             plugin.debug("TabManager: TAB plugin detected, delegating nick display");
         } else {
             this.tabHook = null;
             plugin.debug("TabManager: Using built-in tab handling");
+        }
+    }
+
+    //a plugin called "TAB" doesnt mean the TAB api is there, but yeah idk
+    private boolean isTabApiAvailable() {
+        try {
+            Class.forName("me.neznamy.tab.api.TabAPI");
+            return true;
+        } catch ( ClassNotFoundException | LinkageError e ) {
+            plugin.getLogger().warning("A plugin named TAB is enabled but its API could not be found, using built-in tab handling !!");
+            return false;
         }
     }
 
@@ -120,9 +131,15 @@ public class TabManager implements Listener {
         String nick = (cachedNick != null) ? cachedNick : "";
         boolean afk = plugin.getAfkManager() != null && plugin.getAfkManager().isAFK(player);
 
-        if (tabHook != null) {
-            tabHook.updateNick(player, cachedNick);
-            return;
+        TABHook hook = tabHook;
+        if (hook != null) {
+            try {
+                hook.updateNick(player, cachedNick);
+                return;
+            } catch (LinkageError e) {
+                tabHook = null;
+                plugin.getLogger().warning("! TAB API is no longer available ! (" + e + "), switching to built-in tab handling");
+            }
         }
 
         String lpPrefix = "";

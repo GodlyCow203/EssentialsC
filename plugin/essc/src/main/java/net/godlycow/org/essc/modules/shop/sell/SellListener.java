@@ -101,13 +101,13 @@ public class SellListener implements Listener {
     public void onInventoryDrag(InventoryDragEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
-        InventoryHolder holder = InventoryViewCompat.safeHolder(event.getView().getTopInventory());
+        InventoryHolder holder = InventoryViewCompat.safeHolder(event.getInventory());
         if (!(holder instanceof SellHolder)) return;
 
         SellGUI gui = sellManager != null ? sellManager.getActiveGUI(player) : null;
         if (gui == null) return;
 
-        Inventory topInv = event.getView().getTopInventory();
+        Inventory topInv = event.getInventory();
 
         for (int slot : event.getRawSlots()) {
             if (slot < topInv.getSize()) {

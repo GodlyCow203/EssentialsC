@@ -187,7 +187,7 @@ public class FreezeManager implements Listener {
         event.setCancelled(true);
         event.setTo(locked);
 
-        player.teleportAsync(locked);
+        plugin.teleportHelper().teleportAsync(player, locked, false);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

@@ -129,10 +129,12 @@ EssentialsC is built for Paper and its forks and works on **Minecraft 1.20.6 - 2
 | **Purpur** | Supported |
 | **Folia** | Supported |
 | **Other Forks** | Supported* |
+| **Arclight** | Best effort** |
 | **Spigot** | Not Supported |
 | **Bukkit** | Not Supported |
 
-*\*Forks that don't change the core Bukkit API work too.*
+*\*Forks that don't change the core Bukkit API work too.*<br>
+*\*\*Arclight runs Bukkit plugins on Forge/NeoForge and leaves out some of the API. EssentialsC falls back where it has to (teleports, RTP, vanish), so it should work, but it isn't tested there and teleports can lag a bit more.*
 
 **You'll need:** Java 21+, Minecraft 1.20.6+, and one of the server types above.
 

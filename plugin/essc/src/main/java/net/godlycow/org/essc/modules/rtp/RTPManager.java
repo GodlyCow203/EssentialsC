@@ -13,6 +13,7 @@ import net.godlycow.org.essc.api.rtp.event.RtpWarmupCancelEvent;
 import net.godlycow.org.essc.api.rtp.event.RtpWarmupStartEvent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -525,7 +526,7 @@ public class RTPManager {
             return;
         }
 
-        world.getChunkAtAsync(x >> 4, z >> 4).thenAccept(chunk -> {
+        loadChunk(world, x >> 4, z >> 4).thenAccept(chunk -> {
             Location loc = resolveCandidate(world, settings, x, z);
 
             if (loc == null) {
@@ -540,6 +541,27 @@ public class RTPManager {
 
             return null;
         });
+    }
+
+    //*some* hybrid servers (like arclight) throw on getChunkAtAsync, fall back to a normal sync load there
+    private volatile boolean asyncChunksUnsupported = false;
+
+    private CompletableFuture<Chunk> loadChunk(World world, int chunkX, int chunkZ) {
+        if (!asyncChunksUnsupported) {
+            try {
+                return world.getChunkAtAsync( chunkX, chunkZ);
+            } catch (UnsupportedOperationException e) {
+                asyncChunksUnsupported = true;
+
+                plugin.getLogger().warning("This server does not support async chunk loading, RTP will load chunks on the main thread instead (this can lag, dont be surprised) !!");
+            }
+        }
+
+        try {
+            return CompletableFuture.completedFuture(world.getChunkAt(chunkX, chunkZ));
+        } catch (Throwable t) {
+            return CompletableFuture.failedFuture(t);
+        }
     }
 
     private boolean isOutsideBorder(World world, int x, int z) {
