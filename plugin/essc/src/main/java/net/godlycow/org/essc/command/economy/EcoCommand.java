@@ -1,5 +1,6 @@
 package net.godlycow.org.essc.command.economy;
 
+import net.godlycow.org.essc.util.FormatUtil;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.command.Command;
 import org.bukkit.Bukkit;
@@ -74,7 +75,7 @@ public class EcoCommand extends Command {
 
         BigDecimal amount;
         try {
-            amount = new BigDecimal(args[2]).setScale(2, RoundingMode.HALF_UP);
+            amount = FormatUtil.parseAmount(args[2]).setScale(2, RoundingMode.HALF_UP);
             if (amount.compareTo(BigDecimal.ZERO) < 0 && !action.equals("set")) {
                 sender.sendMessage(lang.get(sender, "error.negative_amount"));
                 return true;
@@ -126,7 +127,7 @@ public class EcoCommand extends Command {
                     return CompletableFuture.completedFuture(true);
                 }).thenCompose(created -> plugin.getEconomyManager().deposit(target.getUniqueId(), amount))
                 .thenAccept(success -> {
-                    String formatted = plugin.getEconomyManager().format(amount);
+                    String formatted = plugin.getEconomyManager().formatCompact(amount);
                     String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
 
                     sender.sendMessage(lang.get(sender, "eco.give",
@@ -142,7 +143,7 @@ public class EcoCommand extends Command {
 
     private void handleTake(CommandSender sender, OfflinePlayer target, BigDecimal amount) {
         plugin.getEconomyManager().withdraw(target.getUniqueId(), amount).thenAccept(success -> {
-            String formatted = plugin.getEconomyManager().format(amount);
+            String formatted = plugin.getEconomyManager().formatCompact(amount);
             String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
 
             if (success) {
@@ -161,7 +162,7 @@ public class EcoCommand extends Command {
 
     private void handleSet(CommandSender sender, OfflinePlayer target, BigDecimal amount) {
         plugin.getEconomyManager().setBalance(target.getUniqueId(), amount).thenAccept(success -> {
-            String formatted = plugin.getEconomyManager().format(amount);
+            String formatted = plugin.getEconomyManager().formatCompact(amount);
             String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
 
             sender.sendMessage(lang.get(sender, "eco.set",
@@ -178,7 +179,7 @@ public class EcoCommand extends Command {
     private void handleReset(CommandSender sender, OfflinePlayer target) {
         BigDecimal starting = plugin.getEconomyManager().getStartingBalance();
         plugin.getEconomyManager().setBalance(target.getUniqueId(), starting).thenAccept(success -> {
-            String formatted = plugin.getEconomyManager().format(starting);
+            String formatted = plugin.getEconomyManager().formatCompact(starting);
             String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
 
             sender.sendMessage(lang.get(sender, "eco.reset",
@@ -197,7 +198,7 @@ public class EcoCommand extends Command {
             return;
         }
 
-        String formatted = plugin.getEconomyManager().format(amount);
+        String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
 
         for (Player target : players) {
@@ -219,7 +220,7 @@ public class EcoCommand extends Command {
             return;
         }
 
-        String formatted = plugin.getEconomyManager().format(amount);
+        String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
         int[] successCount = {0};
 
@@ -249,7 +250,7 @@ public class EcoCommand extends Command {
             return;
         }
 
-        String formatted = plugin.getEconomyManager().format(amount);
+        String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
 
         for (Player target : players) {
@@ -272,7 +273,7 @@ public class EcoCommand extends Command {
         }
 
         BigDecimal starting = plugin.getEconomyManager().getStartingBalance();
-        String formatted = plugin.getEconomyManager().format(starting);
+        String formatted = plugin.getEconomyManager().formatCompact(starting);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
 
         for (Player target : players) {

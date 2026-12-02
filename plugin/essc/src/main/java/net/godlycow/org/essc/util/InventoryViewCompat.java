@@ -36,7 +36,8 @@ public final class InventoryViewCompat {
         try {
             Object view = player.getOpenInventory();
             if (getTopInventoryMethod == null) {
-                getTopInventoryMethod = view.getClass().getMethod("getTopInventory");
+                // look it up on InventoryView, not view.getClass(), custom guis use a hidden class that cant be invoked
+                getTopInventoryMethod = InventoryView.class.getMethod("getTopInventory");
             }
             return (Inventory) getTopInventoryMethod.invoke(view);
         } catch (Exception e) {

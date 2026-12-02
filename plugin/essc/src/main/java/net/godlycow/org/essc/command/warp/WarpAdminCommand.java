@@ -1,5 +1,6 @@
 package net.godlycow.org.essc.command.warp;
 
+import net.godlycow.org.essc.util.FormatUtil;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.command.Command;
 import net.godlycow.org.essc.modules.warp.Warp;
@@ -87,7 +88,7 @@ public class WarpAdminCommand extends Command {
         if (warp == null) return;
 
         try {
-            double cost = Double.parseDouble(args[2]);
+            double cost = FormatUtil.parseAmount(args[2]).doubleValue();
             if (cost < 0) {
                 player.sendMessage(lang.get(player, "warpadmin.invalid_cost"));
                 return;

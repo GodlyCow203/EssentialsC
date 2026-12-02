@@ -148,15 +148,7 @@ public class ShopListener implements Listener {
                 removeSession(player);
                 shopManager.openMainShop(player);
             }
-            case "balance" -> {
-                sounds.playClick(player);
-                ShopSession session = getSession(player);
-                if (session != null && session.getCategoryId() != null) {
-                    shopManager.openCategory(player, session.getCategoryId(), holder.getPage());
-                } else {
-                    shopManager.openMainShop(player);
-                }
-            }
+            case "balance" -> shopManager.refreshPlayerGUI(player);
         }
     }
 

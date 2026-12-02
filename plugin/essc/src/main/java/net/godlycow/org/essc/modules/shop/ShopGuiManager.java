@@ -243,7 +243,7 @@ public class ShopGuiManager {
                 "currency", balance == 1.0
                         ? plugin.getConfigManager().getShopCurrencySingular()
                         : plugin.getConfigManager().getShopCurrencyPlural(),
-                "balance", FormatUtil.formatNumber(balance)
+                "balance", FormatUtil.formatCompact(balance)
         );
 
         ItemStack item = guiFramework.getItemBuilder().build(config, player, placeholders);

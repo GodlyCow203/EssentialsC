@@ -573,10 +573,22 @@ public class ShopManager {
         plugin.debug(player.getName() + " bought " + totalItems + "x " + item.getId() + " for " + totalPrice);
     }
 
-    public void processSale(Player player, ShopItem item, int amount) {
+    public void processSale(Player player, ShopItem item, int requested) {
         if (!item.isSellable()) {
             shopListener.getSounds().playError(player);
             player.sendMessage(plugin.getLanguageManager().get(player, "shop.not-sellable"));
+            return;
+        }
+
+        //selling a stack but you have less left, just sell what you have instead of failing
+        int available = 0;
+        for (ItemStack stack : player.getInventory().getContents()) {
+            if (matchesForSale(item, stack)) available += stack.getAmount();
+        }
+        int amount = Math.min(requested, available / item.getAmount());
+        if (amount <= 0) {
+            shopListener.getSounds().playError(player);
+            player.sendMessage(plugin.getLanguageManager().get(player, "shop.not-enough-items"));
             return;
         }
 
@@ -682,7 +694,7 @@ public class ShopManager {
         refreshPlayerGUI(player);
     }
 
-    private void refreshPlayerGUI(Player player) {
+    public void refreshPlayerGUI(Player player) {
         if (plugin.getEconomyManager() == null) {
             return;
         }
@@ -698,15 +710,11 @@ public class ShopManager {
                 shopGuiManager.updateBalanceSlot(player, balance.doubleValue(), templateId);
 
                 if (holder.isCategory()) {
-                    ShopSession session = shopListener != null ? shopListener.getSession(player) : null;
-                    if (session == null) {
-                        return;
-                    }
-                    ShopCategory category = categories.get(session.getCategoryId());
+                    ShopCategory category = categories.get(holder.getCategoryId());
                     if (category == null) {
                         return;
                     }
-                    shopGuiManager.refreshCategoryItems(open, player, category, session.getPage(), balance.doubleValue());
+                    shopGuiManager.refreshCategoryItems(open, player, category, holder.getPage(), balance.doubleValue());
                 }
             }, null);
         });

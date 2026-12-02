@@ -1,5 +1,6 @@
 package net.godlycow.org.essc.command.economy;
 
+import net.godlycow.org.essc.util.FormatUtil;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.command.Command;
 import org.bukkit.Bukkit;
@@ -35,7 +36,7 @@ public class PayCommand extends Command {
 
         BigDecimal amount;
         try {
-            amount = new BigDecimal(args[1]).setScale(2, RoundingMode.HALF_UP);
+            amount = FormatUtil.parseAmount(args[1]).setScale(2, RoundingMode.HALF_UP);
             if (amount.compareTo(BigDecimal.ZERO) <= 0) {
                 sender.sendMessage(lang.get(sender, "error.invalid_amount"));
                 return true;

@@ -1,11 +1,15 @@
 package net.godlycow.org.essc.util;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class FormatUtil {
 
@@ -53,43 +57,46 @@ public class FormatUtil {
 
         if (entry == null) return DECIMAL_FORMAT.format(number);
 
-        Long divideBy = entry.getKey();
-        String suffix = entry.getValue();
+        DecimalFormat compact = new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.US));
+        compact.setRoundingMode(RoundingMode.DOWN);
 
-        double truncated = number / (divideBy / 10d);
-
-        if (truncated < 100) {
-            return DECIMAL_FORMAT.format(truncated / 10d) + suffix;
-        } else {
-            return ((long)(truncated / 10)) + suffix;
-        }
+        return compact.format(number / entry.getKey()) + entry.getValue();
     }
 
     public static String formatMoney(double number, String pattern) {
         return new DecimalFormat(pattern, new DecimalFormatSymbols(Locale.US)).format(number);
     }
 
-    public static String formatTime(long seconds) {
-        if (seconds < 60) return seconds + "s";
-        if (seconds < 3600) return (seconds / 60) + "m " + (seconds % 60) + "s";
-        if (seconds < 86400) return (seconds / 3600) + "h " + ((seconds % 3600) / 60) + "m";
-        return (seconds / 86400) + "d " + ((seconds % 86400) / 3600) + "h";
-    }
-
-    public static String formatTimeShort(long seconds) {
-        if (seconds < 60) return seconds + "s";
-        if (seconds < 3600) return (seconds / 60) + "m";
-        if (seconds < 86400) return (seconds / 3600) + "h";
-        return (seconds / 86400) + "d";
-    }
-
-    public static String formatPercentage(double value, double total) {
-        if (total == 0) return "0%";
-        return DECIMAL_FORMAT.format((value / total) * 100) + "%";
-    }
 
     public static String formatCompact(double number) {
         if (Math.abs(number) < 1000) return DECIMAL_FORMAT.format(number);
         return formatNumberWithDecimals(number);
+    }
+
+    //reverse of formatNumber, so 1k, 1.5m, 2b, 1t, 1q work as amounts (case doesnt matter)
+    public static BigDecimal parseAmount(String input) throws NumberFormatException {
+        if (input == null) {
+            throw new NumberFormatException("null :)");
+        }
+
+        Matcher m = Pattern.compile("([+-]?)(\\d{1,15})(?:\\.(\\d{1,10}))?([a-z]?)").matcher(input.trim().toLowerCase(Locale.ROOT));
+
+        if (!m.matches()){
+            throw new NumberFormatException(input);
+        }
+
+        BigDecimal value = new BigDecimal(m.group(1) + m.group(2) + (m.group(3) != null ? "." + m.group(3) : ""));
+
+        if (m.group(4).isEmpty()) {
+            return value;
+        }
+
+        for (Map.Entry<Long, String> entry : SUFFIXES.entrySet()) {
+            if (entry.getValue().equalsIgnoreCase(m.group(4))) {
+                return value.multiply(BigDecimal.valueOf(entry.getKey()));
+            }
+        }
+
+        throw new NumberFormatException(input);
     }
 }
