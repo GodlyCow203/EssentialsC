@@ -87,11 +87,6 @@ public class EsscCommand extends Command {
                     plugin.debug("Spawn configuration reloaded");
                 }
 
-                if (plugin.getJoinLeaveListener() != null) {
-                    plugin.getJoinLeaveListener().reload();
-                    plugin.debug("Join / Leave messages reloaded");
-                }
-
                 if (plugin.getBackManager() != null) {
                     plugin.getBackManager().reload();
                     plugin.debug("Back Manager reloaded");
@@ -136,9 +131,9 @@ public class EsscCommand extends Command {
                     plugin.getAuctionManager().reload();
                     plugin.debug("Auction reloaded");
                 }
-                if (plugin.getAhGuiManager() != null) {
-                    plugin.getAhGuiManager().reload();
-                    plugin.debug("Auction GUI reloaded");
+                if (plugin.getGuiFramework() != null) {
+                    plugin.getGuiFramework().reload();
+                    plugin.debug("GUI templates reloaded");
                 }
 
                 if (plugin.getWarpManager() != null) {

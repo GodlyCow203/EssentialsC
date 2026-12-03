@@ -50,6 +50,7 @@ public class AFKManager implements Listener {
 
     private ScheduledTask checkTask;
     private ScheduledTask kickTask;
+    private boolean listenerRegistered;
 
     public AFKManager(EssentialsC plugin) {
         this.plugin = plugin;
@@ -62,17 +63,11 @@ public class AFKManager implements Listener {
         }
 
         startTasks();
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.debug("AFK Manager initialized");
     }
 
     public void shutdown() {
-        if (checkTask != null) {
-            checkTask.cancel();
-        }
-        if (kickTask != null) {
-            kickTask.cancel();
-        }
+        cancelTasks();
 
         for (UUID uuid : new HashSet<>(afkStatus.keySet())) {
             Player player = Bukkit.getPlayer(uuid);
@@ -89,14 +84,31 @@ public class AFKManager implements Listener {
     }
 
     public void reload() {
-        shutdown();
-        if (config.isAfkEnabled()) {
-            startTasks();
-            plugin.debug("AFK Manager reloaded");
+        if (!config.isAfkEnabled()) {
+            shutdown();
+            return;
+        }
+        cancelTasks();
+        startTasks();
+        plugin.debug("AFK Manager reloaded");
+    }
+
+    private void cancelTasks() {
+        if (checkTask != null) {
+            checkTask.cancel();
+            checkTask = null;
+        }
+        if (kickTask != null) {
+            kickTask.cancel();
+            kickTask = null;
         }
     }
 
     private void startTasks() {
+        if (!listenerRegistered) {
+            plugin.getServer().getPluginManager().registerEvents(this, plugin);
+            listenerRegistered = true;
+        }
         checkTask = plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, task -> checkAFKStatus(), 100L, 100L);
 
         if (config.isAfkKickEnabled()) {
@@ -112,7 +124,7 @@ public class AFKManager implements Listener {
             if (player.hasPermission("essentialsc.afk.bypass.auto")) continue;
 
             UUID uuid = player.getUniqueId();
-            long lastActive = lastActivity.getOrDefault(uuid, now);
+            long lastActive = lastActivity.computeIfAbsent(uuid, k -> now);
             long msInactive = now - lastActive;
             boolean currentlyAFK = afkStatus.getOrDefault(uuid, false);
 

@@ -442,15 +442,20 @@ public class AuctionManager implements Listener {
 
     public void reload() {
         plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
-            activeAuctions.clear();
-            expiredItems.clear();
             sellHistory.clear();
             buyHistory.clear();
-            notificationsCache.clear();
-            loadAuctions();
+            //swap in the fresh data instead of clearing first, so the AH doestt look empty while it loads
+            storage.loadActiveAuctions().thenAccept(auctions -> {
+                Map<Integer, Auction> fresh = new HashMap<>();
+                auctions.forEach(a -> fresh.put(a.getId(), a));
+                activeAuctions.keySet().retainAll(fresh.keySet());
+                activeAuctions.putAll(fresh);
+                plugin.debug("Reloaded " + auctions.size() + " auctions");
+            });
             Bukkit.getOnlinePlayers().forEach(p -> {
                 storage.loadExpiredItems(p.getUniqueId()).thenAccept(items -> {
-                    if (!items.isEmpty()) expiredItems.put(p.getUniqueId(), items);
+                    if (items.isEmpty()) expiredItems.remove(p.getUniqueId());
+                    else expiredItems.put(p.getUniqueId(), new ArrayList<>(items));
                 });
                 storage.loadNotificationsEnabled(p.getUniqueId()).thenAccept(enabled ->
                         notificationsCache.put(p.getUniqueId(), enabled));

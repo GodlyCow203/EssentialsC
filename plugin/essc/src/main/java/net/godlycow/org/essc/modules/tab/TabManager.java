@@ -37,6 +37,7 @@ public class TabManager implements Listener {
     private static final int TEAM_FIELD_MAX = 64;
 
     private final Map<UUID, TabState> stateCache = new ConcurrentHashMap<>();
+    private final Map<UUID, Component> replacedNames = new ConcurrentHashMap<>();
 
     private record TabState(String prefix, String suffix, String nick, boolean afk) {}
 
@@ -94,6 +95,7 @@ public class TabManager implements Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         stateCache.remove(event.getPlayer().getUniqueId());
+        replacedNames.remove(event.getPlayer().getUniqueId());
     }
 
 
@@ -142,10 +144,29 @@ public class TabManager implements Listener {
             }
         }
 
+        String afkTag = afk && plugin.getConfigManager().isAfkTabPlaceholderEnabled()
+                ? plugin.getConfigManager().getAfkTabPlaceholder()
+                : null;
+        boolean showAfk = afkTag != null && !afkTag.isEmpty();
+
+        boolean showNick = plugin.getNickManager() != null&& plugin.getConfigManager().isNickTabEnabled() && !nick.isEmpty();
+
+        boolean formatting = luckPermsEnabled && useLuckPermsTab;
+
+        if (!formatting && !showAfk && !showNick) {
+            if (stateCache.remove(player.getUniqueId()) != null) {
+                player.playerListName(replacedNames.remove(player.getUniqueId()));
+            }
+            return;
+        }
+        if (!formatting && !stateCache.containsKey(player.getUniqueId())) {
+            replacedNames.put(player.getUniqueId(), player.playerListName());
+        }
+
         String lpPrefix = "";
         String lpSuffix = "";
 
-        if (luckPermsEnabled && useLuckPermsTab) {
+        if (formatting) {
             CachedMetaData metaData;
             try {
                 metaData = luckPerms.getPlayerAdapter(Player.class).getMetaData(player);
@@ -166,21 +187,15 @@ public class TabManager implements Listener {
         ComponentBuilder<?, ?> builder = Component.text(); //use ComponentBuilder
 
 
-        if (afk) {
-            String afkTag = plugin.getConfigManager().getAfkTabPlaceholder();
-            if (afkTag != null && !afkTag.isEmpty()) {
-                builder.append(plugin.getMiniMessage().deserialize(afkTag));
-            }
+        if (showAfk) {
+            builder.append(plugin.getMiniMessage().deserialize(afkTag));
         }
 
         if (!lpPrefix.isEmpty()) {
             builder.append(legacyAmpersand.deserialize(lpPrefix));
         }
 
-        boolean nickInTab = plugin.getNickManager() != null
-                && plugin.getConfigManager().isNickTabEnabled();
-
-        if (nickInTab && !nick.isEmpty()) {
+        if (showNick) {
             String indicator = plugin.getConfigManager().getNickIndicator();
             if (!indicator.isEmpty()) {
                 builder.append(Component.text(indicator));
@@ -195,7 +210,9 @@ public class TabManager implements Listener {
         }
 
         player.playerListName(builder.build());
-        updateScoreboardTeam(player, lpPrefix, lpSuffix);
+        if (formatting) {
+            updateScoreboardTeam(player, lpPrefix, lpSuffix);
+        }
     }
 
 
@@ -236,6 +253,7 @@ public class TabManager implements Listener {
         useLuckPermsTab = false;
         tabHook = null;
         stateCache.clear();
+        replacedNames.clear();
         HandlerList.unregisterAll(this);
         plugin.debug("TabManager shut down");
     }

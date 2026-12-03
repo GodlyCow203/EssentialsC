@@ -207,7 +207,7 @@ public class KitManager implements Listener {
 
     public void reload() {
         definitions.loadAll();
-        data.clearCache();
+        //dont clear the claim cache first, while it reloads players could claim kits without a cooldown :(
         cooldowns.clearAllNotifications();
 
         for (Player p : Bukkit.getOnlinePlayers()) {
