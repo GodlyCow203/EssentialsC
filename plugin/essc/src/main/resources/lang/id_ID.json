@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Mengambil <#FFD000><amount> <white>dari <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Admin mengambil <#B52121><amount> <white>dari Anda.",
   "eco.take.failed": "<prefix> <white>Tidak dapat mengambil <#B52121><amount> <white>dari <#B52121><player> <white>(dana tidak mencukupi).",
+  "economy.max_balance": "<prefix> <white>Itu akan membuat saldo <#B52121><player> <white>melebihi batas maksimum <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Mengambil <#FFD000><amount> <white>dari <#FFD000><count> <white>pemain.",
   "eco.set": "<prefix> <white>Mengatur saldo <#FFD000><player> <white>ke <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <#FFD000>Saldo <white>Anda diatur ke <#FFD000><amount><white>.",

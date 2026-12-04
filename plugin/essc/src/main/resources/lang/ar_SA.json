@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>تم أخذ <#FFD000><amount> <white>من <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>أخذ المشرف <#B52121><amount> <white>منك.",
   "eco.take.failed": "<prefix> <white>تعذر أخذ <#B52121><amount> <white>من <#B52121><player> <white>(رصيد غير كاف).",
+  "economy.max_balance": "<prefix> <white>سيؤدي ذلك إلى تجاوز <#B52121><player> <white>الحد الأقصى للرصيد وهو <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>تم أخذ <#FFD000><amount> <white>من <#FFD000><count> <white>لاعب.",
   "eco.set": "<prefix> <white>تم تعيين رصيد <#FFD000><player> <white>إلى <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>تم تعيين <#FFD000>رصيدك <white>إلى <#FFD000><amount><white>.",

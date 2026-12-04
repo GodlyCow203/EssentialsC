@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><amount> <white>von <#FFD000><player> <white>abgezogen.",
   "eco.take.notify": "<prefix> <white>Ein Admin hat <#B52121><amount> <white>von dir abgezogen.",
   "eco.take.failed": "<prefix> <white>Konnte <#B52121><amount> <white>nicht von <#B52121><player> <white>abziehen (unzureichendes Guthaben).",
+  "economy.max_balance": "<prefix> <white>Damit würde <#B52121><player> <white>das maximale Guthaben von <#B52121><max> <white>überschreiten.",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <white>von <#FFD000><count> <white>Spielern abgezogen.",
   "eco.set": "<prefix> <white>Kontostand von <#FFD000><player> <white>auf <#FFD000><amount> <white>gesetzt.",
   "eco.set.notify": "<prefix> <white>Dein <#FFD000>Kontostand <white>wurde auf <#FFD000><amount> <white>gesetzt.",

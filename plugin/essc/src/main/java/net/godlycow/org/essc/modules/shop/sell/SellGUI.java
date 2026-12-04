@@ -207,7 +207,9 @@ public class SellGUI {
         }
 
         int totalItems = 0;
+        double soldWorth = 0;
         List<ShopTransaction.Entry> entries = new ArrayList<>();
+        List<ItemStack> sold = new ArrayList<>();
 
         for (int slot : getInputSlots()) {
             ItemStack item = inv.getItem(slot);
@@ -216,30 +218,34 @@ public class SellGUI {
             SellManager.SellResult result = sellManager.sellItem(player, item);
             if (result.isSuccess()) {
                 totalItems += result.getAmount();
+                soldWorth += result.getPrice();
                 if (result.getEntry() != null) {
                     entries.add(result.getEntry());
                 }
+                sold.add(item.clone());
                 inv.setItem(slot, null);
             }
         }
 
-        sellManager.logSale(player, ShopTransaction.Source.SELL_GUI, entries);
-
         returnItems();
-
-        if (plugin.getConfigManager().isSellGUISounds()) {
-            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.5f);
-        }
-
-        Map<String, String> placeholders = new HashMap<>();
-        placeholders.put("amount", String.valueOf(totalItems));
-        placeholders.put("worth", FormatUtil.formatMoney(totalWorth, plugin.getConfigManager().getEconomyFormat()));
-        placeholders.put("currency", totalWorth == 1.0 ?
-                plugin.getConfigManager().getShopCurrencySingular() :
-                plugin.getConfigManager().getShopCurrencyPlural());
-
-        player.sendMessage(plugin.getLanguageManager().get(player, "sell.success.gui", placeholders));
         player.closeInventory();
+
+        int soldItems = totalItems;
+        double worth = soldWorth;
+        sellManager.payout(player, worth, sold, ShopTransaction.Source.SELL_GUI, entries, () -> {
+            if (plugin.getConfigManager().isSellGUISounds()) {
+                player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.5f);
+            }
+
+            Map<String, String> placeholders = new HashMap<>();
+            placeholders.put("amount", String.valueOf(soldItems));
+            placeholders.put("worth", FormatUtil.formatMoney(worth, plugin.getConfigManager().getEconomyFormat()));
+            placeholders.put("currency", worth == 1.0 ?
+                    plugin.getConfigManager().getShopCurrencySingular() :
+                    plugin.getConfigManager().getShopCurrencyPlural());
+
+            player.sendMessage(plugin.getLanguageManager().get(player, "sell.success.gui", placeholders));
+        });
     }
 
     public void cancel() {

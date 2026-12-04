@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><amount> <white>vun <#FFD000><player> <white>geholl.",
   "eco.take.notify": "<prefix> <white>En Admin huet dir <#B52121><amount> <white>ofgeholl.",
   "eco.take.failed": "<prefix> <white>Konnt <#B52121><amount> <white>net vun <#B52121><player> <white>huelen (net genuch Suen).",
+  "economy.max_balance": "<prefix> <white>Domat géif <#B52121><player> <white>iwwer de maximale Kontostand vun <#B52121><max> <white>kommen.",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <white>vun <#FFD000><count> <white>Spiller geholl.",
   "eco.set": "<prefix> <white>Balance vun <#FFD000><player> <white>op <#FFD000><amount> <white>gesat.",
   "eco.set.notify": "<prefix> <white>Deng <#FFD000>Balance <white>ass op <#FFD000><amount> <white>gesat ginn.",

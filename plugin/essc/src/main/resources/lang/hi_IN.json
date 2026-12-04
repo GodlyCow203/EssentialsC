@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>से <#FFD000><amount> <white>लिया गया।",
   "eco.take.notify": "<prefix> <white>एक एडमिन ने आपसे <#B52121><amount> <white>लिया।",
   "eco.take.failed": "<prefix> <#B52121><player> <white>से <#B52121><amount> <white>नहीं लिया जा सका (अपर्याप्त धन)।",
+  "economy.max_balance": "<prefix> <white>इससे <#B52121><player> <white>का बैलेंस अधिकतम सीमा <#B52121><max> <white>से ऊपर चला जाएगा।",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>खिलाड़ियों से <#FFD000><amount> <white>लिया गया।",
   "eco.set": "<prefix> <#FFD000><player> <white>का बैलेंस <#FFD000><amount> <white>पर सेट किया गया।",
   "eco.set.notify": "<prefix> <white>आपका <#FFD000>बैलेंस <#FFD000><amount> <white>पर सेट किया गया।",

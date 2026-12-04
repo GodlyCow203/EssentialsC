@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Забрано <#FFD000><amount> <white>у <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Адміністратор забрав у вас <#B52121><amount><white>.",
   "eco.take.failed": "<prefix> <white>Не вдалося забрати <#B52121><amount> <white>у <#B52121><player> <white>(недостатньо коштів).",
+  "economy.max_balance": "<prefix> <white>Тоді баланс <#B52121><player> <white>перевищить максимум у <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Забрано <#FFD000><amount> <white>у <#FFD000><count> <white>гравців.",
   "eco.set": "<prefix> <white>Встановлено баланс <#FFD000><player> <white>на <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Ваш <#FFD000>баланс <white>встановлено на <#FFD000><amount><white>.",

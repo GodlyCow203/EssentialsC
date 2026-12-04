@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>இடமிருந்து <#FFD000><amount> <white>எடுக்கப்பட்டது.",
   "eco.take.notify": "<prefix> <white>ஒரு நிர்வாகி உங்களிடமிருந்து <#B52121><amount> <white>எடுத்தார்.",
   "eco.take.failed": "<prefix> <#B52121><player> <white>இடமிருந்து <#B52121><amount> <white>எடுக்க முடியவில்லை (போதுமான பணம் இல்லை).",
+  "economy.max_balance": "<prefix> <white>இதனால் <#B52121><player> <white>இன் இருப்பு அதிகபட்ச வரம்பான <#B52121><max> <white>ஐ மீறும்.",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>விளையாட்டாளர்களிடமிருந்து <#FFD000><amount> <white>எடுக்கப்பட்டது.",
   "eco.set": "<prefix> <#FFD000><player> <white>இன் இருப்பு <#FFD000><amount> <white>ஆக அமைக்கப்பட்டது.",
   "eco.set.notify": "<prefix> <white>உங்கள் <#FFD000>இருப்பு <amount> <white>ஆக அமைக்கப்பட்டது.",

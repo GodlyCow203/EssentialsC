@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>หัก <#FFD000><amount> <white>จาก <#FFD000><player>",
   "eco.take.notify": "<prefix> <white>แอดมินหัก <#B52121><amount> <white>จากคุณ",
   "eco.take.failed": "<prefix> <white>ไม่สามารถหัก <#B52121><amount> <white>จาก <#B52121><player> <white>(เงินไม่พอ)",
+  "economy.max_balance": "<prefix> <white>การทำเช่นนี้จะทำให้ <#B52121><player> <white>มียอดเงินเกินสูงสุดที่ <#B52121><max><white>",
   "eco.take.everyone": "<prefix> <white>หัก <#FFD000><amount> <white>จาก <#FFD000><count> <white>ผู้เล่น",
   "eco.set": "<prefix> <white>ตั้งยอดเงินของ <#FFD000><player> <white>เป็น <#FFD000><amount>",
   "eco.set.notify": "<prefix> <#FFD000>ยอดเงิน<white>ของคุณถูกตั้งเป็น <#FFD000><amount>",

@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>You took <#FFD000><amount> <white>from <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>An admin took <#B52121><amount> <white>from you.",
   "eco.take.failed": "<prefix> <white>Could not take <#B52121><amount> <white>from <#B52121><player><white>, they don't have enough money.",
+  "economy.max_balance": "<prefix> <white>That would put <#B52121><player> <white>over the max balance of <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>You took <#FFD000><amount> <white>from <#FFD000><count> <white>players.",
   "eco.set": "<prefix> <white>You set <#FFD000><player><white>'s balance to <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Your <#FFD000>balance <white>has been set to <#FFD000><amount><white>.",

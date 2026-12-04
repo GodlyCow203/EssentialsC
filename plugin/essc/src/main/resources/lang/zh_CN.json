@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>从 <#FFD000><player> <white>扣除了 <#FFD000><amount><white>。",
   "eco.take.notify": "<prefix> <white>管理员扣除了你 <#B52121><amount><white>。",
   "eco.take.failed": "<prefix> <white>无法从 <#B52121><player> <white>扣除 <#B52121><amount> <white>(余额不足)。",
+  "economy.max_balance": "<prefix> <white>这会让 <#B52121><player> <white>超过最大余额 <#B52121><max><white>。",
   "eco.take.everyone": "<prefix> <white>从 <#FFD000><count> <white>名玩家各扣除了 <#FFD000><amount><white>。",
   "eco.set": "<prefix> <white>将 <#FFD000><player> <white>的余额设置为 <#FFD000><amount><white>。",
   "eco.set.notify": "<prefix> <white>你的<#FFD000>余额<white>已被设置为 <#FFD000><amount><white>。",

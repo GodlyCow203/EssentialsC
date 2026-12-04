@@ -28,21 +28,12 @@ public class QuickSellCommand extends Command {
                 return true;
             }
 
-            SellManager.SellResult result = plugin.getSellManager().sellInventory(player);
+            SellManager.SellResult result = plugin.getSellManager().sellInventory(player,
+                    sold -> player.sendMessage(lang.get(player, "quicksell.success.inventory", placeholders(sold))));
 
             if (!result.isSuccess()) {
                 player.sendMessage(lang.get(player, "sell.error.no-sellable-items"));
-                return true;
             }
-
-            Map<String, String> placeholders = new HashMap<>();
-            placeholders.put("amount", FormatUtil.formatNumber(result.getAmount()));
-            placeholders.put("worth", FormatUtil.formatMoney(result.getPrice(), plugin.getConfigManager().getEconomyFormat()));
-            placeholders.put("currency", result.getPrice() == 1.0 ?
-                    plugin.getConfigManager().getShopCurrencySingular() :
-                    plugin.getConfigManager().getShopCurrencyPlural());
-
-            player.sendMessage(lang.get(player, "quicksell.success.inventory", placeholders));
             return true;
         }
 
@@ -51,22 +42,24 @@ public class QuickSellCommand extends Command {
             return true;
         }
 
-        SellManager.SellResult result = plugin.getSellManager().sellHand(player);
+        //the success message is sent once the money is actually added
+        SellManager.SellResult result = plugin.getSellManager().sellHand(player,
+                sold -> player.sendMessage(lang.get(player, "quicksell.success.hand", placeholders(sold))));
 
         if (!result.isSuccess()) {
             player.sendMessage(lang.get(player, "sell.error.no-sellable-items"));
-            return true;
         }
+        return true;
+    }
 
+    private Map<String, String> placeholders(SellManager.SellResult result) {
         Map<String, String> placeholders = new HashMap<>();
         placeholders.put("amount", FormatUtil.formatNumber(result.getAmount()));
         placeholders.put("worth", FormatUtil.formatMoney(result.getPrice(), plugin.getConfigManager().getEconomyFormat()));
         placeholders.put("currency", result.getPrice() == 1.0 ?
                 plugin.getConfigManager().getShopCurrencySingular() :
                 plugin.getConfigManager().getShopCurrencyPlural());
-
-        player.sendMessage(lang.get(player, "quicksell.success.hand", placeholders));
-        return true;
+        return placeholders;
     }
 
     @Override

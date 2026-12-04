@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>कडून <#FFD000><amount> <white>घेतले.",
   "eco.take.notify": "<prefix> <white>एका अ‍ॅडमिनने तुमच्याकडून <#B52121><amount> <white>घेतले.",
   "eco.take.failed": "<prefix> <#B52121><player> <white>कडून <#B52121><amount> <white>घेता आले नाही (पुरेसे पैसे नाहीत).",
+  "economy.max_balance": "<prefix> <white>यामुळे <#B52121><player> <white>ची शिल्लक कमाल मर्यादा <#B52121><max> <white>पेक्षा जास्त होईल.",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>खेळाडूंकडून <#FFD000><amount> <white>घेतले.",
   "eco.set": "<prefix> <#FFD000><player> <white>चा बॅलन्स <#FFD000><amount> <white>वर सेट केला.",
   "eco.set.notify": "<prefix> <white>तुमचा <#FFD000>बॅलन्स <#FFD000><amount> <white>वर सेट केला.",

@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>adlı oyuncudan <#FFD000><amount> <white>alındı.",
   "eco.take.notify": "<prefix> <white>Bir yönetici sizden <#B52121><amount> <white>aldı.",
   "eco.take.failed": "<prefix> <#B52121><player> <white>adlı oyuncudan <#B52121><amount> <white>alınamadı (yetersiz bakiye).",
+  "economy.max_balance": "<prefix> <white>Bu, <#B52121><player> <white>adlı oyuncunun bakiyesini <#B52121><max> <white>olan maksimum bakiyenin üstüne çıkarır.",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <count> <white>oyuncudan alındı.",
   "eco.set": "<prefix> <#FFD000><player> <white>adlı oyuncunun bakiyesi <#FFD000><amount> <white>olarak ayarlandı.",
   "eco.set.notify": "<prefix> <#FFD000>Bakiyeniz <amount> <white>olarak ayarlandı.",

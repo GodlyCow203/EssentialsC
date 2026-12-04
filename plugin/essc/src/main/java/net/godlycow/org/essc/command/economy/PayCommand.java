@@ -58,8 +58,15 @@ public class PayCommand extends Command {
                     plugin.getEconomyManager().deposit(target.getUniqueId(), amount).thenAccept(deposited -> {
                         player.getScheduler().run(plugin, task -> {
                             if (!deposited) {
+                                //refund becuz the target couldnt take it (max-balance)
                                 plugin.getEconomyManager().deposit(player.getUniqueId(), amount);
-                                player.sendMessage(lang.get(player, "error.internal"));
+                                var eco = plugin.getEconomyManager();
+                                if (eco.getMaxBalance() != null) {
+                                    player.sendMessage(lang.get(player, "economy.max_balance",
+                                            Map.of("player", target.getName(), "max", eco.formatCompact(eco.getMaxBalance()))));
+                                } else {
+                                    player.sendMessage(lang.get(player, "error.internal"));
+                                }
                                 return;
                             }
 
@@ -72,6 +79,9 @@ public class PayCommand extends Command {
                             plugin.debug(player.getName() + " paid " + formatted + " to " + target.getName());
                         }, null);
                     });
+                } else {
+                    player.sendMessage(lang.get(player, "pay.insufficient",
+                            Map.of("amount", plugin.getEconomyManager().format(amount))));
                 }
             });
         });

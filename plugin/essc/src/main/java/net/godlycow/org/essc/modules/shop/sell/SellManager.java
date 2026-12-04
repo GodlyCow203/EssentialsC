@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class SellManager {
     private final EssentialsC plugin;
@@ -87,10 +88,6 @@ public class SellManager {
 
         double totalPrice = shopItem.getUnitSellPrice() * item.getAmount();
 
-        if (plugin.getEconomyManager() != null) {
-            plugin.getEconomyManager().deposit(player.getUniqueId(), BigDecimal.valueOf(totalPrice));
-        }
-
         return new SellResult(item.getAmount(), totalPrice, true,
                 ShopTransaction.Entry.of(shopItem, item.getAmount(), totalPrice));
     }
@@ -102,7 +99,51 @@ public class SellManager {
                 .log(ShopTransaction.of(ShopTransaction.Type.SELL, player, source, entries));
     }
 
-    public SellResult sellHand(Player player) {
+    public void payout(Player player, double total, List<ItemStack> sold, ShopTransaction.Source source,
+                       List<ShopTransaction.Entry> entries, Runnable onPaid) {
+        var eco = plugin.getEconomyManager();
+
+        if (eco == null || total <= 0) {
+            logSale(player, source, entries);
+            onPaid.run();
+
+            return;
+        }
+
+        eco.deposit(player.getUniqueId(), BigDecimal.valueOf(total)).whenComplete((deposited, error) -> {
+            boolean success = error == null && Boolean.TRUE.equals(deposited);
+
+            Runnable offline = () -> {
+                if (!success) {
+                    plugin.getLogger().warning("[Sell] " + player.getName() + " left before a failed sale could be returned");
+                }
+            };
+
+            if (player.getScheduler().run(plugin, task -> {
+                if (success) {
+                    logSale(player, source, entries);
+                    onPaid.run();
+
+                    return;
+                }
+
+                sold.forEach(stack ->  player.getInventory().addItem(stack).values()
+                        .forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left)));
+
+                if (eco.getMaxBalance() != null) {
+                    player.sendMessage(plugin.getLanguageManager().get(player, "economy.max_balance", Map.of("player", player.getName(), "max", eco.formatCompact(eco.getMaxBalance()))));
+
+                } else {
+                    player.sendMessage(plugin.getLanguageManager().get(player, "error.internal"));
+                }
+                
+            }, offline) == null) {
+                offline.run();
+            }
+        });
+    }
+
+    public SellResult sellHand(Player player, Consumer<SellResult> onPaid) {
         ItemStack hand = player.getInventory().getItemInMainHand();
         if (hand.getType().isAir()) {
             return new SellResult(0, 0, false);
@@ -110,18 +151,20 @@ public class SellManager {
 
         SellResult result = sellItem(player, hand);
         if (result.isSuccess()) {
+            ItemStack sold = hand.clone();
             player.getInventory().setItemInMainHand(null);
-            if (result.getEntry() != null) {
-                logSale(player, ShopTransaction.Source.QUICKSELL_HAND, List.of(result.getEntry()));
-            }
+            List<ShopTransaction.Entry> entries = result.getEntry() != null ? List.of(result.getEntry()) : List.of();
+            payout(player, result.getPrice(), List.of(sold), ShopTransaction.Source.QUICKSELL_HAND, entries,
+                    () -> onPaid.accept(result));
         }
         return result;
     }
 
-    public SellResult sellInventory(Player player) {
+    public SellResult sellInventory(Player player, Consumer<SellResult> onPaid) {
         double totalWorth = 0.0;
         int totalItems = 0;
         List<ShopTransaction.Entry> entries = new ArrayList<>();
+        List<ItemStack> sold = new ArrayList<>();
 
         for (int i = 0; i < 36; i++) {
             ItemStack item = player.getInventory().getItem(i);
@@ -134,16 +177,16 @@ public class SellManager {
             totalWorth += price;
             totalItems += item.getAmount();
             entries.add(ShopTransaction.Entry.of(shopItem, item.getAmount(), price));
+            sold.add(item.clone());
             player.getInventory().setItem(i, null);
         }
 
-        if (totalWorth > 0 && plugin.getEconomyManager() != null) {
-            plugin.getEconomyManager().deposit(player.getUniqueId(), BigDecimal.valueOf(totalWorth));
+        SellResult result = new SellResult(totalItems, totalWorth, totalItems > 0);
+        if (result.isSuccess()) {
+            payout(player, totalWorth, sold, ShopTransaction.Source.QUICKSELL_INVENTORY, entries,
+                    () -> onPaid.accept(result));
         }
-
-        logSale(player, ShopTransaction.Source.QUICKSELL_INVENTORY, entries);
-
-        return new SellResult(totalItems, totalWorth, totalItems > 0);
+        return result;
     }
 
     public double calculateInventoryWorth(Player player) {

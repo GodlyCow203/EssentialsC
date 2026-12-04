@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>から <#FFD000><amount> <white>を取りました。",
   "eco.take.notify": "<prefix> <white>管理者があなたから <#B52121><amount> <white>を取りました。",
   "eco.take.failed": "<prefix> <#B52121><player> <white>から <#B52121><amount> <white>を取れませんでした（資金不足）。",
+  "economy.max_balance": "<prefix> <white>これでは <#B52121><player> <white>が最大残高 <#B52121><max> <white>を超えてしまいます。",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>人のプレイヤーから <#FFD000><amount> <white>を取りました。",
   "eco.set": "<prefix> <#FFD000><player> <white>の残高を <#FFD000><amount> <white>に設定しました。",
   "eco.set.notify": "<prefix> <white>あなたの<#FFD000>残高<white>が <#FFD000><amount> <white>に設定されました。",

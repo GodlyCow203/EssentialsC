@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class EcoCommand extends Command {
 
@@ -76,7 +77,7 @@ public class EcoCommand extends Command {
         BigDecimal amount;
         try {
             amount = FormatUtil.parseAmount(args[2]).setScale(2, RoundingMode.HALF_UP);
-            if (amount.compareTo(BigDecimal.ZERO) < 0 && !action.equals("set")) {
+            if (amount.compareTo(BigDecimal.ZERO) < 0) {
                 sender.sendMessage(lang.get(sender, "error.negative_amount"));
                 return true;
             }
@@ -119,16 +120,40 @@ public class EcoCommand extends Command {
         };
     }
 
+    private CompletableFuture<Boolean> ensureAccount(OfflinePlayer target) {
+        return plugin.getEconomyManager().hasAccount(target.getUniqueId()).thenCompose(hasAccount -> {
+            if (!hasAccount) {
+                return plugin.getEconomyManager().createAccount(target.getUniqueId(), target.getName());
+            }
+            return CompletableFuture.completedFuture(true);
+        });
+    }
+
+    //the only reasons a give/set fails are an amount below the minimum or going over max-balance
+    private void sendFailed(CommandSender sender, String targetName, BigDecimal amount) {
+        var eco = plugin.getEconomyManager();
+
+        if (amount.compareTo(eco.getMinTransaction()) < 0) {
+            sender.sendMessage(lang.get(sender, "error.invalid_amount"));
+        } else if (eco.getMaxBalance() != null) {
+            sender.sendMessage(lang.get(sender, "economy.max_balance",
+                    Map.of("player", targetName, "max", eco.formatCompact(eco.getMaxBalance()))));
+        } else {
+            sender.sendMessage(lang.get(sender, "error.internal"));
+        }
+    }
+
     private void handleGive(CommandSender sender, OfflinePlayer target, BigDecimal amount) {
-        plugin.getEconomyManager().hasAccount(target.getUniqueId()).thenCompose(hasAccount -> {
-                    if (!hasAccount) {
-                        return plugin.getEconomyManager().createAccount(target.getUniqueId(), target.getName());
-                    }
-                    return CompletableFuture.completedFuture(true);
-                }).thenCompose(created -> plugin.getEconomyManager().deposit(target.getUniqueId(), amount))
+        ensureAccount(target)
+                .thenCompose(created -> plugin.getEconomyManager().deposit(target.getUniqueId(), amount))
                 .thenAccept(success -> {
                     String formatted = plugin.getEconomyManager().formatCompact(amount);
                     String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
+
+                    if (!success) {
+                        sendFailed(sender, targetName, amount);
+                        return;
+                    }
 
                     sender.sendMessage(lang.get(sender, "eco.give",
                             Map.of("amount", formatted, "player", targetName)));
@@ -161,9 +186,14 @@ public class EcoCommand extends Command {
     }
 
     private void handleSet(CommandSender sender, OfflinePlayer target, BigDecimal amount) {
-        plugin.getEconomyManager().setBalance(target.getUniqueId(), amount).thenAccept(success -> {
+        ensureAccount(target).thenCompose(created -> plugin.getEconomyManager().setBalance(target.getUniqueId(), amount)).thenAccept(success -> {
             String formatted = plugin.getEconomyManager().formatCompact(amount);
             String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
+
+            if (!success) {
+                sendFailed(sender, targetName, amount);
+                return;
+            }
 
             sender.sendMessage(lang.get(sender, "eco.set",
                     Map.of("amount", formatted, "player", targetName)));
@@ -178,9 +208,14 @@ public class EcoCommand extends Command {
 
     private void handleReset(CommandSender sender, OfflinePlayer target) {
         BigDecimal starting = plugin.getEconomyManager().getStartingBalance();
-        plugin.getEconomyManager().setBalance(target.getUniqueId(), starting).thenAccept(success -> {
+        ensureAccount(target).thenCompose(created -> plugin.getEconomyManager().setBalance(target.getUniqueId(), starting)).thenAccept(success -> {
             String formatted = plugin.getEconomyManager().formatCompact(starting);
             String targetName = target.getName() != null ? target.getName() : target.getUniqueId().toString();
+
+            if (!success) {
+                sendFailed(sender, targetName, starting);
+                return;
+            }
 
             sender.sendMessage(lang.get(sender, "eco.reset",
                     Map.of("player", targetName, "balance", formatted)));
@@ -201,15 +236,26 @@ public class EcoCommand extends Command {
         String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
 
+        AtomicInteger successCount = new AtomicInteger();
+
         for (Player target : players) {
-            futures.add(plugin.getEconomyManager().deposit(target.getUniqueId(), amount));
-            target.sendMessage(lang.get(target, "eco.give.notify", Map.of("amount", formatted)));
+            futures.add(plugin.getEconomyManager().deposit(target.getUniqueId(), amount).thenApply(success -> {
+                if (success) {
+                    successCount.incrementAndGet();
+                    target.sendMessage(lang.get(target, "eco.give.notify", Map.of("amount", formatted)));
+                }
+                return success;
+            }));
         }
 
         CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenRun(() -> {
+            if (successCount.get() == 0) {
+                sendFailed(sender, "everyone", amount);
+                return;
+            }
             sender.sendMessage(lang.get(sender, "eco.give.everyone",
-                    Map.of("amount", formatted, "count", String.valueOf(players.size()))));
-            plugin.debug(sender.getName() + " gave " + formatted + " to everyone (" + players.size() + " players)");
+                    Map.of("amount", formatted, "count", String.valueOf(successCount.get()))));
+            plugin.debug(sender.getName() + " gave " + formatted + " to everyone (" + successCount.get() + "/" + players.size() + " players)");
         });
     }
 
@@ -222,13 +268,13 @@ public class EcoCommand extends Command {
 
         String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
-        int[] successCount = {0};
+        AtomicInteger successCount = new AtomicInteger();
 
         for (Player target : players) {
             CompletableFuture<Boolean> future = plugin.getEconomyManager().withdraw(target.getUniqueId(), amount)
                     .thenApply(success -> {
                         if (success) {
-                            successCount[0]++;
+                            successCount.incrementAndGet();
                             target.sendMessage(lang.get(target, "eco.take.notify", Map.of("amount", formatted)));
                         }
                         return success;
@@ -238,8 +284,8 @@ public class EcoCommand extends Command {
 
         CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenRun(() -> {
             sender.sendMessage(lang.get(sender, "eco.take.everyone",
-                    Map.of("amount", formatted, "count", String.valueOf(successCount[0]))));
-            plugin.debug(sender.getName() + " took " + formatted + " from everyone (success: " + successCount[0] + ")");
+                    Map.of("amount", formatted, "count", String.valueOf(successCount.get()))));
+            plugin.debug(sender.getName() + " took " + formatted + " from everyone (success: " + successCount.get() + ")");
         });
     }
 
@@ -253,14 +299,25 @@ public class EcoCommand extends Command {
         String formatted = plugin.getEconomyManager().formatCompact(amount);
         List<CompletableFuture<Boolean>> futures = new ArrayList<>();
 
+        java.util.concurrent.atomic.AtomicInteger successCount = new java.util.concurrent.atomic.AtomicInteger();
+
         for (Player target : players) {
-            futures.add(plugin.getEconomyManager().setBalance(target.getUniqueId(), amount));
-            target.sendMessage(lang.get(target, "eco.set.notify", Map.of("amount", formatted)));
+            futures.add(plugin.getEconomyManager().setBalance(target.getUniqueId(), amount).thenApply(success -> {
+                if (success) {
+                    successCount.incrementAndGet();
+                    target.sendMessage(lang.get(target, "eco.set.notify", Map.of("amount", formatted)));
+                }
+                return success;
+            }));
         }
 
         CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).thenRun(() -> {
+            if (successCount.get() == 0) {
+                sendFailed(sender, "everyone", amount);
+                return;
+            }
             sender.sendMessage(lang.get(sender, "eco.set.everyone",
-                    Map.of("amount", formatted, "count", String.valueOf(players.size()))));
+                    Map.of("amount", formatted, "count", String.valueOf(successCount.get()))));
             plugin.debug(sender.getName() + " set everyone's balance to " + formatted + " (" + players.size() + " players)");
         });
     }

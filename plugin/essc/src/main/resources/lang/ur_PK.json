@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>سے <#FFD000><amount> <white>لیے گئے۔",
   "eco.take.notify": "<prefix> <white>ایک ایڈمن نے آپ سے <#B52121><amount> <white>لیے۔",
   "eco.take.failed": "<prefix> <#B52121><player> <white>سے <#B52121><amount> <white>نہیں لیے جا سکے (ناکافی فنڈز)۔",
+  "economy.max_balance": "<prefix> <white>اس سے <#B52121><player> <white>کا بیلنس زیادہ سے زیادہ حد <#B52121><max> <white>سے بڑھ جائے گا۔",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <count> <white>کھلاڑیوں سے لیے گئے۔",
   "eco.set": "<prefix> <#FFD000><player> <white>کا بیلنس <#FFD000><amount> <white>پر سیٹ کر دیا گیا۔",
   "eco.set.notify": "<prefix> <white>آپ کا <#FFD000>بیلنس <#FFD000><amount> <white>پر سیٹ کر دیا گیا۔",

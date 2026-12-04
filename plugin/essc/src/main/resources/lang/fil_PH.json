@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Kinuha ang <#FFD000><amount> <white>mula kay <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Isang admin ang kumuha ng <#B52121><amount> <white>mula sa iyo.",
   "eco.take.failed": "<prefix> <white>Hindi makakuha ng <#B52121><amount> <white>mula kay <#B52121><player> <white>(hindi sapat na pondo).",
+  "economy.max_balance": "<prefix> <white>Lalampas si <#B52121><player> <white>sa maximum na balanse na <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Kinuha ang <#FFD000><amount> <white>mula sa <#FFD000><count> <white>na mga manlalaro.",
   "eco.set": "<prefix> <white>Na-set ang balanse ni <#FFD000><player> <white>sa <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Ang iyong <#FFD000>balanse <white>ay na-set sa <#FFD000><amount><white>.",

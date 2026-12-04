@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Retirou <#FFD000><amount> <white>de <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Um admin retirou <#B52121><amount> <white>de você.",
   "eco.take.failed": "<prefix> <white>Não foi possível retirar <#B52121><amount> <white>de <#B52121><player> <white>(fundos insuficientes).",
+  "economy.max_balance": "<prefix> <white>Isso deixaria <#B52121><player> <white>acima do saldo máximo de <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Retirou <#FFD000><amount> <white>de <#FFD000><count> <white>jogadores.",
   "eco.set": "<prefix> <white>Saldo de <#FFD000><player> <white>definido para <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Seu <#FFD000>saldo <white>foi definido para <#FFD000><amount><white>.",

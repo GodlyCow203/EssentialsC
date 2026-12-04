@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><amount> <white>pris à <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Un administrateur vous a pris <#B52121><amount><white>.",
   "eco.take.failed": "<prefix> <white>Impossible de prendre <#B52121><amount> <white>à <#B52121><player> <white>(fonds insuffisants).",
+  "economy.max_balance": "<prefix> <white>Cela ferait dépasser à <#B52121><player> <white>le solde maximum de <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <white>pris à <#FFD000><count> <white>joueurs.",
   "eco.set": "<prefix> <white>Solde de <#FFD000><player> <white>défini sur <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Votre <#FFD000>solde <white>a été défini sur <#FFD000><amount><white>.",

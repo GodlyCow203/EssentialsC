@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Tog <#FFD000><amount> <white>från <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>En admin tog <#B52121><amount> <white>från dig.",
   "eco.take.failed": "<prefix> <white>Kunde inte ta <#B52121><amount> <white>från <#B52121><player> <white>(otillräckliga medel).",
+  "economy.max_balance": "<prefix> <white>Det skulle ge <#B52121><player> <white>mer än maxsaldot på <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Tog <#FFD000><amount> <white>från <#FFD000><count> <white>spelare.",
   "eco.set": "<prefix> <white>Satte <#FFD000><player><white>s balans till <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Din <#FFD000>balans <white>sattes till <#FFD000><amount><white>.",

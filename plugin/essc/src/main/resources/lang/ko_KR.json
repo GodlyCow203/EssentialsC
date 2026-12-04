@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player><white>님으로부터 <#FFD000><amount><white>을(를) 가져갔습니다.",
   "eco.take.notify": "<prefix> <white>관리자가 당신으로부터 <#B52121><amount><white>을(를) 가져갔습니다.",
   "eco.take.failed": "<prefix> <#B52121><player><white>님으로부터 <#B52121><amount><white>을(를) 가져올 수 없습니다 (자금 부족).",
+  "economy.max_balance": "<prefix> <white>그러면 <#B52121><player><white>님이 최대 잔액 <#B52121><max><white>을(를) 넘게 됩니다.",
   "eco.take.everyone": "<prefix> <#FFD000><count><white>명의 플레이어로부터 <#FFD000><amount><white>을(를) 가져갔습니다.",
   "eco.set": "<prefix> <#FFD000><player><white>님의 잔액을 <#FFD000><amount><white>로 설정했습니다.",
   "eco.set.notify": "<prefix> <white>당신의 <#FFD000>잔액<white>이 <#FFD000><amount><white>로 설정되었습니다.",

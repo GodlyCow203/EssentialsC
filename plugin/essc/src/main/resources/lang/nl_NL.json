@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><amount> <white>afgenomen van <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Een beheerder heeft <#B52121><amount> <white>van je afgenomen.",
   "eco.take.failed": "<prefix> <white>Kon <#B52121><amount> <white>niet afnemen van <#B52121><player> <white>(onvoldoende fondsen).",
+  "economy.max_balance": "<prefix> <white>Daarmee zou <#B52121><player> <white>boven het maximale saldo van <#B52121><max> <white>komen.",
   "eco.take.everyone": "<prefix> <#FFD000><amount> <white>afgenomen van <#FFD000><count> <white>spelers.",
   "eco.set": "<prefix> <white>Saldo van <#FFD000><player> <white>ingesteld op <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Je <#FFD000>saldo <white>is ingesteld op <#FFD000><amount><white>.",

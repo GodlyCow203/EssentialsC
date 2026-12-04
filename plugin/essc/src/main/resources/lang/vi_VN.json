@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Đã lấy <#FFD000><amount> <white>từ <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Quản trị viên đã lấy <#B52121><amount> <white>từ bạn.",
   "eco.take.failed": "<prefix> <white>Không thể lấy <#B52121><amount> <white>từ <#B52121><player> <white>(không đủ tiền).",
+  "economy.max_balance": "<prefix> <white>Như vậy <#B52121><player> <white>sẽ vượt quá số dư tối đa <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Đã lấy <#FFD000><amount> <white>từ <#FFD000><count> <white>người chơi.",
   "eco.set": "<prefix> <white>Đã đặt số dư của <#FFD000><player> <white>thành <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <#FFD000>Số dư <white>của bạn đã được đặt thành <#FFD000><amount><white>.",

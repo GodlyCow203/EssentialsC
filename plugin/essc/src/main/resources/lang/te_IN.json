@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>నుండి <#FFD000><amount> <white>తీసుకోబడింది.",
   "eco.take.notify": "<prefix> <white>అడ్మిన్ మీ నుండి <#B52121><amount> <white>తీసుకున్నారు.",
   "eco.take.failed": "<prefix> <#B52121><player> <white>నుండి <#B52121><amount> <white>తీసుకోలేకపోయాము (తగినంత నిధులు లేవు).",
+  "economy.max_balance": "<prefix> <white>దీనివల్ల <#B52121><player> <white>బ్యాలెన్స్ గరిష్ఠ పరిమితి <#B52121><max> <white>ను మించిపోతుంది.",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>ఆటగాళ్ల నుండి <#FFD000><amount> <white>తీసుకోబడింది.",
   "eco.set": "<prefix> <#FFD000><player> <white>యొక్క బ్యాలెన్స్‌ను <#FFD000><amount><white>గా సెట్ చేశారు.",
   "eco.set.notify": "<prefix> <white>మీ <#FFD000>బ్యాలెన్స్ <amount><white>గా సెట్ చేయబడింది.",

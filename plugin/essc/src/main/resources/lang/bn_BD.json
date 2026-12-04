@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <#FFD000><player> <white>এর কাছ থেকে <#FFD000><amount> <white>নেওয়া হয়েছে।",
   "eco.take.notify": "<prefix> <white>একজন অ্যাডমিন আপনার কাছ থেকে <#B52121><amount> <white>নিয়েছেন।",
   "eco.take.failed": "<prefix> <#B52121><player> <white>এর কাছ থেকে <#B52121><amount> <white>নিতে পারিনি (অপর্যাপ্ত তহবিল)।",
+  "economy.max_balance": "<prefix> <white>এতে <#B52121><player> <white>এর ব্যালেন্স সর্বোচ্চ সীমা <#B52121><max> <white>ছাড়িয়ে যাবে।",
   "eco.take.everyone": "<prefix> <#FFD000><count> <white>জন খেলোয়াড়ের কাছ থেকে <#FFD000><amount> <white>নেওয়া হয়েছে।",
   "eco.set": "<prefix> <#FFD000><player> <white>এর ব্যালেন্স <#FFD000><amount> <white>এ সেট করা হয়েছে।",
   "eco.set.notify": "<prefix> <white>আপনার <#FFD000>ব্যালেন্স <amount> <white>এ সেট করা হয়েছে।",

@@ -109,6 +109,7 @@
   "eco.take": "<prefix> <white>Zabrano <#FFD000><amount> <white>od <#FFD000><player><white>.",
   "eco.take.notify": "<prefix> <white>Admin zabrał od ciebie <#B52121><amount><white>.",
   "eco.take.failed": "<prefix> <white>Nie udało się zabrać <#B52121><amount> <white>od <#B52121><player> <white>(niewystarczające środki).",
+  "economy.max_balance": "<prefix> <white>To przekroczyłoby maksymalne saldo <#B52121><player> <white>wynoszące <#B52121><max><white>.",
   "eco.take.everyone": "<prefix> <white>Zabrano <#FFD000><amount> <white>od <#FFD000><count> <white>graczy.",
   "eco.set": "<prefix> <white>Balans gracza <#FFD000><player> <white>ustawiony na <#FFD000><amount><white>.",
   "eco.set.notify": "<prefix> <white>Twój <#FFD000>balans <white>został ustawiony na <#FFD000><amount><white>.",
