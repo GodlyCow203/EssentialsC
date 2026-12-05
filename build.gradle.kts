@@ -36,6 +36,8 @@ allprojects {
 
     tasks.named<ProcessResources>("processResources") {
         filteringCharset = "UTF-8"
+        // without this gradle reuses the old plugin.yml after a version bump
+        inputs.property("version", project.version.toString())
         filesMatching("plugin.yml") {
             expand("project" to mapOf("version" to project.version))
         }
