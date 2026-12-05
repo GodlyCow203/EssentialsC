@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>उपयोग: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>अब आप <#FFD000>अदृश्य <white>हैं!",
   "vanish.disabled": "<prefix> <white>अब आप <#B52121>अदृश्य <white>नहीं हैं!",
+  "vanish.actionbar": "<#FFD000>आप अदृश्य हैं",
+  "vanish.join_reminder": "<prefix> <white>आप <#FFD000>अदृश्य <white>होकर जुड़े हैं। खुद को दिखाने के लिए <#FFD000>/vanish <white>इस्तेमाल करें।",
   "command.usage.vanish": "<prefix> <white>उपयोग: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>को कहने के लिए मजबूर किया: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>को चलाने के लिए मजबूर किया: <#FFD000><command>",

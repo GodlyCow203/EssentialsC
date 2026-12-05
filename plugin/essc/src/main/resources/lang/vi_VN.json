@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Cách dùng: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Bạn đã <#FFD000>ẩn<white>!",
   "vanish.disabled": "<prefix> <white>Bạn <#B52121>không còn ẩn<white>!",
+  "vanish.actionbar": "<#FFD000>Bạn đang tàng hình",
+  "vanish.join_reminder": "<prefix> <white>Bạn đã vào trong trạng thái <#FFD000>tàng hình<white>. Dùng <#FFD000>/vanish <white>để hiện lại.",
   "command.usage.vanish": "<prefix> <white>Cách dùng: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>Buộc <#FFD000><player> <white>nói: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>Buộc <#FFD000><player> <white>chạy: <#FFD000><command>",

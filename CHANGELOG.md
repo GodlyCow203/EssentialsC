@@ -8,12 +8,15 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 
 ## [Unreleased]
 
+## [4.3.7] - 2026-12-05
+
 ### Added
 
 - Amount shortcuts like `1k`, `1.5m`, `2b`, `1t` and `1q` in `/pay`, `/eco`, `/ah sell` and `/warpadmin` cost
 - Best-effort [Arclight](https://github.com/IzzelAliz/Arclight) support: teleports, RTP and vanish fall back to what Arclight supports instead of throwing errors
 - `strict-match` shop option so the item name and lore have to match too
 - `esscmysql.status` permission for `/mysql status` (MySQL expansion)
+- A "You are vanished" reminder in the action bar while vanished (`vanish.actionbar-reminder`), and a message when you join already vanished
 
 ### Changed
 
@@ -31,6 +34,7 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 - MySQL expansion: economy sync only sends the change, so servers don't overwrite each other
 - MySQL expansion: normal players can use the read-only commands, database info is admin only
 - Updated mysql-connector-j to 9.7.0
+- `/sell`, `/quicksell` and `/quicksell inventory` only say the items were sold once the money is actually added
 
 ### Removed
 
@@ -57,6 +61,20 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 - The shop full inventory check, max stack, currency, click hints, balance button and page indicator
 - Collecting items to the cursor in the sell GUI
 - MySQL expansion losing money, breaking on reload and showing a fake "could not connect" on startup
+- The tab list making every name plain white and taking players out of other plugins' teams when `luckperms.tab-formatting` is off
+- The tab name from another plugin not coming back after the AFK tag or nickname goes away
+- The tab AFK tag ignoring `afk.tab-placeholder-enabled`
+- AFK not working after `/essc reload`
+- Kit cooldowns being skippable while `/essc reload` is running
+- The auction house being empty for a moment during `/essc reload`
+- Warp `cancel-on-movement` not applying on reload, and moving during a warp warmup not showing the cancel message
+- `/essc reload` not reloading GUI templates when the shop and auction house are off
+- `/sell`, `/quicksell` and `/quicksell inventory` taking your items when the money couldn't be added because of `max-balance`
+- `/eco give`, `set` and `reset` saying it worked when it didn't, and `/eco set` accepting negative amounts
+- `/eco give *` and `/eco set *` notifying players that didn't get anything
+- `/pay` to someone at the max balance showing an internal error, and failing silently when the money couldn't be taken
+- TPA particles continuing after a cancelled teleport and doubling on the next one
+- TPA warmups being cancelled by damage that another plugin (or AFK protection) blocked
 
 ### Security
 
@@ -1883,6 +1901,7 @@ This update contains **A LOT** (and I mean, **A LOT**) of improvements - too man
 - First release, separate builds for 1.20.x and 1.21.x, works with Bukkit/Spigot/Paper
 
 [Unreleased]: https://github.com/GodlyCow203/EssentialsC/commits/main
+[4.3.7]: https://modrinth.com/plugin/essentialsc/version/4.3.7
 [4.3.6]: https://modrinth.com/plugin/essentialsc/version/VW2qp3e9
 [4.3.5]: https://modrinth.com/plugin/essentialsc/version/QmKxfMyn
 [4.3.4]: https://modrinth.com/plugin/essentialsc/version/RdyUy02p

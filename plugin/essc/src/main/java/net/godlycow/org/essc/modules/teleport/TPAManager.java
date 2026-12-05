@@ -10,6 +10,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -310,7 +311,8 @@ public class TPAManager implements Listener {
         if (useParticles) {
             particleTask = teleporter.getScheduler().runAtFixedRate(plugin, task -> {
                 if (!teleporter.isOnline() || !teleporting.contains(teleporter.getUniqueId())) {
-                    warmupTasks.remove(teleporter.getUniqueId());
+                    particleTasks.remove(teleporter.getUniqueId(), task);
+                    task.cancel();
                     return;
                 }
                 teleporter.getWorld().spawnParticle(Particle.PORTAL, teleporter.getLocation().add(0, 1, 0), 10);
@@ -368,6 +370,10 @@ public class TPAManager implements Listener {
         teleporting.remove(player.getUniqueId());
         ScheduledTask task = warmupTasks.remove(player.getUniqueId());
         if (task != null) task.cancel();
+        ScheduledTask particleTask = particleTasks.remove(player.getUniqueId());
+        if (particleTask != null){
+            particleTask.cancel();
+        }
 
         String msgKey = switch (reason) {
             case "move" -> "tpa.teleport.cancelled.move";
@@ -406,7 +412,7 @@ public class TPAManager implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
         if (!teleporting.contains(player.getUniqueId())) return;

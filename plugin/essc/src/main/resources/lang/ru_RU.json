@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Использование: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Вы теперь <#FFD000>невидимы<white>!",
   "vanish.disabled": "<prefix> <white>Вы больше не <#B52121>невидимы<white>!",
+  "vanish.actionbar": "<#FFD000>Вы невидимы",
+  "vanish.join_reminder": "<prefix> <white>Вы зашли <#FFD000>невидимым<white>. Используйте <#FFD000>/vanish<white>, чтобы стать видимым.",
   "command.usage.vanish": "<prefix> <white>Использование: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>Заставили <#FFD000><player> <white>сказать: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>Заставили <#FFD000><player> <white>выполнить: <#FFD000><command>",

@@ -321,6 +321,10 @@ public class EssConfig {
         return config.getBoolean("vanish.disable-collisions", true);
     }
 
+    public boolean isVanishActionbarReminder() {
+        return config.getBoolean("vanish.actionbar-reminder", true);
+    }
+
     public boolean isVanishHideFromServerList() {
         return config.getBoolean("vanish.hide-from-server-list", true);
     }

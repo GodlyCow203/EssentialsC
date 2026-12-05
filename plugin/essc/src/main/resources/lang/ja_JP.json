@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>使い方: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <#FFD000>バニッシュモード<white>有効になりました！",
   "vanish.disabled": "<prefix> <#B52121>バニッシュモード<white>が無効になりました！",
+  "vanish.actionbar": "<#FFD000>透明化中です",
+  "vanish.join_reminder": "<prefix> <white><#FFD000>透明化<white>した状態で参加しました。<#FFD000>/vanish <white>で姿を表示できます。",
   "command.usage.vanish": "<prefix> <white>使い方: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>に発言させました: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>に実行させました: <#FFD000><command>",

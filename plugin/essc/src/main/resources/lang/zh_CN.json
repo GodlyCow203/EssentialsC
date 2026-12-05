@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>用法: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>你现在已<#FFD000>隐身<white>！",
   "vanish.disabled": "<prefix> <white>你不再<#B52121>隐身<white>！",
+  "vanish.actionbar": "<#FFD000>你正处于隐身状态",
+  "vanish.join_reminder": "<prefix> <white>你以<#FFD000>隐身<white>状态加入了服务器。使用 <#FFD000>/vanish <white>来显示自己。",
   "command.usage.vanish": "<prefix> <white>用法: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>强制 <#FFD000><player> <white>说: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>强制 <#FFD000><player> <white>执行: <#FFD000><command>",

@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>استعمال: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>آپ اب <#FFD000>غائب <white>ہیں!",
   "vanish.disabled": "<prefix> <white>آپ اب <#B52121>غائب <white>نہیں ہیں!",
+  "vanish.actionbar": "<#FFD000>آپ غائب ہیں",
+  "vanish.join_reminder": "<prefix> <white>آپ <#FFD000>غائب <white>حالت میں شامل ہوئے ہیں۔ خود کو ظاہر کرنے کے لیے <#FFD000>/vanish <white>استعمال کریں۔",
   "command.usage.vanish": "<prefix> <white>استعمال: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>کو یہ کہنے پر مجبور کیا: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>کو یہ چلانے پر مجبور کیا: <#FFD000><command>",

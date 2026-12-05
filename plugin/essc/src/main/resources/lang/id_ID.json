@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Penggunaan: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Anda sekarang dalam <#FFD000>vanish<white>!",
   "vanish.disabled": "<prefix> <white>Anda tidak lagi dalam <#B52121>vanish<white>!",
+  "vanish.actionbar": "<#FFD000>Kamu sedang menghilang",
+  "vanish.join_reminder": "<prefix> <white>Kamu masuk dalam keadaan <#FFD000>menghilang<white>. Gunakan <#FFD000>/vanish <white>untuk menampakkan diri.",
   "command.usage.vanish": "<prefix> <white>Penggunaan: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>Memaksa <#FFD000><player> <white>untuk mengatakan: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>Memaksa <#FFD000><player> <white>untuk menjalankan: <#FFD000><command>",

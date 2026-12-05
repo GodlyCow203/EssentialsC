@@ -710,6 +710,10 @@ vanish:
   # Hides vanished players from the external server list player count
   hide-from-server-list: true
 
+  # Show a "you are vanished" reminder in the action bar while vanished,
+  # so you don't forget you're still vanished.
+  actionbar-reminder: true
+
 
 # Nicknames
 #

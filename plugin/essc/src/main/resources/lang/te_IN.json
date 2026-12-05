@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>వినియోగం: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>మీరు ఇప్పుడు <#FFD000>అదృశ్యమైనారు<white>!",
   "vanish.disabled": "<prefix> <white>మీరు ఇకపై <#B52121>అదృశ్యమైనారు <white>కాదు!",
+  "vanish.actionbar": "<#FFD000>మీరు అదృశ్యంగా ఉన్నారు",
+  "vanish.join_reminder": "<prefix> <white>మీరు <#FFD000>అదృశ్యంగా <white>చేరారు. మిమ్మల్ని చూపించుకోవడానికి <#FFD000>/vanish <white>ఉపయోగించండి.",
   "command.usage.vanish": "<prefix> <white>వినియోగం: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>ను చెప్పడానికి బలవంతం చేయబడింది: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>ను రన్ చేయడానికి బలవంతం చేయబడింది: <#FFD000><command>",

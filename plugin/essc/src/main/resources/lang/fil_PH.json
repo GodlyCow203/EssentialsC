@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Paggamit: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <#FFD000>Nawala <white>ka na!",
   "vanish.disabled": "<prefix> <white>Hindi ka na <#B52121>nawawala<white>!",
+  "vanish.actionbar": "<#FFD000>Naka-vanish ka",
+  "vanish.join_reminder": "<prefix> <white>Sumali ka nang <#FFD000>naka-vanish<white>. Gamitin ang <#FFD000>/vanish <white>para lumitaw.",
   "command.usage.vanish": "<prefix> <white>Paggamit: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>Pinausap si <#FFD000><player> <white>na sabihin: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>Pinausap si <#FFD000><player> <white>na patakbuhin: <#FFD000><command>",

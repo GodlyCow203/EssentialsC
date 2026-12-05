@@ -22,12 +22,14 @@ public class VanishManager implements Listener {
     private boolean giveNightVision;
     private boolean preventMobTarget;
     private boolean disableCollisions;
+    private boolean actionbarReminder;
 
     public VanishManager(EssentialsC plugin) {
         this.plugin = plugin;
         this.vanishedPlayers = Collections.newSetFromMap(new ConcurrentHashMap<>());
         loadConfig();
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        reminderTask();
         plugin.debug("Vanish Manager initialized");
     }
 
@@ -36,6 +38,27 @@ public class VanishManager implements Listener {
         this.giveNightVision = plugin.getConfigManager().isVanishNightVision();
         this.preventMobTarget = plugin.getConfigManager().isVanishPreventMobTarget();
         this.disableCollisions = plugin.getConfigManager().isVanishDisableCollisions();
+        this.actionbarReminder = plugin.getConfigManager().isVanishActionbarReminder();
+    }
+
+    //action bar fades after a few secs so resend it every 2s
+    private void reminderTask() {
+        plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin, task -> {
+            if (!actionbarReminder){
+                return;
+            }
+
+            for (UUID uuid : vanishedPlayers) {
+                Player player = plugin.getServer().getPlayer(uuid);
+
+                if (player == null){
+                    continue;
+                }
+
+                player.getScheduler().run(plugin, t ->
+                        player.sendActionBar(plugin.getLanguageManager().get(player, "vanish.actionbar")), null);
+            }
+        }, 40L, 40L);
     }
 
     public void vanish(Player player) {
@@ -143,7 +166,10 @@ public class VanishManager implements Listener {
 
         if (vanishedPlayers.contains(joining.getUniqueId())) {
             joining.setMetadata("vanished", new FixedMetadataValue(plugin, true));
-            joining.getScheduler().runDelayed(plugin, task -> vanish(joining), null, 2L);
+            joining.getScheduler().runDelayed(plugin, task -> {
+                vanish(joining);
+                joining.sendMessage(plugin.getLanguageManager().get(joining, "vanish.join_reminder"));
+            }, null, 2L);
         }
 
         for (UUID vanishedId : vanishedPlayers) {

@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>사용법: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>이제 <#FFD000>투명 상태<white>입니다!",
   "vanish.disabled": "<prefix> <white>더 이상 <#B52121>투명 상태<white>가 아닙니다!",
+  "vanish.actionbar": "<#FFD000>투명 상태입니다",
+  "vanish.join_reminder": "<prefix> <white><#FFD000>투명 <white>상태로 접속했습니다. <#FFD000>/vanish<white>로 다시 보이게 할 수 있습니다.",
   "command.usage.vanish": "<prefix> <white>사용법: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player><white>에게 말하도록 강제했습니다: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player><white>에게 명령어를 실행하도록 강제했습니다: <#FFD000><command>",

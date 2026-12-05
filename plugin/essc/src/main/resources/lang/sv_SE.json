@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Användning: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Du är nu <#FFD000>osynlig<white>!",
   "vanish.disabled": "<prefix> <white>Du är inte längre <#B52121>osynlig<white>!",
+  "vanish.actionbar": "<#FFD000>Du är osynlig",
+  "vanish.join_reminder": "<prefix> <white>Du anslöt <#FFD000>osynlig<white>. Använd <#FFD000>/vanish <white>för att visa dig.",
   "command.usage.vanish": "<prefix> <white>Användning: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>Tvingade <#FFD000><player> <white>att säga: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>Tvingade <#FFD000><player> <white>att köra: <#FFD000><command>",

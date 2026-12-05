@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>การใช้งาน: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>คุณ<#FFD000>หายตัว<white>แล้ว!",
   "vanish.disabled": "<prefix> <white>คุณไม่<#B52121>หายตัว<white>แล้ว!",
+  "vanish.actionbar": "<#FFD000>คุณกำลังล่องหน",
+  "vanish.join_reminder": "<prefix> <white>คุณเข้ามาในสถานะ<#FFD000>ล่องหน<white> ใช้ <#FFD000>/vanish <white>เพื่อแสดงตัว",
   "command.usage.vanish": "<prefix> <white>การใช้งาน: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>บังคับให้ <#FFD000><player> <white>พูด: <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>บังคับให้ <#FFD000><player> <white>รันคำสั่ง: <#FFD000><command>",

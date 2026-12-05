@@ -700,6 +700,8 @@
   "command.usage.pweather": "<prefix> <white>Benotzung: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Du bass elo <#FFD000>onsiichtbar<white>!",
   "vanish.disabled": "<prefix> <white>Du bass <#B52121>net méi onsiichtbar<white>!",
+  "vanish.actionbar": "<#FFD000>Du bass onsichtbar",
+  "vanish.join_reminder": "<prefix> <white>Du bass <#FFD000>onsichtbar <white>bäigetrueden. Benotz <#FFD000>/vanish<white>, fir dech ze weisen.",
   "command.usage.vanish": "<prefix> <white>Benotzung: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>gezwongen ze soen: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>gezwongen auszeféieren: <#FFD000><command>",

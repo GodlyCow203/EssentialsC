@@ -713,6 +713,8 @@
   "command.usage.pweather": "<prefix> <white>Kullanım: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <white>Artık <#FFD000>görünmezsin<white>!",
   "vanish.disabled": "<prefix> <white>Artık <#B52121>görünmez <white>değilsin!",
+  "vanish.actionbar": "<#FFD000>Görünmezsin",
+  "vanish.join_reminder": "<prefix> <white><#FFD000>Görünmez <white>olarak katıldın. Kendini göstermek için <#FFD000>/vanish <white>kullan.",
   "command.usage.vanish": "<prefix> <white>Kullanım: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <#FFD000><player> <white>şunu söylemeye zorlandı: <#FFD000><command>",
   "sudo.success.command": "<prefix> <#FFD000><player> <white>şunu çalıştırmaya zorlandı: <#FFD000><command>",

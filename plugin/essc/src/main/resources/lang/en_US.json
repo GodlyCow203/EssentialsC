@@ -679,6 +679,8 @@
   "command.usage.pweather": "<prefix> <white>Usage: <#FFD000>/pweather <white>[clear|rain|storm|reset]",
   "vanish.enabled": "<prefix> <#FFD000>Vanish <white>enabled",
   "vanish.disabled": "<prefix> <#B52121>Vanish <white>disabled",
+  "vanish.actionbar": "<#FFD000>You are vanished",
+  "vanish.join_reminder": "<prefix> <white>You joined <#FFD000>vanished<white>. Use <#FFD000>/vanish <white>to show yourself.",
   "command.usage.vanish": "<prefix> <white>Usage: <#FFD000>/vanish",
   "sudo.success.chat": "<prefix> <white>You forced <#FFD000><player> <white>to say <#FFD000><command>",
   "sudo.success.command": "<prefix> <white>You forced <#FFD000><player> <white>to run <#FFD000><command>",
