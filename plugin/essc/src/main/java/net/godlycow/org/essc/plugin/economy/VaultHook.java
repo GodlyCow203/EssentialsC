@@ -229,6 +229,7 @@ public class VaultHook {
 
         @Override
         public boolean has(OfflinePlayer player, double amount) {
+            if (Double.isNaN(amount)) return false;
             return getBalanceSync(player.getUniqueId()).compareTo(BigDecimal.valueOf(amount)) >= 0;
         }
 
@@ -247,8 +248,26 @@ public class VaultHook {
             return withdrawPlayer(lookup(playerName), amount);
         }
 
+        //other plugins pass whatever they get, a negative withdraw would add money
+        private EconomyResponse rejectAmount(OfflinePlayer player,  double amount, String action) {
+            if (Double.isNaN(amount) || Double.isInfinite(amount) || amount < 0) {
+                return new EconomyResponse(0, getBalance(player), EconomyResponse.ResponseType.FAILURE,
+                        "Cannot " + action + " negative or invalid amounts");
+            }
+
+            if (amount == 0) {
+                return new EconomyResponse(0, getBalance(player), EconomyResponse.ResponseType.SUCCESS, null);
+            }
+            return null;
+        }
+
         @Override
         public EconomyResponse withdrawPlayer(OfflinePlayer player, double amount) {
+            EconomyResponse rejected = rejectAmount(player, amount, "withdraw");
+            if (rejected != null) {
+                return rejected;
+            }
+
             BigDecimal amt = BigDecimal.valueOf(amount);
             boolean success = withdrawSync(player.getUniqueId(), amt);
             double newBal = getBalanceSync(player.getUniqueId()).doubleValue();
@@ -277,6 +296,11 @@ public class VaultHook {
 
         @Override
         public EconomyResponse depositPlayer(OfflinePlayer player, double amount) {
+            EconomyResponse rejected = rejectAmount(player, amount, "deposit");
+            if (rejected != null) {
+                return rejected;
+            }
+
             BigDecimal amt = BigDecimal.valueOf(amount);
             boolean success = depositSync(player.getUniqueId(), amt);
             double newBal = getBalanceSync(player.getUniqueId()).doubleValue();

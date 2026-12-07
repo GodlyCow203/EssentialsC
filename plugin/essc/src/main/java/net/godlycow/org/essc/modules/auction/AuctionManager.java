@@ -129,7 +129,7 @@ public class AuctionManager implements Listener {
 
         storage.loadExpiredItems(uuid).thenAccept(items -> {
             if (!items.isEmpty()) {
-                expiredItems.put(uuid, new ArrayList<>(items));
+                expiredItems.put(uuid, Collections.synchronizedList(new ArrayList<>(items)));
                 player.sendMessage(plugin.getLanguageManager().get(player,
                         "ah.expired_waiting", Map.of("count", String.valueOf(items.size()))));
             }
@@ -257,7 +257,7 @@ public class AuctionManager implements Listener {
                     if (dbSuccess) {
                         activeAuctions.remove(auction.getId());
                         economy.unlockAuction(auction.getId());
-                        economy.deliverItem(buyer, auction.getItem());
+                        deliverPurchased(buyer, auction.getItem());
                         notifySeller(auction, buyer.getName());
                         recordHistory(auction, buyer);
                     } else {
@@ -295,8 +295,34 @@ public class AuctionManager implements Listener {
     }
 
     private void addExpiredItem(UUID uuid, ItemStack item) {
-        expiredItems.computeIfAbsent(uuid, k -> new ArrayList<>()).add(item);
+        expiredItems.computeIfAbsent(uuid, k -> Collections.synchronizedList(new ArrayList<>())).add(item);
         storage.saveExpiredItem(uuid, item);
+    }
+
+    //puts an item in the players ah claim list, used when it cant go in their inventory
+    public void returnItem(UUID uuid, ItemStack item) {
+        addExpiredItem(uuid, item);
+    }
+
+    //this runs on the db thread, so hop to the player first. before it touched the inventory async and
+    //anything that didnt fit (or a buyer that logged off) just lost the item
+    private void deliverPurchased(Player buyer, ItemStack item) {
+        Runnable store = () -> {
+            addExpiredItem(buyer.getUniqueId(), item);
+            if (buyer.isOnline()) {
+                buyer.sendMessage(plugin.getLanguageManager().get(buyer, "ah.expired_waiting",
+                        Map.of("count", String.valueOf(getExpiredItems(buyer.getUniqueId()).size()))));
+            }
+        };
+        var scheduled = buyer.getScheduler().run(plugin, task -> {
+            Map<Integer, ItemStack> left = buyer.getInventory().addItem(item.clone());
+            if (!left.isEmpty()) {
+                left.values().forEach(i -> addExpiredItem(buyer.getUniqueId(), i));
+                buyer.sendMessage(plugin.getLanguageManager().get(buyer, "ah.expired_waiting",
+                        Map.of("count", String.valueOf(getExpiredItems(buyer.getUniqueId()).size()))));
+            }
+        }, store);
+        if (scheduled == null) store.run();
     }
 
     public boolean claimExpiredItems(Player player) {
@@ -308,10 +334,25 @@ public class AuctionManager implements Listener {
             return false;
         }
 
-        storage.markExpiredItemsClaimed(player.getUniqueId())
-                .thenRun(() -> claiming.remove(player.getUniqueId()));
+        //full inventory used to just delete whatever didnt fit, keep those in the claim list now
+        List<ItemStack> leftover = new ArrayList<>();
+        synchronized (items) {
+            for (ItemStack item : items) {
+                leftover.addAll(player.getInventory().addItem(item).values());
+            }
+        }
+        if (!leftover.isEmpty()) {
+            expiredItems.put(player.getUniqueId(), Collections.synchronizedList(new ArrayList<>(leftover)));
+        }
 
-        items.forEach(item -> economy.deliverItem(player, item));
+        storage.markExpiredItemsClaimed(player.getUniqueId())
+                .thenRun(() -> leftover.forEach(i -> storage.saveExpiredItem(player.getUniqueId(), i)))
+                .whenComplete((v, ex) -> claiming.remove(player.getUniqueId()));
+
+        if (!leftover.isEmpty()) {
+            player.sendMessage(plugin.getLanguageManager().get(player, "ah.expired_waiting",
+                    Map.of("count", String.valueOf(leftover.size()))));
+        }
         return true;
     }
 
@@ -455,7 +496,7 @@ public class AuctionManager implements Listener {
             Bukkit.getOnlinePlayers().forEach(p -> {
                 storage.loadExpiredItems(p.getUniqueId()).thenAccept(items -> {
                     if (items.isEmpty()) expiredItems.remove(p.getUniqueId());
-                    else expiredItems.put(p.getUniqueId(), new ArrayList<>(items));
+                    else expiredItems.put(p.getUniqueId(), Collections.synchronizedList(new ArrayList<>(items)));
                 });
                 storage.loadNotificationsEnabled(p.getUniqueId()).thenAccept(enabled ->
                         notificationsCache.put(p.getUniqueId(), enabled));

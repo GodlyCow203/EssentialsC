@@ -182,6 +182,11 @@ public class KitData {
     }
 
     public CompletableFuture<Void> recordClaim(UUID uuid, String kitName, long timestamp) {
+        //update the cache right away, it used to wait for the db so spamming /kit gave the kit multiple times
+        playerCache.computeIfAbsent(uuid, k -> new ConcurrentHashMap<>())
+                .merge(kitName, new PlayerKitData(timestamp, 1),
+                        (old, newData) -> new PlayerKitData(timestamp, old.claimCount + 1));
+
         return database.async(conn -> {
             try (PreparedStatement stmt = conn.prepareStatement(
                     "INSERT INTO kit_claims (uuid, kit_name, last_claimed, claim_count) " +
@@ -197,10 +202,6 @@ public class KitData {
             }
             return null;
         }).thenRun(() -> {
-            playerCache.computeIfAbsent(uuid, k -> new HashMap<>())
-                    .merge(kitName, new PlayerKitData(timestamp, 1),
-                            (old, newData) -> new PlayerKitData(timestamp, old.claimCount + 1));
-
             int newCount = getClaimCount(uuid, kitName);
             KitImpl apiKit = new KitImpl(new Kit(kitName, kitName, "", 0, false, false, 0, new java.util.ArrayList<>(), "", false, -1, null));
             KitDataSaveEvent saveEvent = new KitDataSaveEvent(uuid, apiKit, timestamp, newCount);

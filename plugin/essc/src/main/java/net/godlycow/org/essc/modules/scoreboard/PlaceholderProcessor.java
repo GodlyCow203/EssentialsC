@@ -8,9 +8,11 @@ import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.cacheddata.CachedMetaData;
 import org.bukkit.Bukkit;
+import org.bukkit.Statistic;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
+import java.util.function.Supplier;
 
 public class PlaceholderProcessor {
 
@@ -44,30 +46,31 @@ public class PlaceholderProcessor {
     }
 
     private String processBuiltInPlaceholders(Player player, String text) {
+        if (!text.contains("%")){
+            return text;  //nothing to replace
+        }
+
         String processed = text;
+        processed = rep(processed, "%player_name%", player::getName);
+        processed = rep(processed, "%player_displayname%", player::getDisplayName);
+        processed = rep(processed, "%server_online%", () -> String.valueOf(Bukkit.getOnlinePlayers().size()));
+        processed = rep(processed, "%server_max_players%", () -> String.valueOf(Bukkit.getMaxPlayers()));
+        processed = rep(processed, "%world%", () -> player.getWorld().getName());
+        processed = rep(processed, "%x%", () -> String.valueOf(player.getLocation().getBlockX()));
+        processed = rep(processed, "%y%", () -> String.valueOf(player.getLocation().getBlockY()));
+        processed = rep(processed, "%z%", () -> String.valueOf(player.getLocation().getBlockZ()));
+        processed = rep(processed, "%ping%", () -> String.valueOf(player.getPing()));
+        processed = rep(processed, "%player_ping%", () -> String.valueOf(player.getPing()));
+        processed = rep(processed, "%level%", () -> String.valueOf(player.getLevel()));
 
-        processed = processed
-                .replace("%player_name%",        player.getName())
-                .replace("%player_displayname%", player.getDisplayName())
-                .replace("%server_online%",      String.valueOf(Bukkit.getOnlinePlayers().size()))
-                .replace("%server_max_players%", String.valueOf(Bukkit.getMaxPlayers()))
-                .replace("%world%",              player.getWorld().getName())
-                .replace("%x%",                  String.valueOf(player.getLocation().getBlockX()))
-                .replace("%y%",                  String.valueOf(player.getLocation().getBlockY()))
-                .replace("%z%",                  String.valueOf(player.getLocation().getBlockZ()))
-                .replace("%ping%",               String.valueOf(player.getPing()))
-                .replace("%player_ping%",        String.valueOf(player.getPing()))
-                .replace("%level%",              String.valueOf(player.getLevel()));
+        //more fallback placeholders to complete missing papi ones
+        processed = rep(processed, "%statistic_player_kills%", () -> String.valueOf(player.getStatistic(Statistic.PLAYER_KILLS)));
+        processed = rep(processed, "%statistic_deaths%", () -> String.valueOf(player.getStatistic(Statistic.DEATHS)));
 
-        processed = processed  //more fallback placeholders to complete missing papi ones
-                .replace("%statistic_player_kills%", String.valueOf(player.getStatistic(org.bukkit.Statistic.PLAYER_KILLS)))
-                .replace("%statistic_deaths%",       String.valueOf(player.getStatistic(org.bukkit.Statistic.DEATHS)));
-
-        processed = processed
-                .replace("%server_tps_1%",     String.format("%.1f", Bukkit.getServer().getTPS()[0]))
-                .replace("%server_tps_5%",     String.format("%.1f", Bukkit.getServer().getTPS()[1]))
-                .replace("%server_tps_15%",    String.format("%.1f", Bukkit.getServer().getTPS()[2]))
-                .replace("%server_version%", getAWayCleanerServerVersion());
+        processed = rep(processed, "%server_tps_1%", () -> tps(0));
+        processed = rep(processed, "%server_tps_5%", () -> tps(1));
+        processed = rep(processed, "%server_tps_15%", () -> tps(2));
+        processed = rep(processed, "%server_version%", PlaceholderProcessor::getAWayCleanerServerVersion);
 
         if (processed.contains("%luckperms_prefix%") || processed.contains("%luckperms_suffix%")) {
             String luckpermsPrefix = getLuckPermsPrefix(player);
@@ -108,10 +111,30 @@ public class PlaceholderProcessor {
         return "";
     }
 
-    private String getAWayCleanerServerVersion() {
-        return Bukkit.getBukkitVersion()
-                .replaceFirst("\\.build\\..*$", "")
-                .replaceFirst("-.*$", "");
+    private static String serverVersion;
+
+    //version doesnt change while the server is running so just do the regex once
+    private static String getAWayCleanerServerVersion() {
+        if (serverVersion == null) {
+            serverVersion = Bukkit.getBukkitVersion()
+                    .replaceFirst("\\.build\\..*$", "")
+                    .replaceFirst("-.*$", "");
+        }
+        return serverVersion;
+    }
+
+    //only get the value if the line actually uses the placeholder, this runs for every line every update
+    private static String rep(String text, String placeholder, Supplier<String> value) {
+
+        if (!text.contains(placeholder)){
+            return text;
+        }
+
+        return text.replace(placeholder, value.get());
+    }
+
+    private static String tps(int i) {
+        return String.format("%.1f", Bukkit.getServer().getTPS()[i]);
     }
 
 

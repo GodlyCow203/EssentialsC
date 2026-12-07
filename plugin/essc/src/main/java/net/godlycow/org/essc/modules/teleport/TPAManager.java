@@ -131,13 +131,7 @@ public class TPAManager implements Listener {
         }
 
         List<TPARequest> targetIncoming = incomingRequests.getOrDefault(target.getUniqueId(), new ArrayList<>());
-        targetIncoming.removeIf(r -> {
-            if (r.isExpired(timeoutDuration)) {
-                removeRequestFromBothMaps(r);
-                return true;
-            }
-            return false;
-        });
+        purgeExpired(targetIncoming, false);
 
         if (targetIncoming.size() >= maxPending) {
             requester.sendMessage(plugin.getLanguageManager().get(requester, "tpa.error.target_busy",
@@ -170,14 +164,7 @@ public class TPAManager implements Listener {
         List<TPARequest> requests = incomingRequests.get(target.getUniqueId());
         if (requests == null) return false;
 
-        requests.removeIf(r -> {
-            if (r.isExpired(timeoutDuration)) {
-                notifyExpired(r);
-                removeRequestFromBothMaps(r);
-                return true;
-            }
-            return false;
-        });
+        purgeExpired(requests, true);
 
         TPARequest request = requests.stream()
                 .filter(r -> r.getRequester().equals(requester.getUniqueId()))
@@ -384,6 +371,18 @@ public class TPAManager implements Listener {
         player.sendMessage(plugin.getLanguageManager().get(player, msgKey));
     }
 
+    private void purgeExpired( List<TPARequest> requests, boolean notify) {
+        List<TPARequest> expired = new ArrayList<>();
+
+        for (TPARequest r : requests) {
+            if (r.isExpired(timeoutDuration)) expired.add(r);
+        }
+        for (TPARequest r : expired) {
+            if (notify) notifyExpired(r);
+            removeRequestFromBothMaps(r);
+        }
+    }
+
     private void removeRequestFromBothMaps(TPARequest request) {
         incomingRequests.computeIfPresent(request.getTarget(), (k, v) -> {
             v.remove(request);
@@ -498,13 +497,7 @@ public class TPAManager implements Listener {
 
         List<TPARequest> outgoing = outgoingRequests.get(uuid);
         if (outgoing != null) {
-            outgoing.removeIf(r -> {
-                if (r.isExpired(timeoutDuration)) {
-                    removeRequestFromBothMaps(r);
-                    return true;
-                }
-                return false;
-            });
+            purgeExpired(outgoing, false);
             if (outgoing.isEmpty()) outgoingRequests.remove(uuid);
         }
     }
@@ -523,25 +516,13 @@ public class TPAManager implements Listener {
 
     public List<TPARequest> getIncomingRequests(Player player) {
         List<TPARequest> list = incomingRequests.getOrDefault(player.getUniqueId(), new ArrayList<>());
-        list.removeIf(r -> {
-            if (r.isExpired(timeoutDuration)) {
-                removeRequestFromBothMaps(r);
-                return true;
-            }
-            return false;
-        });
+        purgeExpired(list, false);
         return list;
     }
 
     public List<TPARequest> getOutgoingRequests(Player player) {
         List<TPARequest> list = outgoingRequests.getOrDefault(player.getUniqueId(), new ArrayList<>());
-        list.removeIf(r -> {
-            if (r.isExpired(timeoutDuration)) {
-                removeRequestFromBothMaps(r);
-                return true;
-            }
-            return false;
-        });
+        purgeExpired(list, false);
         return list;
     }
 

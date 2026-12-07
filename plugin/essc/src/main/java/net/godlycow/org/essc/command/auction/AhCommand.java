@@ -123,11 +123,19 @@ public class AhCommand extends Command {
         long duration = plugin.getConfigManager().getAHDuration();
         StringBuilder failReason = new StringBuilder();
 
-        plugin.getAuctionManager().createAuction(player, item, price, duration, failReason)
+        //take the item right away, before it was only removed after the db write so you could swap slots and keep it
+        ItemStack listed = item.clone();
+        player.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
+
+        plugin.getAuctionManager().createAuction(player, listed, price, duration, failReason)
+                .handle((result, ex) -> ex == null && Boolean.TRUE.equals(result))
                 .thenAccept(success -> {
-                    player.getScheduler().run(plugin, task -> {
+                    //if they logged off the item goes to their ah claim list instead of vanishing
+                    Runnable giveBackOffline = () -> {
+                        if (!success) plugin.getAuctionManager().returnItem(player.getUniqueId(), listed);
+                    };
+                    var scheduled = player.getScheduler().run(plugin, task -> {
                         if (success) {
-                            player.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
                             player.sendMessage(lang.get(player, "ah.listed", Map.of(
                                     "currency",plugin.getConfigManager().getCurrencyPlural(),
                                     "price", plugin.getEconomyManager().formatPlain(price),
@@ -136,6 +144,8 @@ public class AhCommand extends Command {
                             guiManager.openMainGui(player, 1);
                             soundManager.playSuccess(player);
                         } else {
+                            Map<Integer, ItemStack> left = player.getInventory().addItem(listed);
+                            left.values().forEach(i -> player.getWorld().dropItemNaturally(player.getLocation(), i));
                             String reason = failReason.toString();
                             String messageKey = switch (reason) {
                                 case "max_auctions" -> "ah.max_auctions_reached";
@@ -146,7 +156,8 @@ public class AhCommand extends Command {
                             player.sendMessage(lang.get(player, messageKey));
                             soundManager.playError(player);
                         }
-                    }, null);
+                    }, giveBackOffline);
+                    if (scheduled == null) giveBackOffline.run();
                 });
     }
 

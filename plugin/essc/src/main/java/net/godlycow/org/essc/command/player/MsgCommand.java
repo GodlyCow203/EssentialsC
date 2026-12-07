@@ -97,6 +97,10 @@ public class MsgCommand extends Command {
 
         plugin.debug("Message from " + sender.getName() + " to " + target.getName() + ": " + message);
 
+        if (senderPlayer != null && !senderPlayer.hasPermission("essentialsc.chat.minimessage")) {
+            message = plugin.getMiniMessage().escapeTags(message);
+        }
+
         Map<String, String> senderPlaceholders = new HashMap<>();
         senderPlaceholders.put("target", target.getName());
         senderPlaceholders.put("message", message);

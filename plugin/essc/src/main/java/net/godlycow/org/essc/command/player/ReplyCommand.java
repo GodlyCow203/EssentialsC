@@ -87,6 +87,10 @@ public class ReplyCommand extends Command {
 
         plugin.debug("Reply from " + playerSender.getName() + " to " + target.getName() + ": " + message);
 
+        if (!playerSender.hasPermission("essentialsc.chat.minimessage")) {
+            message = plugin.getMiniMessage().escapeTags(message);
+        }
+
         Map<String, String> senderPlaceholders = new HashMap<>();
         senderPlaceholders.put("target", target.getName());
         senderPlaceholders.put("message", message);

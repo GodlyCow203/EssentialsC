@@ -106,8 +106,12 @@ public class KitCommand extends Command {
                 return;
             }
 
-            player.getScheduler().run(plugin, task ->
-                    plugin.getKitManager().giveKit(player, kit), null);
+            player.getScheduler().run(plugin, task -> {
+                if (!plugin.getKitManager().canClaim(player, kit)) {
+                    return;
+                }
+                plugin.getKitManager().giveKit(player, kit);
+            }, null);
         });
     }
 

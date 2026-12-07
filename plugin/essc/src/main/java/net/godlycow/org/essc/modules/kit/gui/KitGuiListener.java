@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -57,6 +58,14 @@ public class KitGuiListener implements Listener {
                     guiManager.handlePreviewClaim(player, kitName, holder.getReturnPage());
                 }
             }
+        }
+    }
+
+    //dragging items into the menu used to put them in it, then they got deleted on close
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        if (InventoryViewCompat.safeHolder(event.getInventory()) instanceof KitGuiHolder) {
+            event.setCancelled(true);
         }
     }
 
