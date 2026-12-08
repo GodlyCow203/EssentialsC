@@ -131,17 +131,7 @@ public class SetHomeCommand extends Command {
         }
 
         if (args.length == 1) {
-            String partial = args[0].toLowerCase();
-            List<String> completions =  new ArrayList<>();
-
-            for (OfflinePlayer offline : plugin.getServer().getOfflinePlayers()) {
-                String name = offline.getName();
-                if (name != null && name.toLowerCase().startsWith(partial)) {
-                    completions.add(name);
-                }
-            }
-
-            return completions;
+            return plugin.getPlayerNameCache().complete(args[0], 100);
         }
 
         return Collections.emptyList();

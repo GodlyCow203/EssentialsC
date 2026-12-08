@@ -140,8 +140,9 @@ public class DelHomeCommand extends Command {
             String partial = args[1].toLowerCase();
             List<String> completions = new ArrayList<>();
 
-            OfflinePlayer target = plugin.getBedrockUtil().getOfflinePlayer(args[0]);
-            if (target.hasPlayedBefore() || target.isOnline()) {
+            //resolveOfflinePlayer only checks known players, getOfflinePlayer could do a mojang lookup every tab press
+            OfflinePlayer target = plugin.getBedrockUtil().resolveOfflinePlayer(args[0]);
+            if (target != null) {
                 Set<String> homeNames = plugin.getHomeManager().getCachedHomeNames(target.getUniqueId());
                 for (String homeName : homeNames) {
                     if (homeName.startsWith(partial)) {

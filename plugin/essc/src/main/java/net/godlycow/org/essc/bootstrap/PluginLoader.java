@@ -1,5 +1,6 @@
 package net.godlycow.org.essc.bootstrap;
 
+import net.godlycow.org.essc.util.PlayerNameCache;
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.modules.afk.AFKManager;
 import net.godlycow.org.essc.api.APIProvider;
@@ -189,6 +190,14 @@ public final class PluginLoader {
             plugin.setRulesManager(rulesManager);
         } else {
             unloadRules();
+        }
+
+        //only once, this part also runs on reload
+        if (plugin.getPlayerNameCache() == null) {
+            PlayerNameCache nameCache = new PlayerNameCache(plugin);
+            plugin.setPlayerNameCache(nameCache);
+            plugin.getServer().getPluginManager().registerEvents(nameCache, plugin);
+            nameCache.load();
         }
 
         FloodgateHook floodgateHook = new FloodgateHook(plugin);

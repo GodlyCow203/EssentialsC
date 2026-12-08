@@ -110,10 +110,8 @@ public class SeenCommand extends Command {
             }
 
             if (sender.hasPermission("essentialsc.seen.offline")) {
-                for (OfflinePlayer p : plugin.getServer().getOfflinePlayers()) {
-                    if (p.getName() != null && !names.contains(p.getName())) {
-                        names.add(p.getName());
-                    }
+                for (String name : plugin.getPlayerNameCache().complete(args[0], 100)) {
+                    if (!names.contains(name)) names.add(name);
                 }
             }
 

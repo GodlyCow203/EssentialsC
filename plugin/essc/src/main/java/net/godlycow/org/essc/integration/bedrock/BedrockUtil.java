@@ -4,7 +4,7 @@ import net.godlycow.org.essc.EssentialsC;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
-import java.util.Arrays;
+import net.godlycow.org.essc.util.PlayerNameCache;
 import java.util.UUID;
 
 public class BedrockUtil {
@@ -127,10 +127,9 @@ public class BedrockUtil {
         } catch (NoSuchMethodError ignored) {
         }
 
-        return Arrays.stream(plugin.getServer().getOfflinePlayers())
-                .filter(p -> p.getName() != null && p.getName().equalsIgnoreCase(name))
-                .filter(OfflinePlayer::hasPlayedBefore)
-                .findFirst()
-                .orElse(null);
+        //used to loop over every offline player here, on the main thread
+        PlayerNameCache names = plugin.getPlayerNameCache();
+        UUID uuid = names == null ? null : names.getUuid(name);
+        return uuid == null ? null : plugin.getServer().getOfflinePlayer(uuid);
     }
 }

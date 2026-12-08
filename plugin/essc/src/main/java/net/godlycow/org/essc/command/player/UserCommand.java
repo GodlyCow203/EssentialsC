@@ -305,12 +305,8 @@ public class UserCommand extends Command {
                 }
             }
             if (sender.hasPermission("essentialsc.user.offline")) {
-                for (OfflinePlayer offlinePlayer : plugin.getServer().getOfflinePlayers()) {
-                    if (offlinePlayer.getName() != null
-                            && offlinePlayer.getName().toLowerCase().startsWith(partial)
-                            && !completions.contains(offlinePlayer.getName())) {
-                        completions.add(offlinePlayer.getName());
-                    }
+                for (String name : plugin.getPlayerNameCache().complete(partial, 100)) {
+                    if (!completions.contains(name)) completions.add(name);
                 }
             }
         } else if (args.length == 2) {

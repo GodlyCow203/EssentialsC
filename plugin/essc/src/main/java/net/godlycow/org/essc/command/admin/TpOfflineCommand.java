@@ -96,12 +96,7 @@ public class TpOfflineCommand extends Command {
                     .filter(name -> name.toLowerCase().startsWith(input))
                     .forEach(suggestions::add);
 
-            for (OfflinePlayer offline : plugin.getServer().getOfflinePlayers()) {
-                String name = offline.getName();
-                if (name != null && name.toLowerCase().startsWith(input)) {
-                    suggestions.add(name);
-                }
-            }
+            suggestions.addAll(plugin.getPlayerNameCache().complete(input, 50));
 
             return suggestions.stream()
                     .sorted()

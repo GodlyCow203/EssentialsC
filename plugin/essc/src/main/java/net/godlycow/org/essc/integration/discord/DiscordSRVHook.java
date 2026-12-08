@@ -19,6 +19,7 @@ public class DiscordSRVHook {
     private DiscordSRV discordSRV;
     private JDA jda;
     private boolean hooked = false;
+    private boolean subscribed = false;
 
     private final BanNotifier banNotifier;
     private final KickNotifier kickNotifier;
@@ -58,17 +59,49 @@ public class DiscordSRVHook {
         }
 
         DiscordSRV.api.subscribe(this);
-        plugin.debug("DiscordSRV hook registered, waiting for Discord connection...");
+        subscribed = true;
+        //if discordsrv loaded before us its ready event already fired, so check now too
+        if (!tryLateHook()) {
+            plugin.debug("DiscordSRV hook registered, waiting for Discord connection...");
+        }
     }
 
     public void shutdown() {
-        if (hooked) {
+        if (subscribed) {
             DiscordSRV.api.unsubscribe(this);
+            subscribed = false;
+        }
+    }
+
+    private synchronized boolean tryLateHook() {
+        if (hooked && jda != null){
+            return true;
+        }
+
+        if (!subscribed){
+            return false;
+        }
+
+        try {
+            DiscordSRV srv = DiscordSRV.getPlugin();
+
+            if (srv == null || !DiscordSRV.isReady || srv.getJda() == null){
+                return false;
+            }
+
+            this.discordSRV = srv;
+            this.jda = srv.getJda();
+            this.hooked = true;
+            plugin.debug("DiscordSRV was already connected, Discord integration active.");
+            validateChannels();
+            return true;
+        } catch (Throwable t) {
+            return false;
         }
     }
 
     @Subscribe(priority = ListenerPriority.NORMAL)
-    public void onDiscordReady(DiscordReadyEvent event) {
+    public synchronized void onDiscordReady(DiscordReadyEvent event) {
         this.discordSRV = DiscordSRV.getPlugin();
         this.jda = DiscordSRV.getPlugin().getJda();
         this.hooked = true;
@@ -78,7 +111,7 @@ public class DiscordSRVHook {
     }
 
     public boolean isHooked() {
-        return hooked && jda != null;
+        return (hooked && jda != null) || tryLateHook();
     }
 
     public TextChannel getChannel(String channelName) {

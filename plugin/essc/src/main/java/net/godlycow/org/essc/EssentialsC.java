@@ -1,5 +1,6 @@
 package net.godlycow.org.essc;
 
+import net.godlycow.org.essc.util.PlayerNameCache;
 import net.godlycow.org.essc.api.impl.EssentialsCAPIImpl;
 import net.godlycow.org.essc.bootstrap.CrashHandler;
 import net.godlycow.org.essc.bootstrap.PluginLoader;
@@ -93,6 +94,7 @@ public final class EssentialsC extends JavaPlugin implements Listener {
     private FlyManager flyManager;
     private FreezeManager freezeManager;
     private BedrockUtil bedrockUtil;
+    private PlayerNameCache playerNameCache;
     private RulesManager rulesManager;
     private MOTDManager motdManager;
     private BackupManager backupManager;
@@ -467,6 +469,14 @@ public final class EssentialsC extends JavaPlugin implements Listener {
 
     public void setFreezeManager(FreezeManager freezeManager) {
         this.freezeManager = freezeManager;
+    }
+
+    public PlayerNameCache getPlayerNameCache() {
+        return playerNameCache;
+    }
+
+    public void setPlayerNameCache(PlayerNameCache playerNameCache) {
+        this.playerNameCache = playerNameCache;
     }
 
     public BedrockUtil getBedrockUtil() {
