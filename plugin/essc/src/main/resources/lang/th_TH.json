@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <white>โหลด<#FFD000>การตั้งค่า<white>และ<#FFD000>ภาษา<white>ใหม่สำเร็จ",
   "essc.reload.economy_disabled": "<prefix> <white>ปิดใช้งาน<#B52121>ระบบเศรษฐกิจ",
   "essc.reload.economy_enabled": "<prefix> <white>เปิดใช้งาน<#FFD000>ระบบเศรษฐกิจ",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>กำลังใช้งาน <#FFD000>EssentialsC <white>เวอร์ชัน <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>โหมดดีบัก <white><state>",
   "essc.help.header": "<prefix> <white>การดูแลระบบ <#FFD000>EssentialsC",

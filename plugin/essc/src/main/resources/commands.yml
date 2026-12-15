@@ -9,6 +9,10 @@ config-version: 11
 # Controls which commands EssentialsC registers and how they compete for their
 # plain name against Vanilla and other plugins.
 #
+# Reloading: /essc reload applies cost, cooldown and custom help right away.
+# Changes to enabled, priority or aliases need a server restart, the reload
+# tells you which commands are waiting for one.
+#
 #
 # enabled
 #   Set to false to completely remove the command from the server.

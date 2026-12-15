@@ -779,6 +779,7 @@
   "essc.reload.success": "<prefix> <white>The <#FFD000>configuration <white>and <#FFD000>languages <white>have been reloaded.",
   "essc.reload.economy_disabled": "<prefix> <white>The <#B52121>economy <white>is now disabled.",
   "essc.reload.economy_enabled": "<prefix> <white>The <#FFD000>economy <white>is now enabled.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>This server is running <#FFD000>EssentialsC <white>version <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Debug mode <white><state>",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>Administration:",

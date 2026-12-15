@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>설정<white>과 <#FFD000>언어<white>가 리로드되었습니다.",
   "essc.reload.economy_disabled": "<prefix> <#B52121>경제 <white>시스템 비활성화.",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>경제 <white>시스템 활성화.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <#FFD000>EssentialsC <white>버전 <#FFD000><version> <white>실행 중",
   "essc.debug.toggled": "<prefix> <#FFD000>디버그 모드 <white><state>.",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>관리",

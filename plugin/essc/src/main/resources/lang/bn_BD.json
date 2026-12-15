@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>কনফিগারেশন <white>এবং <#FFD000>ভাষাসমূহ <white>রিলোড করা হয়েছে।",
   "essc.reload.economy_disabled": "<prefix> <#B52121>ইকোনমি <white>সিস্টেম নিষ্ক্রিয়।",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>ইকোনমি <white>সিস্টেম সক্রিয়।",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <#FFD000>EssentialsC <white>সংস্করণ <#FFD000><version> <white>চলছে",
   "essc.debug.toggled": "<prefix> <#FFD000>ডিবাগ মোড <white><state>।",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>প্রশাসন",

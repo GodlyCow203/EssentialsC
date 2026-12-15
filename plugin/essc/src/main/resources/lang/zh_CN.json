@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>配置<white>和<#FFD000>语言<white>已重新加载。",
   "essc.reload.economy_disabled": "<prefix> <#B52121>经济系统<white>已禁用。",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>经济系统<white>已启用。",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>运行 <#FFD000>EssentialsC <white>版本 <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>调试模式 <white><state>。",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>管理",

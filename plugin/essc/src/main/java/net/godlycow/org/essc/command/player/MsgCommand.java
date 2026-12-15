@@ -60,7 +60,8 @@ public class MsgCommand extends Command {
                         plugin.getServer().getGlobalRegionScheduler().run(plugin, task ->
                                 sender.sendMessage(lang.get(sender, "msg.ignored_by_target"))
                         );
-                        return null;
+                        //returning null here blew up and the exceptionally() below sent the message anyway
+                        return java.util.concurrent.CompletableFuture.completedFuture(null);
                     }
                     return plugin.getUserManager().getIgnoredPlayers(finalSenderPlayer.getUniqueId());
                 })

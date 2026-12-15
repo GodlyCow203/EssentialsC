@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>Configuratie <white>en <#FFD000>talen <white>herladen.",
   "essc.reload.economy_disabled": "<prefix> <#B52121>Economiesysteem <white>uitgeschakeld.",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>Economiesysteem <white>ingeschakeld.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>Draait <#FFD000>EssentialsC <white>versie <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Debugmodus <white><state>.",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>Beheer",

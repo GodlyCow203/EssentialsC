@@ -60,7 +60,9 @@ public class FirstRunHandler implements Listener {
         if (!player.isOp() && !player.hasPermission("essentialsc.admin")) return;
 
         pendingNotice = false;
-        sendNotice(player, "<#FFD000><b>EssC<reset><dark_gray> » <white>First time setup detected. Installing recommended <#FFD000>PlaceholderAPI <white>expansions...");
+        //without papi the downloads are just unknown commands and the "installed" message is a lie
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return;
+        sendNotice(player,"<#FFD000><b>EssC<reset><dark_gray> » <white>First time setup detected. Installing recommended <#FFD000>PlaceholderAPI <white>expansions...");
 
         String[] expansions = {"Vault", "Player", "Server", "Statistic", "LuckPerms"};
 

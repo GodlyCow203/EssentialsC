@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <white>Na-reload ang <#FFD000>configuration <white>at mga <#FFD000>wika<white>.",
   "essc.reload.economy_disabled": "<prefix> <white>Naka-disable ang <#B52121>economy <white>system.",
   "essc.reload.economy_enabled": "<prefix> <white>Naka-enable ang <#FFD000>economy <white>system.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>Tumatakbo ang <#FFD000>EssentialsC <white>version <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Debug mode <white>ay <state>.",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>Administration",

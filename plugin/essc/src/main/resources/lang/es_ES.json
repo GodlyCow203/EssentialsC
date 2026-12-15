@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>Configuración <white>e <#FFD000>idiomas <white>recargados.",
   "essc.reload.economy_disabled": "<prefix> <white>Sistema de <#B52121>economía <white>deshabilitado.",
   "essc.reload.economy_enabled": "<prefix> <white>Sistema de <#FFD000>economía <white>habilitado.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>Ejecutando <#FFD000>EssentialsC <white>versión <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Modo de depuración <white><state>.",
   "essc.help.header": "<prefix> <white>Administración de <#FFD000>EssentialsC",

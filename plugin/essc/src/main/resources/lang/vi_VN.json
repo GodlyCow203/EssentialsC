@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>Cấu hình <white>và <#FFD000>ngôn ngữ <white>đã được tải lại.",
   "essc.reload.economy_disabled": "<prefix> <white>Hệ thống <#B52121>kinh tế <white>đã tắt.",
   "essc.reload.economy_enabled": "<prefix> <white>Hệ thống <#FFD000>kinh tế <white>đã bật.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>Đang chạy <#FFD000>EssentialsC <white>phiên bản <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Chế độ gỡ lỗi <white><state>.",
   "essc.help.header": "<prefix> <white>Quản trị <#FFD000>EssentialsC",

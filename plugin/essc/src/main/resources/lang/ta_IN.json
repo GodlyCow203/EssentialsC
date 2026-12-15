@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>உள்ளமைப்பு <white>மற்றும் <#FFD000>மொழிகள் <white>மீள்ஏற்றப்பட்டன.",
   "essc.reload.economy_disabled": "<prefix> <#B52121>பொருளாதார அமைப்பு <white>முடக்கப்பட்டுள்ளது.",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>பொருளாதார அமைப்பு <white>இயக்கப்பட்டுள்ளது.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <#FFD000>EssentialsC <white>பதிப்பு <#FFD000><version> <white>இயங்குகிறது",
   "essc.debug.toggled": "<prefix> <#FFD000>பிழைத்திருத்த முறை <white><state>.",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>நிர்வாகம்",

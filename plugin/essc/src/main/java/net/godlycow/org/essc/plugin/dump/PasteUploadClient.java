@@ -35,7 +35,7 @@ public class PasteUploadClient {
 
             String key = parser.parse(response.body()).getAsJsonObject().get("key").getAsString();
 
-            return "https://dumps.godlycow.org/?d=" + key;
+            return "https://dumps.godlycow.org/v2/?d=" + key;
         } catch (Exception e) {
             throw new IOException("Malformed response: " + response.body(), e);
         }

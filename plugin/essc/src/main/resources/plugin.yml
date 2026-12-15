@@ -1326,32 +1326,32 @@ permissions:
     default: op
 
   essentialsc.chat.color:
-    description: Allows using any color or formatting in chat
-    default: false
+    description: Needed for any color or formatting in chat, bold/italic/etc also need their own node
+    default: op
 
   essentialsc.chat.minimessage:
     description: Allows using MiniMessage tags in chat
-    default: false
+    default: op
 
   essentialsc.chat.format.bold:
     description: Allows using bold formatting in chat
-    default: false
+    default: op
 
   essentialsc.chat.format.italic:
     description: Allows using italic formatting in chat
-    default: false
+    default: op
 
   essentialsc.chat.format.underline:
     description: Allows using underline formatting in chat
-    default: false
+    default: op
 
   essentialsc.chat.format.strikethrough:
     description: Allows using strikethrough formatting in chat
-    default: false
+    default: op
 
   essentialsc.chat.format.obfuscated:
     description: Allows using obfuscated formatting in chat
-    default: false
+    default: op
 
   essentialsc.chat.links:
     description: Allows sending clickable links in chat

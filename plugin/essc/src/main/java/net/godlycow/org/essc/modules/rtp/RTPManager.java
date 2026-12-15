@@ -577,7 +577,8 @@ public class RTPManager {
         // normal worlds ez
         if (world.getEnvironment() != World.Environment.NETHER) {
             int y = world.getHighestBlockYAt(x, z);
-            if (y <= 0)
+            //was y <= 0, worlds go down to -64 since 1.18 so superflat (ground at -61) could never rtp
+            if (y <= world.getMinHeight())
                 return null;
 
             y = Math.max(minY, Math.min(y, maxY));

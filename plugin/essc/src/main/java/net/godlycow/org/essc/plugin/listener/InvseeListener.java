@@ -4,10 +4,10 @@ import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.util.InventoryViewCompat;
 import net.godlycow.org.essc.command.inv.InvseeHolder;
 import net.godlycow.org.essc.util.InventorySerializer;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -29,7 +29,8 @@ public class InvseeListener implements Listener {
 
     private final EssentialsC plugin;
     private final Set<UUID> openOfflineSessions = Collections.newSetFromMap(new ConcurrentHashMap<>());
-    private final Map<UUID, Inventory> onlineSessionGuis = new ConcurrentHashMap<>();
+    private final Map<Inventory, ScheduledTask> refreshTasks = new ConcurrentHashMap<>();
+    private final Set<Inventory> pendingPush = ConcurrentHashMap.newKeySet();
     private final Set<Inventory> trackedGuis = ConcurrentHashMap.newKeySet();
 
     public InvseeListener(EssentialsC plugin) {
@@ -54,8 +55,23 @@ public class InvseeListener implements Listener {
     }
 
     public void registerOnlineSession(UUID targetUuid, Inventory gui) {
-        onlineSessionGuis.put(targetUuid, gui);
         track(gui);
+
+        Player target = plugin.getServer().getPlayer(targetUuid);
+        if (target == null)
+            return;
+
+        ScheduledTask task = target.getScheduler().runAtFixedRate(plugin, t -> {
+            if (pendingPush.remove(gui)) {
+                syncGuiToLivePlayer(gui, target);
+            } else {
+                syncLivePlayerToGui(target, gui);
+            }
+        }, null, 1L, 1L);
+
+        if (task != null) {
+            refreshTasks.put(gui, task);
+        }
     }
 
     public void track(Inventory  gui) {
@@ -123,16 +139,6 @@ public class InvseeListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onTargetInventoryClick(InventoryClickEvent event) {
-        if (!(event.getWhoClicked() instanceof Player target)) return;
-
-        Inventory gui = onlineSessionGuis.get(target.getUniqueId());
-        if (gui == null) return;
-
-        plugin.getServer().getGlobalRegionScheduler().run(plugin, task -> syncLivePlayerToGui(target, gui));
-    }
-
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player viewer)) return;
@@ -145,7 +151,8 @@ public class InvseeListener implements Listener {
         boolean isInTopInventory = rawSlot >= 0 && rawSlot < 54;
         boolean isDisplaySlot = rawSlot >= STORAGE_SIZE && rawSlot < 54;
 
-        if (isDisplaySlot) {
+        //double click would also collect matching items out of the armor / offhand display slots
+        if (isDisplaySlot || event.getAction() == InventoryAction.COLLECT_TO_CURSOR) {
             event.setCancelled(true);
             return;
         }
@@ -166,7 +173,7 @@ public class InvseeListener implements Listener {
                 return;
             }
 
-            plugin.getServer().getGlobalRegionScheduler().run(plugin, task -> syncGuiToLivePlayer(holder.getInventory(), target));
+            pendingPush.add(holder.getInventory());
         }
     }
 
@@ -202,7 +209,7 @@ public class InvseeListener implements Listener {
                 return;
             }
 
-            plugin.getServer().getGlobalRegionScheduler().run(plugin, task -> syncGuiToLivePlayer(holder.getInventory(), target));
+            pendingPush.add(holder.getInventory());
         }
     }
 
@@ -220,12 +227,16 @@ public class InvseeListener implements Listener {
             return;
         }
 
-        onlineSessionGuis.remove(holder.getTargetUuid());
+        Inventory gui = event.getInventory();
+        ScheduledTask task = refreshTasks.remove(gui);
+        if (task != null) {
+            task.cancel();
+        }
 
+        //only write back if the viewer clicked in the last tick, never blindly overwrite on close
         Player target = holder.getLiveTarget();
-
-        if (target != null && target.isOnline()) {
-            syncGuiToLivePlayer(holder.getInventory(), target);
+        if (pendingPush.remove(gui) && target != null && target.isOnline()) {
+            target.getScheduler().run(plugin, t -> syncGuiToLivePlayer(gui, target), null);
         }
     }
 

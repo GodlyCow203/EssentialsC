@@ -141,3 +141,6 @@ api/build
 expansions/build
 expansions/profiles/build
 plugin/build
+servers/stress-26.3/
+servers/stress-folia/
+servers/paper-26.4/

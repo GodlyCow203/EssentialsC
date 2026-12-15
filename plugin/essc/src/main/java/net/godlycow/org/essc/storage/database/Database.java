@@ -8,6 +8,7 @@ import java.sql.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 public class Database {
@@ -51,8 +52,19 @@ public class Database {
         }
     }
 
-    public static void shutdownExecutor() {
+    //wait for queued writes to finish, the thread is a daemon so the server could exit with
+    //quit saves / balances still in the queue and they would just be gone
+    public static void shutdownExecutor(EssentialsC plugin) {
         SHARED_EXECUTOR.shutdown();
+        try {
+            if (!SHARED_EXECUTOR.awaitTermination(10, TimeUnit.SECONDS)) {
+                int dropped = SHARED_EXECUTOR.shutdownNow().size();
+                plugin.getLogger().warning("db writes took over 10s on shutdown, skipped " + dropped + " of them");
+            }
+        } catch (InterruptedException e) {
+            SHARED_EXECUTOR.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 
     public String getDbPath() {

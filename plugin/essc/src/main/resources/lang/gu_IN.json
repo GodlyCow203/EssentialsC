@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>કૉન્ફિગરેશન <white>અને <#FFD000>ભાષાઓ <white>રિલોડ કરવામાં આવી.",
   "essc.reload.economy_disabled": "<prefix> <#B52121>અર્થવ્યવસ્થા <white>પ્રણાલી અક્ષમ.",
   "essc.reload.economy_enabled": "<prefix> <#FFD000>અર્થવ્યવસ્થા <white>પ્રણાલી સક્ષમ.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <#FFD000>EssentialsC <white>સંસ્કરણ <#FFD000><version> <white>ચાલી રહ્યું છે",
   "essc.debug.toggled": "<prefix> <#FFD000>ડીબગ મોડ <white><state>.",
   "essc.help.header": "<prefix> <#FFD000>EssentialsC <white>પ્રશાસન",

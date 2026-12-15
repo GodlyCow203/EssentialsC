@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <#FFD000>Konfigurasi <white>dan <#FFD000>bahasa <white>dimuat ulang.",
   "essc.reload.economy_disabled": "<prefix> <white>Sistem <#B52121>ekonomi <white>dinonaktifkan.",
   "essc.reload.economy_enabled": "<prefix> <white>Sistem <#FFD000>ekonomi <white>diaktifkan.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>Menjalankan <#FFD000>EssentialsC <white>versi <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>Mode debug <white><state>.",
   "essc.help.header": "<prefix> <white>Administrasi <#FFD000>EssentialsC",

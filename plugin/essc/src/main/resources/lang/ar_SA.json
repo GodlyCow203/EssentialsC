@@ -813,6 +813,7 @@
   "essc.reload.success": "<prefix> <white>تمت إعادة تحميل <#FFD000>الإعدادات <#FFD000>واللغات<white>.",
   "essc.reload.economy_disabled": "<prefix> <white>نظام <#B52121>الاقتصاد <white>معطل.",
   "essc.reload.economy_enabled": "<prefix> <white>نظام <#FFD000>الاقتصاد <white>مفعل.",
+  "essc.reload.commands_restart": "<prefix> <white>Changes to <#FFD000>enabled<white>, <#FFD000>priority <white>or <#FFD000>aliases <white>in commands.yml need a <#FFD000>restart<white>: <#FFD000><commands>",
   "essc.version": "<prefix> <white>يعمل <#FFD000>EssentialsC <white>الإصدار <#FFD000><version>",
   "essc.debug.toggled": "<prefix> <#FFD000>وضع التصحيح <white><state>.",
   "essc.help.header": "<prefix> <white>إدارة <#FFD000>EssentialsC",

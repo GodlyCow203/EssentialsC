@@ -45,9 +45,9 @@ public class DumpCommand extends Command {
         }
 
         Map<String, Object> data = new LinkedHashMap<>();
-        data.put("dumpTimestamp", Instant.now().toEpochMilli());
 
         dumpSectionCollector.collect(sections, data);
+        data.put("generatedBy", sender.getName());
 
         File dumpsDir = new File(plugin.getDataFolder(), "dumps");
 

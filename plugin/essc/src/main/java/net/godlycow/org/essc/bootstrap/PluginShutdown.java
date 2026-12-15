@@ -91,7 +91,7 @@ public final class PluginShutdown {
         }
 
         plugin.getFastStatsManager().shutdown();
-        Database.shutdownExecutor();
+        Database.shutdownExecutor(plugin);
 
         plugin.debug("All managers shut down.");
     }

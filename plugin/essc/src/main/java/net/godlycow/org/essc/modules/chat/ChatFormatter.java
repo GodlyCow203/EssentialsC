@@ -10,6 +10,8 @@ import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.luckperms.api.LuckPerms;
@@ -28,6 +30,16 @@ public class ChatFormatter {
     private final EssentialsC plugin;
     private final EssConfig config;
     private final MiniMessage miniMessage;
+    private final MiniMessage chatMiniMessage = MiniMessage.builder()
+            .tags(TagResolver.resolver(
+                    StandardTags.color(),
+                    StandardTags.decorations(),
+                    StandardTags.gradient(),
+                    StandardTags.rainbow(),
+                    StandardTags.transition(),
+                    StandardTags.reset()
+            ))
+            .build();
 
     private LuckPerms luckPerms;
     private boolean luckPermsEnabled;
@@ -129,9 +141,9 @@ public class ChatFormatter {
 
         if (canMiniMessage) {
             if (canRgb || canLegacy) {
-                return miniMessage.deserialize(LegacyColorConverter.toMiniMessage(raw));
+                return chatMiniMessage.deserialize(LegacyColorConverter.toMiniMessage(raw));
             }
-            return miniMessage.deserialize(raw);
+            return chatMiniMessage.deserialize(raw);
         }
 
         if (canRgb || canLegacy) {

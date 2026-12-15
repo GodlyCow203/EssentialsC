@@ -53,7 +53,7 @@ public class EsscCommand extends Command {
                 boolean wasEconomyEnabled = plugin.getConfigManager().isEconomyEnabled();
 
                 plugin.getConfigManager().reload();
-                plugin.getCommandsConfig().reload();
+                List<String> needRestart = plugin.getCommandsConfig().reload();
                 plugin.getLanguageManager().reload();
                 if (plugin.getHelpManager() != null) plugin.getHelpManager().reload();
 
@@ -191,6 +191,10 @@ public class EsscCommand extends Command {
                 sender.sendMessage(lang.get(sender, "essc.reload.success", Map.of(
                         "version", plugin.getDescription().getVersion()
                 )));
+                if (!needRestart.isEmpty()) {
+                    //registering commands only happens on startup, so enabled/priority/aliases wont change until then
+                    sender.sendMessage(lang.get(sender, "essc.reload.commands_restart", Map.of("commands", String.join(", ", needRestart))));
+                }
 
                 plugin.getLogger().info("Reload completed by " + sender.getName());
             }
