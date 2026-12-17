@@ -8,6 +8,8 @@ import net.godlycow.org.essc.util.LegacyColorConverter;
 import net.godlycow.org.essc.util.SmallCapsConverter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -19,11 +21,18 @@ import net.kyori.adventure.text.minimessage.internal.parser.ParsingExceptionImpl
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class LanguageManager {
     private final EssentialsC plugin;
     private final MiniMessage miniMessage;
     private final Gson gson = new Gson();
+
+    private static final Pattern KEY_REFERENCE = Pattern.compile("<([A-Za-z0-9_.-]+)>");
+    private static final Pattern TAGS_BEFORE_ITEM = Pattern.compile("((?:<[^<>/]+>)+)<item>");
+    private static final TagResolver COLOR_TAGS = TagResolver.resolver(StandardTags.color(), StandardTags.gradient(), StandardTags.rainbow(), StandardTags.transition());
+    private static final MiniMessage COLOR_STRIPPER = MiniMessage.builder().tags(TagResolver.resolver(COLOR_TAGS, StandardTags.reset())).build();
 
     private final Map<String, Map<String, String>> cache = new HashMap<>();
     private final Map<UUID, String> playerLanguages = new HashMap<>();
@@ -346,8 +355,16 @@ public class LanguageManager {
             raw = raw.replace("<key>", key);
         }
 
+        //has to run before the placeholders, or players could put lang keys in their input
+        Set<String> placeholderNames = placeholders != null ? placeholders.keySet() : Set.of();
+        raw = expandKeys(raw, messages, fallbackLang, placeholderNames, new HashSet<>(Set.of(key)));
+
         boolean smallCaps = plugin.getConfigManager().isSmallCapsMessages();
         if (smallCaps) raw = SmallCapsConverter.convert(raw);
+
+        if (key.startsWith("shop.") && placeholders != null && placeholders.get("item") != null) {
+            raw = applyItemColor(raw, placeholders.get("item"));
+        }
 
         if (placeholders != null) {
             for (var entry : placeholders.entrySet()) {
@@ -356,9 +373,8 @@ public class LanguageManager {
             }
         }
 
-        String prefix = messages.get("prefix");
-        if (prefix == null && cache.containsKey(fallbackLang)) prefix = cache.get(fallbackLang).get("prefix");
-        if (prefix == null && cache.containsKey(defaultLang)) prefix = cache.get(defaultLang).get("prefix");
+        String prefix = lookup("prefix", messages, fallbackLang);
+        if (prefix != null) prefix = expandKeys(prefix, messages, fallbackLang, Set.of(), new HashSet<>());
         if (prefix != null) raw = raw.replace("<prefix>", smallCaps ? SmallCapsConverter.convert(prefix) : prefix);
 
         if (isPlaceholderAPIAvailable()) {
@@ -376,6 +392,55 @@ public class LanguageManager {
         }
 
         return raw;
+    }
+
+    //a color right before <item> wins over the color from the shop config
+    private String applyItemColor(String raw, String itemName) {
+        Matcher matcher = TAGS_BEFORE_ITEM.matcher(raw);
+
+        return matcher.replaceAll(match -> {
+            String tags = match.group(1);
+            boolean hasColor = Arrays.stream(tags.substring(1, tags.length() - 1).split("><"))
+                    .anyMatch(tag -> COLOR_TAGS.has(tag.split(":")[0]));
+
+            if (!hasColor) {
+                return Matcher.quoteReplacement(match.group());
+            }
+            return Matcher.quoteReplacement(tags + COLOR_STRIPPER.stripTags(LegacyColorConverter.toMiniMessage(itemName)));
+        });
+    }
+
+    private String lookup(String key, Map<String, String> messages, String fallbackLang) {
+        String value = messages.get(key);
+
+        if (value == null && cache.containsKey(fallbackLang)) {
+            value = cache.get(fallbackLang).get(key);
+        }
+        if (value == null && cache.containsKey(defaultLang)) {
+            value = cache.get(defaultLang).get(key);
+        }
+        return value;
+    }
+
+    //lets messages use any other lang key, like <shop.prefix> or <rtp.main>
+    private String expandKeys(String raw, Map<String, String> messages, String fallbackLang, Set<String> skip, Set<String> open) {
+        Matcher matcher = KEY_REFERENCE.matcher(raw);
+        StringBuilder out = new StringBuilder();
+
+        while (matcher.find()) {
+            String key = matcher.group(1);
+            String value = skip.contains(key) ? null : lookup(key, messages, fallbackLang);
+
+            if (value == null || !open.add(key)) {
+                matcher.appendReplacement(out, Matcher.quoteReplacement(matcher.group()));
+                continue;
+            }
+
+            matcher.appendReplacement(out, Matcher.quoteReplacement(expandKeys(value, messages, fallbackLang, skip, open)));
+            open.remove(key);
+        }
+
+        return matcher.appendTail(out).toString();
     }
 
     public void setPlayerLanguage(UUID playerUuid, String languageCode) {

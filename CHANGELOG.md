@@ -8,6 +8,11 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 
 ## [Unreleased]
 
+### Added
+
+- Lang messages can use any other lang key, e.g. add your own `"shop.prefix"` and write `<shop.prefix>` in any message
+- A color right before `<item>` in the shop buy/sell messages (`<white><item>`) overrides the item name color from the shop config
+
 ## [4.3.7] - 2026-12-05
 
 ### Added
