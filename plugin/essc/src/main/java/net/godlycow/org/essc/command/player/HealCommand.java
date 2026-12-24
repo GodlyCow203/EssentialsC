@@ -2,7 +2,10 @@ package net.godlycow.org.essc.command.player;
 
 import net.godlycow.org.essc.EssentialsC;
 import net.godlycow.org.essc.command.Command;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
@@ -16,6 +19,12 @@ public class HealCommand extends Command {
 
     public HealCommand(EssentialsC plugin) {
         super(plugin, "heal", "essentialsc.heal", true, 0, "command.usage.heal");
+    }
+
+    //GENERIC_MAX_HEALTH is called MAX_HEALTH since 1.21.3 and its gone on 26.4
+    private static Attribute maxHealth() {
+        Attribute attribute = Registry.ATTRIBUTE.get(NamespacedKey.minecraft("max_health"));
+        return attribute != null ? attribute : Registry.ATTRIBUTE.get(NamespacedKey.minecraft("generic.max_health"));
     }
 
     @Override
@@ -33,7 +42,8 @@ public class HealCommand extends Command {
 
         plugin.debug("Healing initiated for " + target.getName() + " by " + player.getName());
 
-        double maxHealth = target.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        AttributeInstance maxHealthAttribute = target.getAttribute(maxHealth());
+        double maxHealth = maxHealthAttribute != null ? maxHealthAttribute.getValue() : 20.0;
         target.setHealth(maxHealth);
         plugin.debug("Set health to " + maxHealth);
 

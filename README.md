@@ -121,7 +121,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 <details>
 <summary><b>Click to see what it runs on</b></summary>
 
-EssentialsC is built for Paper and its forks and works on **Minecraft 1.20.6 - 26.2+**.
+EssentialsC is built for Paper and its forks and works on **Minecraft 1.20.6 - 26.4.1**.
 
 | Software | Status |
 | :--- | :--- |

@@ -12,6 +12,11 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 
 - Lang messages can use any other lang key, e.g. add your own `"shop.prefix"` and write `<shop.prefix>` in any message
 - A color right before `<item>` in the shop buy/sell messages (`<white><item>`) overrides the item name color from the shop config
+- Support for Minecraft 26.4 and 26.4.1
+
+### Fixed
+
+- `/heal` would break on 26.4+ because the max health attribute got renamed
 
 ## [4.3.7] - 2026-12-05
 
