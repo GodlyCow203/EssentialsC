@@ -8,15 +8,38 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 
 ## [Unreleased]
 
+## [4.3.8] - 2026-12-24
+
 ### Added
 
+- Support for Minecraft 26.4 and 26.4.1
 - Lang messages can use any other lang key, e.g. add your own `"shop.prefix"` and write `<shop.prefix>` in any message
 - A color right before `<item>` in the shop buy/sell messages (`<white><item>`) overrides the item name color from the shop config
-- Support for Minecraft 26.4 and 26.4.1
+
+### Changed
+
+- Chat color, MiniMessage and format permissions default to op, before they defaulted to nobody so even ops had everything stripped
+- `/essc reload` tells you which commands need a restart after changing `enabled`, `priority` or `aliases` in `commands.yml`
+- Reworked `/essc dump`: full log, plugin details and config files with secrets redacted, links open in the new dump viewer
+- Database writes get 10 seconds to finish on shutdown instead of getting dropped
+- Scoreboard placeholders are only resolved when they're actually used
 
 ### Fixed
 
-- `/heal` would break on 26.4+ because the max health attribute got renamed
+- `/heal` breaking on 26.4+ because the max health attribute got renamed
+- Players being able to send click and hover tags in chat and make other players run commands, chat MiniMessage only allows styling tags now
+- `/invsee` deleting items the target picked up while the GUI was open, and items being duplicated through the armor slots
+- An `/ah sell` dupe where you could swap slots while it saved and keep the item
+- Spamming `/kit` giving the kit multiple times
+- Buying from the auction house with a full inventory or while logging off deleting the item, it goes to your claim list now
+- Claiming expired auction items with a full inventory deleting what didn't fit
+- Items dragged into the kit and RTP menus getting deleted
+- Other plugins being able to withdraw negative amounts through Vault and give money
+- `/msg` and `/reply` not escaping MiniMessage tags for players without the permission
+- Messaging someone who ignores you throwing an error
+- Tab complete lag on big servers in `/seen`, `/user`, `/sethome`, `/tpoffline` and `/delhome`
+- DiscordSRV showing as not installed when it loaded before EssentialsC
+- The first run trying to install PlaceholderAPI expansions without PlaceholderAPI installed
 
 ## [4.3.7] - 2026-12-05
 
