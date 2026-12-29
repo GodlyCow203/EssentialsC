@@ -1,454 +1,479 @@
 package net.godlycow.org.essc.migration;
 
+import com.destroystokyo.paper.profile.PlayerProfile;
 import net.godlycow.org.essc.EssentialsC;
-import net.godlycow.org.essc.migration.model.EssUserData;
-import net.godlycow.org.essc.migration.model.EssWarp;
-import net.godlycow.org.essc.migration.loader.UserDataLoader;
-import net.godlycow.org.essc.migration.loader.WarpLoader;
-import net.godlycow.org.essc.migration.resolver.ConflictResolver;
-import net.godlycow.org.essc.migration.resolver.MigrationValidator;
-import net.godlycow.org.essc.migration.resolver.MigrationValidator.ValidationReport;
-import net.godlycow.org.essc.migration.mapper.UserDataMapper;
-import net.godlycow.org.essc.migration.mapper.WarpMapper;
-import net.godlycow.org.essc.migration.saver.*;
-
+import net.godlycow.org.essc.modules.punishment.PunishmentManager;
+import net.godlycow.org.essc.modules.warp.Warp;
+import net.godlycow.org.essc.plugin.economy.EconomyManager;
+import org.bukkit.BanEntry;
+import org.bukkit.BanList;
 import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
-
-import java.io.File;
-import java.io.FileReader;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.atomic.AtomicInteger;
-
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.ban.ProfileBanList;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
+import java.io.File;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+
 public class EssMigrator {
+    public static final List<String> PARTS = List.of("kits", "warps", "bans", "economy", "homes", "nicks", "mutes");
+
+    private static final String ECONOMY_SQL = """
+            INSERT INTO economy (uuid, username, balance) VALUES (?, ?, ?)
+            ON CONFLICT(uuid) DO UPDATE SET balance = excluded.balance, last_updated = strftime('%s', 'now')
+            """;
+    private static final String HOMES_SQL = """
+            INSERT INTO homes (uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(uuid, name) DO\s""";
+    private static final String HOMES_UPDATE = """
+            UPDATE SET world = excluded.world, x = excluded.x, y = excluded.y, z = excluded.z,
+            yaw = excluded.yaw, pitch = excluded.pitch
+            """;
+    private static final String CLAIMS_SQL = "INSERT OR IGNORE INTO kit_claims (uuid, kit_name, last_claimed, claim_count) VALUES (?, ?, ?, 1)";
+
     private final EssentialsC plugin;
-    private final File essentialsDataFolder;
-    private final File serverRootFolder;
-    private final UserDataLoader userReader;
-    private final WarpLoader warpReader;
-    private final UserDataMapper userTransformer;
-    private final WarpMapper warpTransformer;
-    private final MigrationValidator validator;
-    private final MigrationProgress MigrationProgress;
-    private final Economy economyWriter;
-    private final Home homeWriter;
-    private final Nick nicknameWriter;
-    private final Warp warpWriter;
-    private final Punishment punishmentWriter;
+    private final File folder;
+    private final Set<String> parts;
+    private final boolean dryRun;
+    private final boolean overwrite;
 
-    private final MigrationResult stats;
+    private final Map<String, int[]> counts = new LinkedHashMap<>(); //imported, total, already there
+    private final List<String> warnings = new ArrayList<>();
+    private final Map<String, Integer> missingWorlds = new TreeMap<>();
+    private final Set<String> importedKits = new HashSet<>();
+    private final List<CompletableFuture<Boolean>> warpWrites = new ArrayList<>();
 
-    public EssMigrator(EssentialsC plugin, File essentialsDataFolder) {
+    public EssMigrator(EssentialsC plugin, File folder, Set<String> parts, boolean dryRun, boolean overwrite) {
         this.plugin = plugin;
-        this.essentialsDataFolder = essentialsDataFolder;
-        this.serverRootFolder = plugin.getDataFolder().getParentFile().getParentFile();
-        this.userReader = new UserDataLoader();
-        this.warpReader = new WarpLoader();
-        this.userTransformer = new UserDataMapper(plugin);
-        this.warpTransformer = new WarpMapper();
-        this.validator = new MigrationValidator(plugin, essentialsDataFolder);
-        this.MigrationProgress = new MigrationProgress();
-        this.stats = new MigrationResult();
-
-
-
-        ConflictResolver conflictResolver = new ConflictResolver(plugin, Options.ConflictStrategy.SKIP);
-        this.economyWriter = new Economy(plugin);
-        this.homeWriter = new Home(plugin, conflictResolver);
-        this.nicknameWriter = new Nick(plugin, conflictResolver);
-        this.warpWriter = new Warp(plugin, conflictResolver);
-        this.punishmentWriter = new Punishment(plugin);
+        this.folder = folder;
+        this.parts = parts;
+        this.dryRun = dryRun;
+        this.overwrite = overwrite;
     }
 
-    public CompletableFuture<MigrationResult> migrate(Options options) {
-        return CompletableFuture.supplyAsync(() -> {
-            plugin.debug("Starting migration with options: " + options);
-            MigrationProgress.setStage("Validating");
-
-
-            ValidationReport validation = validator.validate(options).join();
-            if (!validation.isValid()) {
-                throw new MigrationException("Validation failed: " + String.join(", ", validation.getErrors()));
-            }
-
-            MigrationProgress.setTotalUsers(validation.getUserCount());
-            MigrationProgress.setTotalWarps(validation.getWarpCount());
-
-
-
-            validation.getWarnings().forEach(warning -> {
-                plugin.getLogger().warning("[Migration] " + warning);
-                stats.addWarning(warning);
-            });
-
-            if (options.dryRun()) {
-                plugin.getLogger().info("=== DRY RUN MODE - No changes will be made ===");
-            }
-
-            MigrationProgress.setStage("Migrating Warps");
-            if (options.importWarps()) {
-                migrateWarps(options);
-            }
-
-            MigrationProgress.setStage("Migrating Users");
-            if (options.importUsers()) {
-                migrateUsers(options);
-            }
-
-            MigrationProgress.setStage("Migrating Bans");
-            if (options.importBans()) {
-                migrateBans(options);
-            }
-
-            MigrationProgress.setStage("Complete");
-
-            plugin.debug("Migration complete: " + stats);
-            return stats;
-        });
+    public Map<String, int[]> getCounts() {
+        return counts;
     }
 
-    public MigrationProgress getProgress() {
-        return MigrationProgress;
+    public List<String> getWarnings() {
+        return warnings;
     }
 
-    private void migrateWarps(Options options) {
-        File warpsDir = new File(essentialsDataFolder, "warps");
-        if (!warpsDir.exists() || !warpsDir.isDirectory()) {
-            plugin.getLogger().warning("Warps directory not found: " + warpsDir.getPath());
+    public CompletableFuture<Void> run() {
+        Executor global = task -> plugin.getServer().getGlobalRegionScheduler().execute(plugin, task);
+        Executor async = task -> plugin.getServer().getAsyncScheduler().runNow(plugin, t -> task.run());
+
+        requireManager("kits", plugin.getKitManager());
+        requireManager("warps", plugin.getWarpManager());
+        requireManager("bans", plugin.getPunishmentManager());
+        requireManager("mutes", plugin.getPunishmentManager());
+        requireManager("economy", plugin.getEconomyManager());
+        requireManager("homes", plugin.getHomeManager());
+        requireManager("nicks", plugin.getNickManager());
+
+        //warp events are sync so warps cant be created async
+        return CompletableFuture.runAsync(() -> {
+            runPart("warps", this::importWarps);
+            runPart("bans", this::importBans);
+        }, global).thenRunAsync(() -> {
+            for (CompletableFuture<Boolean> write : warpWrites) {
+                if (write.join()) {
+                    counts.get("warps")[0]++;
+                }
+            }
+            runPart("kits", this::importKits);
+            importUsers();
+            missingWorlds.forEach((world, amount) ->
+                    warn(amount + " homes/warps skipped, world '" + world + "' isn't loaded"));
+        }, async).thenRunAsync(this::refreshCaches, global);
+    }
+
+    private void requireManager(String part, Object manager) {
+        if (manager == null && parts.remove(part)) {
+            warn(part + " skipped, it's disabled in EssentialsC");
+        }
+    }
+
+    //one broken part shouldnt stop the otehrs
+    private void runPart(String part, Part importer) {
+        if (!parts.contains(part)) {
             return;
         }
-
-        File[] warpFiles = warpsDir.listFiles((dir, name) -> name.endsWith(".yml"));
-        if (warpFiles == null) return;
-
-        plugin.debug("Found " + warpFiles.length + " warps to migrate");
-
-        for (File file : warpFiles) {
-            try {
-                EssWarp warp = warpReader.read(file);
-                if (warp == null) {
-                    plugin.debug("Failed to read warp file: " + file.getName());
-                    stats.warpsFailed.incrementAndGet();
-                    continue;
-                }
-
-                var transfer = warpTransformer.transform(warp);
-                if (transfer == null) {
-                    plugin.debug("Failed to transform warp: " + warp.name());
-                    stats.warpsFailed.incrementAndGet();
-                    continue;
-                }
-
-                var result = warpWriter.write(transfer, options.dryRun()).join();
-                MigrationProgress.incrementWarps();
-
-                if (result.success()) {
-                    stats.warpsMigrated.incrementAndGet();
-                    plugin.debug("Migrated warp: " + warp.name());
-                } else {
-                    stats.warpsFailed.incrementAndGet();
-                    if (result.error() != null && !result.error().contains("Skipped")) {
-                        plugin.debug("Failed to migrate warp " + warp.name() + ": " + result.error());
-                    }
-                }
-
-            } catch (Exception e) {
-                plugin.getLogger().warning("Failed to migrate warp " + file.getName() + ": " + e.getMessage());
-                stats.warpsFailed.incrementAndGet();
-            }
-        }
-    }
-
-    private void migrateUsers(Options options) {
-        File usersDir = new File(essentialsDataFolder, "userdata");
-        if (!usersDir.exists() || !usersDir.isDirectory()) {
-            plugin.getLogger().warning("Userdata directory not found: " + usersDir.getPath());
-            return;
-        }
-
-        File[] userFiles = usersDir.listFiles((dir, name) -> name.endsWith(".yml"));
-        if (userFiles == null) return;
-
-        plugin.debug("Found " + userFiles.length + " users to migrate");
-
-        for (File file : userFiles) {
-            try {
-                EssUserData userData = userReader.read(file);
-                if (userData == null) {
-                    plugin.debug("Failed to read user file: " + file.getName());
-                    stats.usersFailed.incrementAndGet();
-                    continue;
-                }
-
-                migrateSingleUser(userData, options);
-                MigrationProgress.incrementUsers();
-                stats.usersMigrated.incrementAndGet();
-
-            } catch (Exception e) {
-                Throwable cause = e.getCause() != null ? e.getCause() : e;
-                plugin.getLogger().warning("Failed to migrate user " + file.getName() + ": " + cause);
-                plugin.debug("Stack trace for " + file.getName() + ":");
-                for (StackTraceElement frame : cause.getStackTrace()) {
-                    plugin.debug("  at " + frame);
-                }
-                stats.usersFailed.incrementAndGet();
-            }
-        }
-    }
-
-    private void migrateSingleUser(EssUserData data, Options options) {
-
-        if (options.importEconomy() && plugin.getEconomyManager() != null) {
-            var econData = userTransformer.transformEconomy(data);
-            var result = economyWriter.write(econData, options.dryRun()).join();
-
-            if (result.success()) {
-                stats.economyRecords.incrementAndGet();
-                plugin.debug("Migrated economy for " + data.lastAccountName() + ": " + data.money());
-            } else if (result.error() != null) {
-                stats.addWarning("Economy failed for " + data.lastAccountName() + ": " + result.error());
-
-            }
-        }
-
-        if (options.importHomes() && plugin.getHomeManager() != null) {
-            var homes = userTransformer.transformHomes(data);
-
-            var result = homeWriter.writeAll(data.uuid(), homes, options.dryRun()).join();
-            stats.homesMigrated.addAndGet(result.migrated());
-            stats.homesSkipped.addAndGet(result.skipped());
-
-            if (!result.warnings().isEmpty()) {
-                result.warnings().forEach(stats::addWarning);
-            }
-
-            if (result.migrated() > 0) {
-                plugin.debug("Migrated " + result.migrated() + " homes for " + data.lastAccountName());
-            }
-        }
-
-
-        if (options.importNicks() && plugin.getNickManager() != null) {
-            var nickData = userTransformer.transformNickname(data);
-            if (nickData != null) {
-                var result = nicknameWriter.write(nickData, options.dryRun()).join();
-                if (result.success()) {
-                    stats.nicknamesMigrated.incrementAndGet();
-                    plugin.debug("Migrated nickname for " + data.lastAccountName() + ": " + nickData.nickname());
-                } else if (result.error() != null && !result.error().contains("Skipped")) {
-                    stats.addWarning("Nickname failed for " + data.lastAccountName() + ": " + result.error());
-                }
-            }
-        }
-
-        if (options.importMutes() && plugin.getPunishmentManager() != null) {
-            var muteData = userTransformer.transformMute(data);
-            if (muteData != null) {
-
-                var result = punishmentWriter.writeMute(muteData, options.dryRun()).join();
-                if (result.success()) {
-                    stats.mutesMigrated.incrementAndGet();
-                    plugin.debug("Migrated mute for " + data.lastAccountName());
-                }
-            }
-        }
-
-        if (!options.dryRun()) {
-            var backData = userTransformer.transformBackLocation(data);
-            if (backData != null && plugin.getBackManager() != null) {
-                Player onlinePlayer = plugin.getServer().getPlayer(data.uuid());
-
-                if (onlinePlayer != null) {
-                    plugin.getServer().getGlobalRegionScheduler().execute(plugin, () -> {
-                        plugin.getBackManager().setBackLocation(onlinePlayer, backData.location());
-                    });
-                    plugin.debug("Migrated back location for online player: " + data.lastAccountName());
-                } else {
-                    plugin.debug("Skipped back location for offline player: " + data.lastAccountName());
-                }
-            }
-        }
-    }
-
-    private void migrateBans(Options options) {
-        File bannedPlayersFile = new File(serverRootFolder, "banned-players.json");
-        if (!bannedPlayersFile.exists()) {
-            plugin.getLogger().warning("banned-players.json not found at: " + bannedPlayersFile.getPath());
-
-            return;
-        }
-
-        try (FileReader reader = new FileReader(bannedPlayersFile)) {
-
-            JsonParser parser = new JsonParser();
-            JsonElement element = parser.parse(reader);
-            if (!element.isJsonArray()) {
-                plugin.getLogger().warning("Invalid banned-players.json format");
-                return;
-            }
-
-            JsonArray banArray = element.getAsJsonArray();
-            MigrationProgress.setTotalBans(banArray.size());
-            plugin.debug("Found " + banArray.size() + " bans to migrate");
-
-            for (JsonElement banElement : banArray) {
-                if (!banElement.isJsonObject()) continue;
-                MigrationProgress.incrementBans();
-
-
-                JsonObject banObj = banElement.getAsJsonObject();
-
-                String uuidStr = banObj.has("uuid") ? banObj.get("uuid").getAsString() : null;
-                String name = banObj.has("name") ? banObj.get("name").getAsString() : null;
-                String reason = banObj.has("reason") ? banObj.get("reason").getAsString() : "Migrated from server";
-                String source = banObj.has("source") ? banObj.get("source").getAsString() : "Server";
-                String expiresStr = banObj.has("expires") ? banObj.get("expires").getAsString() : "forever";
-
-                if (uuidStr == null || name == null) {
-                    plugin.getLogger().warning("Skipping ban entry with missing UUID or name");
-                    stats.bansFailed.incrementAndGet();
-                    continue;
-                }
-
-                try {
-                    UUID uuid = UUID.fromString(uuidStr);
-                    long expires = parseExpires(expiresStr);
-
-                    OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
-                    if (!offlinePlayer.isBanned()) {
-                        plugin.debug("Skipping expired/unbanned player: " + name);
-                        continue;
-                    }
-
-                    var banData = new UserDataMapper.BanTransfer(uuid, name, reason, source, expires);
-                    var result = punishmentWriter.writeBan(banData, options.dryRun()).join();
-
-
-                    if (result.success()) {
-                        stats.bansMigrated.incrementAndGet();
-                        plugin.debug("Migrated ban for " + name);
-                    } else {
-                        stats.bansFailed.incrementAndGet();
-                        if (result.message() != null && !result.message().contains("already banned")) {
-                            plugin.debug("Failed to migrate ban for " + name + ": " + result.message());
-                        }
-                    }
-
-                } catch (IllegalArgumentException e) {
-                    plugin.getLogger().warning("Invalid UUID in ban entry: " + uuidStr);
-                    stats.bansFailed.incrementAndGet();
-                }
-            }
-
-        } catch (Exception e) {
-            plugin.getLogger().severe("Failed to read banned-players.json: " + e.getMessage());
-        }
-    }
-
-
-    private long parseExpires(String expiresStr) {
-        if (expiresStr == null || expiresStr.equalsIgnoreCase("forever")) {
-
-            return 0;
-        }
-
+        counts.put(part, new int[3]);
         try {
-            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z");
-            java.util.Date date = sdf.parse(expiresStr);
-            return date.getTime();
+            importer.run();
         } catch (Exception e) {
-            plugin.getLogger().warning("Failed to parse ban expiration: " + expiresStr);
-            return 0;
+            Throwable cause = e.getCause() != null ? e.getCause() : e;
+            warn(part  + " failed: " + cause);
         }
     }
 
-    public static class MigrationException extends RuntimeException {
-        public MigrationException(String message) {
+    private void importWarps() {
+        for (File file : ymlFiles(folder, "warps")) {
+            YamlConfiguration yml = load(file);
+            if (yml == null) {
+                continue;
+            }
 
-            super(message);
+            counts.get("warps")[1]++;
+            String name = yml.getString("name", file.getName().replace(".yml", ""));
+            Location location = readLocation(yml);
+
+            if (location == null){
+                continue;
+            }
+
+            Warp existing = plugin.getWarpManager().getWarp(name);
+            if (existing != null && !overwrite) {
+                counts.get("warps")[2]++;
+                continue;
+            }
+
+            if (dryRun) {
+                counts.get("warps")[0]++;
+            } else if (existing != null) {
+                existing.setLocation(location);
+                warpWrites.add(plugin.getWarpManager().updateWarp(existing));
+            } else {
+                warpWrites.add(plugin.getWarpManager().createWarp(name, location));
+            }
         }
     }
 
-    public static class MigrationResult {
-        final AtomicInteger usersMigrated = new AtomicInteger(0);
-        final AtomicInteger usersFailed = new AtomicInteger(0);
-        final AtomicInteger warpsMigrated = new AtomicInteger(0);
-        final AtomicInteger warpsFailed = new AtomicInteger(0);
-        final AtomicInteger homesMigrated = new AtomicInteger(0);
-        final AtomicInteger homesSkipped = new AtomicInteger
-                (0);
-        final AtomicInteger economyRecords = new AtomicInteger(0);
-        final AtomicInteger nicknamesMigrated = new AtomicInteger(0);
-        final AtomicInteger mutesMigrated = new AtomicInteger(0);
-        final AtomicInteger bansMigrated = new AtomicInteger(0);
-        final AtomicInteger bansFailed = new AtomicInteger(0);
-        final List<String> warnings = new ArrayList<>();
-        void addWarning(String warning) {
-            warnings.add(warning);
-        }
-        public int usersMigrated() {
-            return usersMigrated.get();
-        }
-        public int usersFailed() {
-            return usersFailed.get();
-        }
-        public int warpsMigrated() {
-            return warpsMigrated.get();
-        }
-        public int warpsFailed() {
-            return warpsFailed.get();
-        }
-        public int homesMigrated() {
+    //essentials just uses the vanilla ban list
+    private void importBans() {
+        PunishmentManager punishments = plugin.getPunishmentManager();
+        ProfileBanList banList = Bukkit.getBanList(BanList.Type.PROFILE);
+        Set<BanEntry<PlayerProfile>> entries = banList.getEntries();
 
-            return homesMigrated.get();
-        }
-        public int homesSkipped() {
-            return homesSkipped.get();
-        }
-        public int economyRecords() {
-            return economyRecords.get();
-        }
-        public int nicknamesMigrated() {
-            return nicknamesMigrated.get();
-        }
-        public int mutesMigrated() {
-            return mutesMigrated.get();
-        }
-        public int bansMigrated() {
-            return bansMigrated.get();
-        }
-        public int bansFailed() {
-            return bansFailed.get();
-        }
-        public List<String> warnings() {
-            return warnings;
-        }
+        for (BanEntry<PlayerProfile> entry : entries) {
+            UUID uuid = entry.getBanTarget().getId();
+            long expires = entry.getExpiration() == null ? 0 : entry.getExpiration().getTime();
+            if (uuid == null || (expires > 0 && expires < System.currentTimeMillis())) {
+                continue;
+            }
 
-        @Override
-        public String toString() {
-            return String.format(
+            counts.get("bans")[1]++;
+            if (!overwrite && punishments.isBanned(uuid)) {
+                counts.get("bans")[2]++;
+                continue;
+            }
 
-                    "users=%d/%d, warps=%d/%d, homes=%d/%d skipped, economy=%d, nicks=%d, mutes=%d, bans=%d/%d, warnings=%d",
-                    usersMigrated.get(), usersFailed.get(),
-                    warpsMigrated.get(), warpsFailed.get(),
-                    homesMigrated.get(), homesSkipped.get(),
-                    economyRecords.get(),
-
-                    nicknamesMigrated.get(), mutesMigrated.get(),
-                    bansMigrated.get(), bansFailed.get(),
-                    warnings.size()
-            );
+            if (!dryRun) {
+                String name = entry.getBanTarget().getName();
+                punishments.banPlayer(uuid, name == null ? "Unknown" : name,
+                        entry.getReason() == null ? "Migrated from EssentialsX" : entry.getReason(),
+                        entry.getSource(), expires);
+            }
+            counts.get("bans")[0]++;
         }
     }
 
-    public void shutdown() {
-        homeWriter.shutdown();
+    private void importKits() throws IOException, InvalidConfigurationException {
+        File kitsFile = new File(plugin.getDataFolder(), "kits.yml");
+        //dont use loadConfiguration() here, it gives a empty config on yaml errors and we would save over the file
+        YamlConfiguration target = new YamlConfiguration();
+        target.options().width(4096);
+        target.load(kitsFile);
+
+        ConfigurationSection targetKits = target.getConfigurationSection("kits");
+        if (targetKits == null) {
+            targetKits = target.createSection("kits");
+        }
+
+        YamlConfiguration essConfig = load(new File(folder, "config.yml"));
+        String firstJoinKit = essConfig == null ? "" : essConfig.getString("newbies.kit", "");
+        EssKitParser parser = new EssKitParser(plugin, folder, this::warn);
+
+        List<String> keptKits = new ArrayList<>();
+        List<File> files = new ArrayList<>(List.of(new File(folder, "kits.yml")));
+        files.addAll(List.of(ymlFiles(folder, "kits")));
+
+        for (File file : files) {
+            YamlConfiguration yml = file.exists() ? load(file) : null;
+            ConfigurationSection kits = yml == null ? null : yml.getConfigurationSection("kits");
+            if (kits == null) {
+                continue;
+            }
+
+            for (String key : kits.getKeys(false)) {
+                ConfigurationSection kit = kits.getConfigurationSection(key);
+                if (kit == null) {
+                    continue;
+                }
+
+                counts.get("kits")[1]++;
+                String name = key.toLowerCase(Locale.ROOT);
+                String existing = targetKits.getKeys(false).stream().filter(name::equalsIgnoreCase).findFirst().orElse(null);
+                if (existing != null && !overwrite) {
+                    counts.get("kits")[2]++;
+                    keptKits.add(name);
+                    continue;
+                }
+
+                List<Map<String, Object>> items = new ArrayList<>();
+                for (String line : kit.getStringList("items")) {
+                    items.addAll(parser.parse(name, line));
+                }
+
+                if (items.isEmpty()){
+                    warn("kit '" + name + "' skipped, it has no items");
+                    continue;
+                }
+
+                if (existing != null) {
+                    targetKits.set(existing, null);
+                }
+
+                long delay = kit.getLong("delay");
+                ConfigurationSection out = targetKits.createSection(name);
+                out.set("display-name", key);
+                out.set("cooldown", Math.max(0, delay));
+                out.set("one-time", delay < 0);
+                out.set("first-join", name.equalsIgnoreCase(firstJoinKit));
+                out.set("items", items);
+
+                importedKits.add(name);
+                counts.get("kits")[0]++;
+            }
+        }
+
+        if (!keptKits.isEmpty()) {
+            warn("kits that already exist were kept, use --overwrite to replace them: " + String.join(", ", keptKits));
+        }
+        if (!dryRun && !importedKits.isEmpty()) {
+            target.save(kitsFile);
+        }
+    }
+
+    private void importUsers() {
+        for (String part : List.of("economy", "homes", "nicks", "mutes")) {
+            if (parts.contains(part)) {
+                counts.put(part, new int[3]);
+            }
+        }
+        if (importedKits.isEmpty() && Collections.disjoint(parts, List.of("economy", "homes", "nicks", "mutes"))) {
+            return;
+        }
+
+        List<Object[]> balances = new ArrayList<>();
+        List<Object[]> homes = new ArrayList<>();
+        List<Object[]> claims = new ArrayList<>();
+
+        for (File file : ymlFiles(folder, "userdata")) {
+            try {
+                UUID uuid = UUID.fromString(file.getName().replace(".yml", ""));
+                YamlConfiguration user = load(file);
+                if (user == null) {
+                    continue;
+                }
+
+                String name = user.getString("last-account-name", "Unknown");
+                if (parts.contains("economy")) {
+                    readBalance(uuid, name, user, balances);
+                }
+
+                if (parts.contains("homes")) {
+                    readHomes(uuid, user, homes);
+                }
+                if (parts.contains("nicks")) {
+                    importNick(uuid, user);
+                }
+                if (parts.contains("mutes")) {
+                    importMute(uuid, name, user);
+                }
+
+                //needed for the kit cooldowns
+                readKitClaims(uuid, user, claims);
+            } catch (Exception e) {
+                warn("userdata/" + file.getName() + " failed: " + e.getMessage());
+            }
+        }
+
+        if (parts.contains("economy")) {
+            EconomyManager economy = plugin.getEconomyManager();
+            counts.get("economy")[0] = economy.getDatabase().batch(ECONOMY_SQL, balances, dryRun).join();
+            for (Object[] row : balances) {
+                economy.invalidateCache(UUID.fromString((String) row[0]));
+            }
+        }
+        if (parts.contains("homes")) {
+            String sql = HOMES_SQL + (overwrite ? HOMES_UPDATE : "NOTHING");
+            int imported =  plugin.getHomeManager().getDatabase().batch(sql, homes, dryRun).join();
+            counts.get("homes")[0] = imported;
+            counts.get("homes")[2] = homes.size() - imported;
+        }
+        if (!claims.isEmpty()) {
+            plugin.getKitManager().getDatabase().batch(CLAIMS_SQL, claims, dryRun).join();
+        }
+    }
+
+    private void readBalance(UUID uuid, String name,  YamlConfiguration user, List<Object[]> rows) {
+        String money = user.getString("money");
+        if (money == null){
+            return;
+        }
+
+        counts.get("economy")[1]++;
+        BigDecimal balance = new BigDecimal(money);
+        BigDecimal max = plugin.getEconomyManager().getMaxBalance();
+        BigDecimal allowed = balance.max(BigDecimal.ZERO);
+        if (max != null) {
+            allowed = allowed.min(max);
+        }
+
+        if (allowed.compareTo(balance) != 0) {
+            warn("balance of " + name + " changed from " + balance.toPlainString() + " to " + allowed.toPlainString()
+                    + ", EssentialsC doesn't allow negative balances or more than max-balance");
+        }
+        rows.add(new Object[]{uuid.toString(), name, allowed.doubleValue()});
+    }
+
+    private void readHomes(UUID uuid, YamlConfiguration user, List<Object[]> rows) {
+        ConfigurationSection homes = user.getConfigurationSection("homes");
+        if (homes == null) {
+            return;
+        }
+
+        for (String home : homes.getKeys(false)) {
+            counts.get("homes")[1]++;
+            Location loc = readLocation(homes.getConfigurationSection(home));
+            if (loc == null) {
+                continue;
+            }
+            rows.add(new Object[]{uuid.toString(), home.toLowerCase(), loc.getWorld().getName(),
+                    loc.getX(), loc.getY(), loc.getZ(), loc.getYaw(), loc.getPitch()});
+        }
+    }
+
+    //without this everyone could claim there one time kits again
+    private void readKitClaims(UUID uuid, YamlConfiguration user, List<Object[]> rows) {
+        ConfigurationSection timestamps = user.getConfigurationSection("timestamps.kits");
+        if (timestamps == null) {
+            return;
+        }
+
+        for (String kit : timestamps.getKeys(false)) {
+            String name = kit.toLowerCase(Locale.ROOT);
+            long lastUsed = timestamps.getLong(kit);
+            if (lastUsed > 0 && importedKits.contains(name)) {
+                rows.add(new Object[]{uuid.toString(), name, lastUsed});
+            }
+        }
+    }
+
+    private void importNick(UUID uuid, YamlConfiguration user) {
+        String nick = user.getString("nickname");
+        if (nick == null || nick.isEmpty()) {
+            return;
+        }
+
+        counts.get("nicks")[1]++;
+        if (!overwrite && plugin.getNickManager().getNickname(uuid).join().isPresent()) {
+            counts.get("nicks")[2]++;
+            return;
+        }
+        if (!dryRun) {
+            plugin.getNickManager().setNickname(uuid, EssKitParser.toMiniMessage(nick)).join();
+        }
+        counts.get("nicks")[0]++;
+    }
+
+    private void importMute(UUID uuid, String name, YamlConfiguration user) {
+        long expires = user.getLong("timestamps.mute");
+        if (!user.getBoolean("muted") || (expires > 0 && expires < System.currentTimeMillis())) {
+            return;
+        }
+
+        counts.get("mutes")[1]++;
+        if (!overwrite && plugin.getPunishmentManager().isMuted(uuid)) {
+            counts.get("mutes")[2]++;
+            return;
+        }
+        if (!dryRun) {
+            String reason = user.getString("mute-reason", "Migrated from EssentialsX");
+            plugin.getPunishmentManager().mutePlayer(uuid, name, reason, "EssentialsX", expires);
+        }
+        counts.get("mutes")[0]++;
+    }
+
+    private void refreshCaches() {
+        if (dryRun){
+            return;
+        }
+
+        if (!importedKits.isEmpty()) {
+            plugin.getKitManager().reload();
+        }
+        if (parts.contains("nicks")) {
+            plugin.getNickManager().reload();
+        }
+
+        if (parts.contains("homes")) {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                plugin.getHomeManager().getHomes(player.getUniqueId());
+            }
+        }
+    }
+
+    private Location readLocation(ConfigurationSection section) {
+        if (section == null){
+            return null;
+        }
+
+        String id = section.getString("world", "");
+        String name = section.getString("world-name", id);
+        World world = null;
+        try {
+            world = Bukkit.getWorld(UUID.fromString(id));
+        } catch (IllegalArgumentException ignored) {
+            //old files have the name here
+        }
+        if (world == null) {
+            world = Bukkit.getWorld(name);
+        }
+
+        if (world == null) {
+            missingWorlds.merge(name, 1, Integer::sum);
+            return null;
+        }
+
+        return new Location(world, section.getDouble("x"), section.getDouble("y"), section.getDouble("z"),
+                (float) section.getDouble("yaw"), (float) section.getDouble("pitch"));
+    }
+
+    private YamlConfiguration load(File file) {
+        YamlConfiguration yml = new YamlConfiguration();
+        try {
+            yml.load(file);
+            return yml;
+        } catch (IOException | InvalidConfigurationException e) {
+            //yaml errors print half the file, first line is enough
+            warn("couldn't read " + file.getName() + ": " + String.valueOf(e.getMessage()).lines().findFirst().orElse(""));
+            return null;
+        }
+    }
+
+    static File[] ymlFiles(File folder, String sub) {
+        File[] files = new File(folder, sub).listFiles((dir, name) -> name.endsWith(".yml"));
+        return files == null ? new File[0] : files;
+    }
+
+    private void warn(String message) {
+        warnings.add(message);
+        plugin.getLogger().warning("[Migration] " + message);
+    }
+
+    @FunctionalInterface
+    private interface Part {
+        void run() throws Exception;
     }
 }

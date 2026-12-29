@@ -8,6 +8,31 @@ Versions before 3.0.0.0 were released as **ServerEssentials**. Older entries wer
 
 ## [Unreleased]
 
+### Added
+
+- `/migrate essentialsx` imports EssentialsX kits, including the `kits` folder, the first join kit and when players last used each kit, so one-time kits can't be claimed again
+- `--no-kits` and `--only-<part>` for every part of the migration (kits, warps, bans, economy, homes, nicks, mutes)
+- `/migrate warnings [page]` shows all warnings from the last migration, and the result says how much was already there
+- Kit items in `kits.yml` can be a full saved item with `data:`, the migration uses it for fireworks, custom potions, books, heads and dyed armor
+
+### Changed
+
+- `/migration` is now `/migrate`, the permission is still `essentialsc.migration`
+- Rewrote the EssentialsX migration, it's a lot smaller and imports thousands of players in seconds
+- A dry run shows the real numbers, and unknown options stop the migration instead of getting ignored
+- Balances below 0 or above `max-balance` are adjusted and reported instead of failing
+
+### Removed
+
+- `/migration progress`, `--rename-conflicts` and `--abort-on-conflict`
+
+### Fixed
+
+- Warps failing to migrate
+- `--overwrite` not doing anything
+- The migration not starting on Folia
+- Homes from a missing world without a saved world name ending up in `world`
+
 ## [4.3.8] - 2026-12-24
 
 ### Added

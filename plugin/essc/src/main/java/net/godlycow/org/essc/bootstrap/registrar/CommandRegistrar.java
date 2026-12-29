@@ -114,7 +114,7 @@ public class CommandRegistrar {
         register("warpadmin",      new WarpAdminCommand(plugin));
         register("afk",            new AFKCommand(plugin));
         register("afklist",        new AFKListCommand(plugin));
-        register("migration",      new MigrationCommand(plugin));
+        register("migrate",        new MigrationCommand(plugin));
         register("user",           new UserCommand(plugin));
         register("suicide",        new SuicideCommand(plugin));
         register("smite",          new SmiteCommand(plugin));

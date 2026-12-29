@@ -385,9 +385,9 @@ commands:
     usage: /afklist
     permission: essentialsc.afklist
 
-  migration:
+  migrate:
     description: Migrate EssX data to EssC
-    usage: /migration
+    usage: /migrate
     permission: essentialsc.migration
 
   tphere:
@@ -1542,7 +1542,7 @@ permissions:
     default: op
 
   essentialsc.migration:
-    description: Use /migration
+    description: Use /migrate
     default: op
 
   essentialsc.itemid:

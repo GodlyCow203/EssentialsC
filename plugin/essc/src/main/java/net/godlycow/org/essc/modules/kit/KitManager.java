@@ -5,12 +5,14 @@ import net.godlycow.org.essc.api.impl.kit.KitImpl;
 import net.godlycow.org.essc.api.kit.event.KitCooldownExpireEvent;
 import net.godlycow.org.essc.api.kit.event.KitFirstJoinEvent;
 import net.godlycow.org.essc.api.kit.event.KitReloadEvent;
+import net.godlycow.org.essc.storage.database.Database;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 import java.util.Map;
@@ -133,6 +135,14 @@ public class KitManager implements Listener {
 
     public Collection<Kit> getKits() {
         return definitions.getKits();
+    }
+
+    public ItemStack loadItem(Map<?, ?> map) {
+        return definitions.loadItemFromMap(map);
+    }
+
+    public Database getDatabase() {
+        return data.getDatabase();
     }
 
     public boolean hasPermission(Player player, Kit kit) {

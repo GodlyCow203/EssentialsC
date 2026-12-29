@@ -54,7 +54,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 | **Storage** | One SQLite database, or MySQL if you want | One YAML file per player |
 | **Languages** | 28 built in, each player picks theirs with `/language` | One language for the whole server, per-player is opt-in |
 | **Menus** | Shop, auction house, kits and RTP all open real menus | Mostly chat and commands, a shop or AH means another plugin |
-| **Switching over** | `/migration essentialsx` with a dry-run mode | No importer |
+| **Switching over** | `/migrate essentialsx` with a dry-run mode | No importer |
 | **Mail** | No `/mail` | Has `/mail` |
 | **Older servers** | Paper and 1.20.6+ only | Works on Spigot and versions going back years |
 | **Track record** | Newer project | Over a decade, half the plugin world builds on it |
@@ -69,7 +69,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 * **Storage.** One SQLite database (or MySQL if you want) holding players, homes, kits, punishments and economy. No pile of per-player files. EssentialsX keeps one YAML file per player on disk.
 * **Languages.** 28 languages are built in, and each player picks their own with `/language`. EssentialsX uses one language for the whole server by default. Matching each player's client language is an opt-in setting (`per-player-locale`).
 * **Menus.** Shop, auction house, kits and RTP open real inventories you can click through. No walls of chat, and no extra plugins needed for a shop or an AH. EssentialsX is mostly chat and commands.
-* **Switching over.** `/migration essentialsx` pulls over users, homes, warps, bans, mutes and economy, and dry-run mode shows you what would happen first. EssentialsX has no importer, so you start from zero.
+* **Switching over.** `/migrate essentialsx` pulls over kits, homes, warps, nicknames, bans, mutes and economy, and dry-run mode shows you what would happen first. EssentialsX has no importer, so you start from zero.
 * **Mail.** EssentialsX has `/mail`, EssentialsC doesn't. For offline messages you're stuck with `/msg` history or Discord.
 * **Older servers.** EssentialsX runs on Spigot and on versions going back years. EssentialsC needs Paper and 1.20.6+, so on an old setup EssentialsX is your only option.
 * **Track record.** EssentialsX has been around for over a decade and half the plugin world builds on it. EssentialsC is younger, so check the [issue tracker](https://github.com/GodlyCow203/EssentialsC/issues) before moving a big network over.
@@ -114,7 +114,7 @@ EssentialsC started as an alternative to EssentialsX, so here's a straight compa
 1. Make sure you're on Paper (or a supported fork) with Minecraft 1.20.6+ and Java 21+.
 2. Grab EssentialsC from [Modrinth](https://modrinth.com/plugin/essentialsc) and drop it in your `plugins` folder.
 3. Start the server, then tweak the generated configs. The [wiki](https://wiki.godlycow.org/essc) explains every option.
-4. Coming from EssentialsX? Run `/migration essentialsx` to bring over users, homes, warps, bans, mutes and economy. Try dry-run mode first so you can see what would happen.
+4. Coming from EssentialsX? Run `/migrate essentialsx` to bring over kits, homes, warps, nicknames, bans, mutes and economy. Try it with `--dry-run` first so you can see what would happen.
 
 </details>
 

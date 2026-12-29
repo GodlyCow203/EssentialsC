@@ -41,6 +41,10 @@ public class KitData {
         database.disconnect();
     }
 
+    public Database getDatabase() {
+        return database;
+    }
+
     private void createTables() throws SQLException {
         try (Connection conn = database.getConnection();
              PreparedStatement stmt = conn.prepareStatement(

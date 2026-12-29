@@ -5,6 +5,7 @@ import net.godlycow.org.essc.EssentialsC;
 
 import java.io.File;
 import java.sql.*;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -102,6 +103,32 @@ public class Database {
                 throw new StorageException(e);
             }
         }, SHARED_EXECUTOR);
+    }
+
+    //runs the sql for every row in one transaction, returns how many rows changed. dryRun rolls it back
+    public CompletableFuture<Integer> batch(String sql,  List<Object[]> rows, boolean dryRun) {
+        return async(conn -> {
+            conn.setAutoCommit(false);
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                int changed = 0;
+                for (Object[] row : rows) {
+                    for (int i = 0; i < row.length; i++) {
+                        stmt.setObject(i + 1, row[i]);
+                    }
+                    changed += stmt.executeUpdate();
+                }
+
+                if (dryRun) {
+                    conn.rollback();
+                } else {
+                    conn.commit();
+                }
+                return changed;
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        });
     }
 
     @FunctionalInterface

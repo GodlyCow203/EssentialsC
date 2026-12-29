@@ -25,6 +25,7 @@ import org.bukkit.potion.PotionType;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -129,8 +130,13 @@ public class KitDefinitions {
     }
 
     @SuppressWarnings("unchecked")
-    private ItemStack loadItemFromMap(Map<?, ?> map) {
+    public ItemStack loadItemFromMap(Map<?, ?> map) {
         try {
+            //full item for stuff the normal format cant do, like fireworks or custom potoins
+            if (map.get("data") instanceof String data){
+                return ItemStack.deserializeBytes(Base64.getDecoder().decode(data));
+            }
+
             Object typeObj = map.get("type");
             if (!(typeObj instanceof String typeName)) {
                 return null;

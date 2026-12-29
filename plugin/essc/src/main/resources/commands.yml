@@ -504,7 +504,7 @@ language:
   aliases:
     - lang
 
-migration:
+migrate:
   enabled: true
   priority: normal
   aliases: []
